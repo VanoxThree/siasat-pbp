@@ -16,3 +16,22 @@ export function fetchKelasPeriodeRequest(idPeriode) {
 export function fetchRekapPresensiRequest(idKelas) {
   return apiRequest(`/dosen/presensi/${idKelas}/rekap`);
 }
+
+/**
+ * Ubah tanggal/materi satu pertemuan. data: { tanggal?, materi? }
+ */
+export function updatePertemuanRequest(idKelas, idPertemuan, data) {
+  return apiRequest(`/dosen/presensi/${idKelas}/pertemuan/${idPertemuan}`, {
+    method: "PATCH",
+    body: data,
+  });
+}
+
+/**
+ * Hapus satu pertemuan (hanya bila belum ada data presensi).
+ */
+export function deletePertemuanRequest(idKelas, idPertemuan) {
+  return apiRequest(`/dosen/presensi/${idKelas}/pertemuan/${idPertemuan}`, {
+    method: "DELETE",
+  });
+}

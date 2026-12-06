@@ -8,6 +8,7 @@ import Alert from "../../components/ui/Alert";
 import EmptyState from "../../components/ui/EmptyState";
 import PageHeader from "../../components/ui/PageHeader";
 import "./DosenPages.css";
+import "./DosenResponsive.css";
 
 function PersetujuanKrsPage() {
   const [rows, setRows] = useState([]);

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Support\DosenProfil;
-use App\Support\PeriodeKelas;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +17,8 @@ class KrsController extends Controller
     private const STATUS_TOLAK = 'DITOLAK';
 
     /**
-     * Daftar KRS mahasiswa bimbingan (dosen PA) yang menunggu persetujuan.
+     * Daftar KRS mahasiswa bimbingan (dosen PA) yang menunggu persetujuan,
+     * hanya untuk kelas pada periode akademik aktif.
      */
     public function index(Request $request): JsonResponse
     {
@@ -28,11 +28,18 @@ class KrsController extends Controller
             return response()->json(['message' => 'Profil dosen tidak ditemukan.'], Response::HTTP_NOT_FOUND);
         }
 
+        $idPeriodeAktif = DB::table('periode_akademik')->where('is_aktif', true)->value('id_periode');
+
+        if ($idPeriodeAktif === null) {
+            return response()->json(['data' => []]);
+        }
+
         $rows = DB::table('krs')
             ->join('mahasiswa', 'mahasiswa.nim', '=', 'krs.nim')
             ->join('kelas', 'kelas.id_kelas', '=', 'krs.id_kelas')
             ->join('matakuliah', 'matakuliah.kode_mk', '=', 'kelas.kode_mk')
             ->where('mahasiswa.kode_dosen_pa', $dosen->kode_dosen)
+            ->where('kelas.id_periode', $idPeriodeAktif)
             ->where('krs.status', self::STATUS_MENUNGGU)
             ->select([
                 'krs.id_krs',
@@ -69,13 +76,22 @@ class KrsController extends Controller
 
         $krs = DB::table('krs')
             ->join('mahasiswa', 'mahasiswa.nim', '=', 'krs.nim')
+            ->join('kelas', 'kelas.id_kelas', '=', 'krs.id_kelas')
+            ->join('periode_akademik', 'periode_akademik.id_periode', '=', 'kelas.id_periode')
             ->where('krs.id_krs', $idKrs)
             ->where('mahasiswa.kode_dosen_pa', $dosen?->kode_dosen)
-            ->select('krs.id_krs', 'krs.id_kelas', 'krs.status', 'mahasiswa.status_akademik')
+            ->select('krs.id_krs', 'krs.status', 'periode_akademik.is_aktif')
             ->first();
 
         if ($krs === null) {
             return response()->json(['message' => 'KRS tidak ditemukan.'], Response::HTTP_NOT_FOUND);
+        }
+
+        // N-04: KRS dari periode lalu tidak boleh diproses lagi.
+        if (! (bool) $krs->is_aktif) {
+            return response()->json([
+                'message' => 'KRS ini bukan dari periode akademik aktif, sehingga tidak dapat diproses.',
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         if ($krs->status !== self::STATUS_MENUNGGU) {
@@ -84,20 +100,9 @@ class KrsController extends Controller
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        if ($status === self::STATUS_SETUJU && $krs->status_akademik !== 'AKTIF') {
-            return response()->json([
-                'message' => 'Mahasiswa ini tidak berstatus aktif sehingga KRS tidak dapat disetujui. KRS masih dapat ditolak.',
-            ], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        if ($status === self::STATUS_SETUJU && PeriodeKelas::aktif((int) $krs->id_kelas) === null) {
-            return response()->json([
-                'message' => 'KRS di luar periode aktif tidak dapat disetujui. KRS masih dapat ditolak.',
-            ], Response::HTTP_UNPROCESSABLE_ENTITY);
-        }
-
-        // Baris hanya berubah bila masih menunggu, sehingga keputusan yang datang belakangan tidak menimpa.
-        $berubah = DB::table('krs')
+        // N-03: syarat status ikut dalam UPDATE, jadi bila dua permintaan datang
+        // bersamaan hanya satu yang mengubah baris; yang lain mendapat 0 baris.
+        $diubah = DB::table('krs')
             ->where('id_krs', $idKrs)
             ->where('status', self::STATUS_MENUNGGU)
             ->update([
@@ -107,7 +112,7 @@ class KrsController extends Controller
                 'keterangan' => $validated['keterangan'] ?? null,
             ]);
 
-        if ($berubah === 0) {
+        if ($diubah === 0) {
             return response()->json([
                 'message' => 'KRS ini sudah diproses.',
             ], Response::HTTP_UNPROCESSABLE_ENTITY);

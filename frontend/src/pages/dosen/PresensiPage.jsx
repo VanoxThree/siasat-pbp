@@ -5,6 +5,10 @@ import {
   fetchPertemuanRequest,
   tutupPresensiRequest,
 } from "../../api/dosen-portal";
+import {
+  deletePertemuanRequest,
+  updatePertemuanRequest,
+} from "../../api/dosen-extra";
 import KelasSelect from "../../components/dosen/KelasSelect";
 import PresensiForm from "../../components/dosen/PresensiForm";
 import RekapPresensi from "../../components/dosen/RekapPresensi";
@@ -13,6 +17,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import PageHeader from "../../components/ui/PageHeader";
 import { useKelasDosen } from "../../hooks/useKelasDosen";
 import "./DosenPages.css";
+import "./DosenResponsive.css";
 
 function todayLocal() {
   const now = new Date();
@@ -44,6 +49,7 @@ function PresensiKelas({ idKelas }) {
   const [selectedId, setSelectedId] = useState(null);
   const [busyId, setBusyId] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
+  const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({
     pertemuan_ke: "",
     tanggal: todayLocal(),
@@ -128,6 +134,70 @@ function PresensiKelas({ idKelas }) {
       setAlert({
         type: "danger",
         message: error.message || "Gagal mengubah status presensi.",
+      });
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  function pesanError(error, fallback) {
+    const firstError = error.errors
+      ? Object.values(error.errors).flat()[0]
+      : null;
+    return firstError || error.message || fallback;
+  }
+
+  function handleStartEdit(item) {
+    setEditing({
+      id: item.id_pertemuan,
+      tanggal: String(item.tanggal).slice(0, 10),
+      materi: item.materi ?? "",
+    });
+  }
+
+  async function handleSaveEdit() {
+    setAlert(null);
+    setBusyId(editing.id);
+
+    try {
+      const response = await updatePertemuanRequest(idKelas, editing.id, {
+        tanggal: editing.tanggal,
+        materi: editing.materi.trim() || null,
+      });
+      setAlert({ type: "success", message: response.message });
+      setEditing(null);
+      setReload((current) => current + 1);
+    } catch (error) {
+      setAlert({
+        type: "danger",
+        message: pesanError(error, "Gagal mengubah pertemuan."),
+      });
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleDelete(item) {
+    if (
+      !window.confirm(`Hapus pertemuan ke-${item.pertemuan_ke}? Aksi ini tidak bisa dibatalkan.`)
+    ) {
+      return;
+    }
+
+    setAlert(null);
+    setBusyId(item.id_pertemuan);
+
+    try {
+      const response = await deletePertemuanRequest(idKelas, item.id_pertemuan);
+      setAlert({ type: "success", message: response.message });
+      if (selectedId === item.id_pertemuan) {
+        setSelectedId(null);
+      }
+      setReload((current) => current + 1);
+    } catch (error) {
+      setAlert({
+        type: "danger",
+        message: pesanError(error, "Gagal menghapus pertemuan."),
       });
     } finally {
       setBusyId(null);
@@ -221,6 +291,7 @@ function PresensiKelas({ idKelas }) {
                 {pertemuan.map((item) => {
                   const status = statusJendela(item);
                   const isBusy = busyId === item.id_pertemuan;
+                  const isEditing = editing?.id === item.id_pertemuan;
                   return (
                     <tr
                       key={item.id_pertemuan}
@@ -231,8 +302,43 @@ function PresensiKelas({ idKelas }) {
                       }
                     >
                       <td>{item.pertemuan_ke}</td>
-                      <td>{String(item.tanggal).slice(0, 10)}</td>
-                      <td>{item.materi || "-"}</td>
+                      <td>
+                        {isEditing ? (
+                          <input
+                            type="date"
+                            className="dsn-input"
+                            aria-label="Tanggal pertemuan"
+                            value={editing.tanggal}
+                            onChange={(event) =>
+                              setEditing((current) => ({
+                                ...current,
+                                tanggal: event.target.value,
+                              }))
+                            }
+                          />
+                        ) : (
+                          String(item.tanggal).slice(0, 10)
+                        )}
+                      </td>
+                      <td>
+                        {isEditing ? (
+                          <input
+                            type="text"
+                            maxLength={255}
+                            className="dsn-input"
+                            aria-label="Materi pertemuan"
+                            value={editing.materi}
+                            onChange={(event) =>
+                              setEditing((current) => ({
+                                ...current,
+                                materi: event.target.value,
+                              }))
+                            }
+                          />
+                        ) : (
+                          item.materi || "-"
+                        )}
+                      </td>
                       <td>{item.jumlah_hadir}</td>
                       <td>
                         <span className="dsn-badge">{status}</span>
@@ -246,6 +352,45 @@ function PresensiKelas({ idKelas }) {
                           >
                             Isi presensi
                           </button>
+                          {isEditing ? (
+                            <>
+                              <button
+                                type="button"
+                                className="app-button dsn-button--small"
+                                onClick={handleSaveEdit}
+                                disabled={isBusy}
+                              >
+                                Simpan
+                              </button>
+                              <button
+                                type="button"
+                                className="app-button app-button--ghost dsn-button--small"
+                                onClick={() => setEditing(null)}
+                                disabled={isBusy}
+                              >
+                                Batal
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                className="app-button app-button--ghost dsn-button--small"
+                                onClick={() => handleStartEdit(item)}
+                                disabled={isBusy}
+                              >
+                                Ubah
+                              </button>
+                              <button
+                                type="button"
+                                className="app-button app-button--ghost dsn-button--small"
+                                onClick={() => handleDelete(item)}
+                                disabled={isBusy}
+                              >
+                                Hapus
+                              </button>
+                            </>
+                          )}
                           {status === "Dibuka" ? (
                             <button
                               type="button"

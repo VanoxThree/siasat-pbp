@@ -7,6 +7,7 @@ import PageHeader from "../../components/ui/PageHeader";
 import { useKelasDosen } from "../../hooks/useKelasDosen";
 import { downloadCsv } from "../../utils/downloadCsv";
 import "./DosenPages.css";
+import "./DosenResponsive.css";
 
 /**
  * Tabel input nilai satu kelas. Pasang dengan key={idKelas}.

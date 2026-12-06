@@ -1,0 +1,39 @@
+/* Perbaikan tampilan layar sempit (audit A-12). */
+@media (max-width: 640px) {
+  .dsn-select,
+  .dsn-select--small {
+    width: 100%;
+    max-width: none;
+  }
+
+  .dsn-inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dsn-filter,
+  .dsn-filter--grow {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .dsn-input--small {
+    width: 100%;
+  }
+
+  .dsn-table th,
+  .dsn-table td {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .dsn-row-actions,
+  .dsn-actions {
+    flex-wrap: wrap;
+  }
+
+  .dsn-button--small {
+    min-height: 2.25rem;
+  }
+}

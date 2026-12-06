@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Support\DosenProfil;
-use App\Support\PeriodeKelas;
+use App\Support\PeriodeAktif;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -52,25 +52,19 @@ class PresensiController extends Controller
             return $this->kelasTidakDitemukan();
         }
 
-        $periode = PeriodeKelas::aktif($idKelas);
-
-        if ($periode === null) {
-            return $this->periodeTidakAktif();
+        if ($tolak = $this->tolakJikaPeriodeTidakAktif($idKelas)) {
+            return $tolak;
         }
-
-        $mulai = substr((string) $periode->tgl_mulai, 0, 10);
-        $selesai = substr((string) $periode->tgl_selesai, 0, 10);
-        $rentang = "Tanggal pertemuan harus di antara {$mulai} dan {$selesai}.";
 
         $validated = $request->validate([
             'pertemuan_ke' => ['required', 'integer', 'min:1', 'max:32'],
-            'tanggal' => ['required', 'date_format:Y-m-d', 'after_or_equal:'.$mulai, 'before_or_equal:'.$selesai],
+            'tanggal' => ['required', 'date_format:Y-m-d'],
             'materi' => ['nullable', 'string', 'max:255'],
-        ], [
-            'tanggal.date_format' => 'Tanggal pertemuan tidak valid.',
-            'tanggal.after_or_equal' => $rentang,
-            'tanggal.before_or_equal' => $rentang,
         ]);
+
+        if ($tolak = $this->tolakJikaDiLuarPeriode($idKelas, $validated['tanggal'])) {
+            return $tolak;
+        }
 
         $sudahAda = DB::table('pertemuan')
             ->where('id_kelas', $idKelas)
@@ -142,8 +136,8 @@ class PresensiController extends Controller
             return $this->pertemuanTidakDitemukan();
         }
 
-        if (PeriodeKelas::aktif($idKelas) === null) {
-            return $this->periodeTidakAktif();
+        if ($tolak = $this->tolakJikaPeriodeTidakAktif($idKelas)) {
+            return $tolak;
         }
 
         // Presensi yang sudah ditutup tidak boleh diubah sebelum dibuka kembali.
@@ -155,7 +149,7 @@ class PresensiController extends Controller
 
         $validated = $request->validate([
             'presensi' => ['required', 'array', 'min:1'],
-            'presensi.*.id_krs' => ['required', 'integer'],
+            'presensi.*.id_krs' => ['required', 'integer', 'distinct'],
             'presensi.*.status' => ['required', 'string', Rule::in(self::STATUS)],
         ]);
 
@@ -281,6 +275,100 @@ class PresensiController extends Controller
         ], 'Presensi ditutup.');
     }
 
+    /**
+     * Ubah tanggal/materi pertemuan. Body: { "tanggal": "2026-12-04", "materi": "..." } (keduanya opsional).
+     */
+    public function updatePertemuan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
+    {
+        if (! $this->kelasMilikDosen($request, $idKelas)) {
+            return $this->kelasTidakDitemukan();
+        }
+
+        if ($this->findPertemuan($idKelas, $idPertemuan) === null) {
+            return $this->pertemuanTidakDitemukan();
+        }
+
+        if ($tolak = $this->tolakJikaPeriodeTidakAktif($idKelas)) {
+            return $tolak;
+        }
+
+        $validated = $request->validate([
+            'tanggal' => ['sometimes', 'required', 'date_format:Y-m-d'],
+            'materi' => ['sometimes', 'nullable', 'string', 'max:255'],
+        ]);
+
+        if ($validated === []) {
+            return response()->json(['message' => 'Tidak ada data yang diubah.'], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        if (isset($validated['tanggal']) && ($tolak = $this->tolakJikaDiLuarPeriode($idKelas, $validated['tanggal']))) {
+            return $tolak;
+        }
+
+        DB::table('pertemuan')->where('id_pertemuan', $idPertemuan)->update($validated);
+
+        return response()->json(['message' => 'Pertemuan berhasil diubah.']);
+    }
+
+    /**
+     * Hapus pertemuan. Ditolak bila sudah ada data presensi di dalamnya.
+     */
+    public function destroyPertemuan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
+    {
+        if (! $this->kelasMilikDosen($request, $idKelas)) {
+            return $this->kelasTidakDitemukan();
+        }
+
+        if ($this->findPertemuan($idKelas, $idPertemuan) === null) {
+            return $this->pertemuanTidakDitemukan();
+        }
+
+        if ($tolak = $this->tolakJikaPeriodeTidakAktif($idKelas)) {
+            return $tolak;
+        }
+
+        if (DB::table('presensi')->where('id_pertemuan', $idPertemuan)->exists()) {
+            return response()->json([
+                'message' => 'Pertemuan ini sudah memiliki data presensi sehingga tidak dapat dihapus.',
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        DB::table('pertemuan')->where('id_pertemuan', $idPertemuan)->delete();
+
+        return response()->json(['message' => 'Pertemuan berhasil dihapus.']);
+    }
+
+    private function tolakJikaPeriodeTidakAktif(int $idKelas): ?JsonResponse
+    {
+        if (PeriodeAktif::kelasAktif($idKelas)) {
+            return null;
+        }
+
+        return response()->json([
+            'message' => PeriodeAktif::pesanKelasTidakAktif(),
+        ], Response::HTTP_UNPROCESSABLE_ENTITY);
+    }
+
+    private function tolakJikaDiLuarPeriode(int $idKelas, string $tanggal): ?JsonResponse
+    {
+        $periode = PeriodeAktif::periodeKelas($idKelas);
+
+        if ($periode === null) {
+            return null;
+        }
+
+        $mulai = substr((string) $periode->tgl_mulai, 0, 10);
+        $selesai = substr((string) $periode->tgl_selesai, 0, 10);
+
+        if (($mulai !== '' && $tanggal < $mulai) || ($selesai !== '' && $tanggal > $selesai)) {
+            return response()->json([
+                'message' => 'Tanggal harus berada dalam periode akademik ('.$mulai.' s.d. '.$selesai.').',
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        return null;
+    }
+
     private function ubahJendela(Request $request, int $idKelas, int $idPertemuan, array $data, string $pesan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -291,9 +379,8 @@ class PresensiController extends Controller
             return $this->pertemuanTidakDitemukan();
         }
 
-        // Menutup tetap boleh, supaya jendela yang tertinggal terbuka di periode lama bisa dirapikan.
-        if (isset($data['presensi_dibuka_at']) && PeriodeKelas::aktif($idKelas) === null) {
-            return $this->periodeTidakAktif();
+        if ($tolak = $this->tolakJikaPeriodeTidakAktif($idKelas)) {
+            return $tolak;
         }
 
         DB::table('pertemuan')->where('id_pertemuan', $idPertemuan)->update($data);
@@ -314,13 +401,6 @@ class PresensiController extends Controller
         $dosen = DosenProfil::findByAkun((int) $request->user()->id_akun);
 
         return $dosen !== null && DosenProfil::mengampuKelas($dosen->kode_dosen, $idKelas);
-    }
-
-    private function periodeTidakAktif(): JsonResponse
-    {
-        return response()->json([
-            'message' => 'Kelas di luar periode aktif tidak dapat diubah presensinya.',
-        ], Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
     private function kelasTidakDitemukan(): JsonResponse

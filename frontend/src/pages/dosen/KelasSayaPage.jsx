@@ -6,10 +6,19 @@ import Alert from "../../components/ui/Alert";
 import EmptyState from "../../components/ui/EmptyState";
 import PageHeader from "../../components/ui/PageHeader";
 import "./DosenPages.css";
+import "./DosenResponsive.css";
 
 // Samakan dengan path menu dosen di routes/navigation.js.
 const PRESENSI_PATH = "/dosen/presensi";
 const NILAI_PATH = "/dosen/nilai";
+
+// Asumsi: 1 = Senin ... 7 = Minggu. Jika kolom hari sudah berupa teks, ditampilkan apa adanya.
+const NAMA_HARI = ["", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+
+function namaHari(value) {
+  const angka = Number(value);
+  return Number.isInteger(angka) && NAMA_HARI[angka] ? NAMA_HARI[angka] : String(value ?? "-");
+}
 
 function formatJam(value) {
   return value ? String(value).slice(0, 5) : "-";
@@ -82,7 +91,7 @@ function KelasDetail({ idKelas }) {
         <ul className="dsn-list">
           {jadwal.map((item, index) => (
             <li key={`${item.hari}-${item.jam_mulai}-${index}`}>
-              {item.hari}, {formatJam(item.jam_mulai)} -{" "}
+              {namaHari(item.hari)}, {formatJam(item.jam_mulai)} -{" "}
               {formatJam(item.jam_selesai)}
               {item.nama_ruang ? ` · ${item.nama_ruang}` : ""}
             </li>

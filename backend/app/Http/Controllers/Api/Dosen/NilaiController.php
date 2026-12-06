@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\Dosen;
 
 use App\Http\Controllers\Controller;
 use App\Support\DosenProfil;
-use App\Support\PeriodeKelas;
+use App\Support\PeriodeAktif;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +14,7 @@ class NilaiController extends Controller
 {
     /**
      * Daftar mahasiswa di satu kelas beserta nilai saat ini.
+     * Boleh dilihat untuk kelas periode lalu; hanya mengubah yang dibatasi ke periode aktif.
      */
     public function index(Request $request, int $idKelas): JsonResponse
     {
@@ -43,18 +44,18 @@ class NilaiController extends Controller
             return response()->json(['message' => 'Kelas tidak ditemukan.'], Response::HTTP_NOT_FOUND);
         }
 
-        if (PeriodeKelas::aktif($idKelas) === null) {
+        // A-01: nilai kelas periode lalu tidak boleh diubah.
+        if (! PeriodeAktif::kelasAktif($idKelas)) {
             return response()->json([
-                'message' => 'Nilai kelas di luar periode aktif tidak dapat diubah.',
+                'message' => PeriodeAktif::pesanKelasTidakAktif(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
+        // N-06: 'distinct' menolak id_krs yang sama dua kali dalam satu permintaan.
         $validated = $request->validate([
             'nilai' => ['required', 'array', 'min:1'],
             'nilai.*.id_krs' => ['required', 'integer', 'distinct'],
             'nilai.*.nilai_angka' => ['required', 'numeric', 'min:0', 'max:100'],
-        ], [
-            'nilai.*.id_krs.distinct' => 'Satu mahasiswa hanya boleh muncul sekali dalam satu penyimpanan nilai.',
         ]);
 
         $dosen = DosenProfil::findByAkun((int) $request->user()->id_akun);
