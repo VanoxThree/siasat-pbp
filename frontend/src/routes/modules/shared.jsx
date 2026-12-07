@@ -1,7 +1,7 @@
 import ChangePasswordPage from "../../pages/account/ChangePasswordPage";
 import GuidePage from "../../pages/account/GuidePage";
 
-/** [Bersama] Menu untuk semua role. */
+/** [Bersama] Menu yang dipakai lintas role. */
 export const guideModule = {
   path: "panduan",
   label: "Panduan",
