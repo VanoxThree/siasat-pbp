@@ -133,6 +133,7 @@ Hasil build frontend dibuat di `frontend/dist`.
 - Endpoint yang mengembalikan data umumnya menggunakan JSON. Endpoint berakhiran `/pdf` mengembalikan file PDF; endpoint unduh file mengembalikan file yang diminta.
 - Request yang mengirim JSON sebaiknya menyertakan `Accept: application/json` dan `Content-Type: application/json`. Upload file menggunakan `multipart/form-data`.
 - Autentikasi menggunakan session cookie Laravel Sanctum, bukan bearer token. Frontend sudah mengirim cookie, mengambil CSRF cookie, dan mengulang request satu kali jika token CSRF kedaluwarsa.
+- Client selain frontend ini (Postman, Bruno) wajib mengirim header `Origin: http://localhost:5173` di setiap request. Tanpa itu `/api/auth/me` menghasilkan `401` walaupun login `200`. Contoh lengkap ada di [`docs/api-testing.md`](docs/api-testing.md).
 - Untuk client selain frontend ini, ambil CSRF cookie melalui `GET /sanctum/csrf-cookie` sebelum request yang mengubah data, simpan cookie dari server, lalu kirim `X-XSRF-TOKEN` bersama cookie tersebut.
 - `GET /api/auth/me` mengembalikan akun yang sedang login. Endpoint ber-role mensyaratkan akun aktif dengan role yang sesuai.
 - Parameter dalam `{kurung}` adalah nilai dinamis, misalnya `{idKelas}`. `GET` juga menerima metode `HEAD`.

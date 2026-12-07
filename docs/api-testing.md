@@ -22,18 +22,31 @@ Akun pada contoh adalah akun demo lokal. Jangan gunakan kredensial demo pada ser
 Untuk request JSON, gunakan:
 
 ```http
+Origin: http://localhost:5173
 Accept: application/json
 Content-Type: application/json
 ```
 
+Header `Origin` (atau `Referer`) wajib dikirim di **setiap** request, termasuk `csrf-cookie` dan login. Postman/Bruno tidak mengirimnya otomatis. Tanpa header ini Sanctum tidak memakai sesi: login tetap `200`, tetapi `GET /api/auth/me` menghasilkan `401 Unauthorized`. Nilainya harus termasuk domain stateful Sanctum, misalnya `http://localhost:5173`.
+
 API menggunakan session cookie Sanctum, bukan bearer token. Di Postman/Bruno:
 
 1. Kirim `GET {{baseUrl}}/sanctum/csrf-cookie`.
-2. Pastikan client menyimpan cookie `laravel_session` dan `XSRF-TOKEN`.
+2. Pastikan client menyimpan cookie `laravel-session` dan `XSRF-TOKEN`.
 3. Pada request `POST`, `PUT`, dan `DELETE`, kirim cookie sesi serta header `X-XSRF-TOKEN` yang berisi nilai URL-decoded dari cookie `XSRF-TOKEN`.
 4. Login melalui `POST /api/auth/login`. Gunakan cookie sesi yang sama pada request berikutnya. Logout untuk mengakhiri sesi.
 
 Frontend SIASAT melakukan pengelolaan cookie dan CSRF secara otomatis.
+
+### Koleksi Postman siap pakai
+
+[`SIASAT_API.postman_collection.json`](SIASAT_API.postman_collection.json) menjalankan API-01 sampai API-15 berurutan. Header, token CSRF, dan ID diisi otomatis.
+
+1. Jalankan backend dengan data demo yang masih baru.
+2. Di Postman pilih **Import**, lalu pilih berkas tersebut.
+3. Buka koleksinya dan pilih **Run**.
+
+Koleksi ini mengubah data (KRS, nilai, pembayaran), jadi hanya untuk basis data pengembangan. Jika dijalankan ulang pada data yang sama, sebagian skenario akan gagal.
 
 ## 2. Cakupan endpoint utama
 
@@ -387,25 +400,25 @@ Catat status HTTP dan hasil aktual. Isi kolom **Aktual** serta **Hasil** setelah
 
 | ID     | Skenario                                             | Ekspektasi                                                                              | Aktual (status/body)                  | Hasil       |
 | ------ | ---------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------- | ----------- |
-| API-01 | `GET /api/health`                                    | `200`; `status` bernilai `ok`.                                                          | "status": "ok                         | Sudah       |
-| API-02 | Login dengan kredensial valid                        | `200`; response memuat `akun` dan cookie sesi.                                          | [ISI]                                 | Belum diuji |
-| API-03 | Login dengan password salah                          | `401`; response memuat pesan kesalahan.                                                 | Username/email atau kata sandi salah. | Belum diuji |
-| API-04 | `GET /api/auth/me` setelah login                     | `200`; role dan profil sesuai akun.                                                     | [ISI]                                 | Belum diuji |
-| API-05 | `GET /api/auth/me` tanpa sesi                        | `401 Unauthorized`.                                                                     | [ISI]                                 | Belum diuji |
-| API-06 | Mahasiswa mengajukan kelas yang tersedia             | `201 Created`; pengajuan berstatus `DIAJUKAN`.                                          | [ISI]                                 | Belum diuji |
-| API-07 | Mahasiswa mengajukan kelas yang sama lagi            | `409 Conflict`; kelas terdeteksi sudah diambil.                                         | [ISI]                                 | Belum diuji |
-| API-08 | Dosen wali menyetujui KRS yang diajukan              | `200`; pesan sukses dan status berubah menjadi `DISETUJUI`.                             | [ISI]                                 | Belum diuji |
-| API-09 | Dosen input nilai valid untuk peserta kelas          | `200`; pesan `Nilai berhasil disimpan.`                                                 | [ISI]                                 | Belum diuji |
-| API-10 | Dosen mengirim nilai di luar rentang                 | `422 Unprocessable Entity`.                                                             | [ISI]                                 | Belum diuji |
-| API-11 | Mahasiswa melihat hasil studi setelah nilai disimpan | `200`; nilai dan IPS sesuai data tersimpan.                                             | [ISI]                                 | Belum diuji |
-| API-12 | Mahasiswa meminta VA untuk tagihan belum lunas       | `201 Created` jika VA baru dibuat; `200` jika VA aktif dengan bank yang sama sudah ada. | [ISI]                                 | Belum diuji |
-| API-13 | Mahasiswa melakukan simulasi setelah VA dibuat       | `200`; status tagihan menjadi `LUNAS`.                                                  | [ISI]                                 | Belum diuji |
-| API-14 | Mahasiswa mengakses `GET /api/admin/dasbor`          | `403 Forbidden`.                                                                        | [ISI]                                 | Belum diuji |
-| API-15 | Logout lalu periksa sesi                             | Logout `200`; request `GET /api/auth/me` berikutnya `401`.                              | [ISI]                                 | Belum diuji |
+| API-01 | `GET /api/health`                                    | `200`; `status` bernilai `ok`.                                                          | `200`; `status` = `ok`. | Lulus |
+| API-02 | Login dengan kredensial valid                        | `200`; response memuat `akun` dan cookie sesi.                                          | `200`; response memuat `akun` dengan role `MAHASISWA`. | Lulus |
+| API-03 | Login dengan password salah                          | `401`; response memuat pesan kesalahan.                                                 | `401`; `Username/email atau kata sandi salah.` | Lulus |
+| API-04 | `GET /api/auth/me` setelah login                     | `200`; role dan profil sesuai akun.                                                     | `200`; role `MAHASISWA`. | Lulus |
+| API-05 | `GET /api/auth/me` tanpa sesi                        | `401 Unauthorized`.                                                                     | `401`; `Unauthenticated.` | Lulus |
+| API-06 | Mahasiswa mengajukan kelas yang tersedia             | `201 Created`; pengajuan berstatus `DIAJUKAN`.                                          | `201`; `Mata kuliah diajukan, menunggu persetujuan dosen wali` | Lulus |
+| API-07 | Mahasiswa mengajukan kelas yang sama lagi            | `409 Conflict`; kelas terdeteksi sudah diambil.                                         | `409`; `Matakuliah pada kelas ini sudah diambil.` | Lulus |
+| API-08 | Dosen wali menyetujui KRS yang diajukan              | `200`; pesan sukses dan status berubah menjadi `DISETUJUI`.                             | `200`; `KRS berhasil disetujui.` | Lulus |
+| API-09 | Dosen input nilai valid untuk peserta kelas          | `200`; pesan `Nilai berhasil disimpan.`                                                 | `200`; `Nilai berhasil disimpan.` | Lulus |
+| API-10 | Dosen mengirim nilai di luar rentang                 | `422 Unprocessable Entity`.                                                             | `422`; `The nilai.0.nilai_angka field must not be greater than 100.` | Lulus |
+| API-11 | Mahasiswa melihat hasil studi setelah nilai disimpan | `200`; nilai dan IPS sesuai data tersimpan.                                             | `200`; `ips` 4, `total_sks` 13. | Lulus |
+| API-12 | Mahasiswa meminta VA untuk tagihan belum lunas       | `201 Created` jika VA baru dibuat; `200` jika VA aktif dengan bank yang sama sudah ada. | `201`; VA baru dibuat, tagihan `BELUM_LUNAS`. | Lulus |
+| API-13 | Mahasiswa melakukan simulasi setelah VA dibuat       | `200`; status tagihan menjadi `LUNAS`.                                                  | `200`; tagihan `LUNAS`. | Lulus |
+| API-14 | Mahasiswa mengakses `GET /api/admin/dasbor`          | `403 Forbidden`.                                                                        | `403`; `Anda tidak memiliki hak akses untuk fitur ini.` | Lulus |
+| API-15 | Logout lalu periksa sesi                             | Logout `200`; request `GET /api/auth/me` berikutnya `401`.                              | Logout `200`; `/api/auth/me` berikutnya `401`. | Lulus |
 
 **Catatan test / kendala data atau environment:**
 
-[ISI CATATAN]
+Dijalankan 8 Desember 2026 dengan koleksi Postman di atas memakai Newman (bukan aplikasi Postman/Bruno), pada MariaDB 10.11 dengan data demo baru, commit `e0433ae`. API-12 hanya menguji pembuatan VA baru (`201`). Pesan validasi API-10 masih berbahasa Inggris.
 
 ## 5. Tangkapan layar fitur utama
 
@@ -445,8 +458,8 @@ Catat status HTTP dan hasil aktual. Isi kolom **Aktual** serta **Hasil** setelah
 | Ringkasan       | Jumlah |
 | --------------- | -----: |
 | Total test case |     15 |
-| Lulus           |  [ISI] |
-| Gagal           |  [ISI] |
-| Belum diuji     |  [ISI] |
+| Lulus           |     15 |
+| Gagal           |      0 |
+| Belum diuji     |      0 |
 
-**Kesimpulan:** [ISI KESIMPULAN PENGUJIAN]
+**Kesimpulan:** Ke-15 skenario menghasilkan status HTTP sesuai ekspektasi pada lingkungan di atas.
