@@ -31,6 +31,7 @@ use App\Http\Controllers\Api\Mahasiswa\RekapPembayaranController as MahasiswaRek
 use App\Http\Controllers\Api\Mahasiswa\TagihanController as MahasiswaTagihanController;
 use App\Http\Controllers\Api\Mahasiswa\TranskripController as MahasiswaTranskripController;
 use App\Http\Middleware\CatatRiwayatAdmin;
+use App\Http\Middleware\TolakKarakterKontrol;
 use App\Http\Middleware\TolakNilaiBoolean;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -117,7 +118,7 @@ Route::middleware(['auth:sanctum', 'role:DOSEN'])
         ]))->name('session-check');
     });
 
-Route::middleware(['auth:sanctum', 'role:ADMIN', TolakNilaiBoolean::class, CatatRiwayatAdmin::class])
+Route::middleware(['auth:sanctum', 'role:ADMIN', TolakNilaiBoolean::class, TolakKarakterKontrol::class, CatatRiwayatAdmin::class])
     ->prefix('admin')
     ->name('api.admin.')
     ->group(function (): void {

@@ -43,6 +43,7 @@ class MatakuliahController extends Controller
 
     /**
      * Update a course. Its code stays the same because classes refer to it.
+     * Credits and study program are locked while students take it in the active period.
      */
     public function update(MatakuliahRequest $request, string $kodeMk): JsonResponse
     {
@@ -55,7 +56,25 @@ class MatakuliahController extends Controller
         $data = $request->validated();
         $data['sks'] = $data['sks_teori'] + $data['sks_praktik'];
 
-        DB::table('matakuliah')->where('kode_mk', $kodeMk)->update($data);
+        // Diperiksa dan disimpan dalam satu transaksi supaya KRS baru tidak menyelip di antaranya.
+        $terkunci = DB::transaction(function () use ($kodeMk, $data): bool {
+            $lama = DB::table('matakuliah')->where('kode_mk', $kodeMk)->lockForUpdate()->first();
+            $berubah = (int) $lama->sks !== (int) $data['sks'] || (int) $lama->id_prodi !== (int) $data['id_prodi'];
+
+            if ($berubah && $this->adaPesertaPeriodeAktif($kodeMk)) {
+                return true;
+            }
+
+            DB::table('matakuliah')->where('kode_mk', $kodeMk)->update($data);
+
+            return false;
+        });
+
+        if ($terkunci) {
+            return response()->json([
+                'message' => 'SKS dan program studi tidak dapat diubah karena mata kuliah ini sedang diambil mahasiswa pada periode aktif.',
+            ], Response::HTTP_CONFLICT);
+        }
 
         return response()->json([
             'message' => 'Mata kuliah berhasil diperbarui.',
@@ -85,6 +104,17 @@ class MatakuliahController extends Controller
         return response()->json([
             'message' => 'Mata kuliah berhasil dihapus.',
         ]);
+    }
+
+    private function adaPesertaPeriodeAktif(string $kodeMk): bool
+    {
+        return DB::table('krs')
+            ->join('kelas', 'kelas.id_kelas', '=', 'krs.id_kelas')
+            ->join('periode_akademik', 'periode_akademik.id_periode', '=', 'kelas.id_periode')
+            ->where('kelas.kode_mk', $kodeMk)
+            ->where('periode_akademik.is_aktif', true)
+            ->whereIn('krs.status', ['DIAJUKAN', 'DISETUJUI'])
+            ->exists();
     }
 
     private function matakuliahQuery(): Builder

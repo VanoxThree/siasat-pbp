@@ -61,7 +61,7 @@ class TagihanRequest extends FormRequest
     public function rules(): array
     {
         $rules = [
-            'jatuh_tempo' => ['nullable', 'date_format:Y-m-d'],
+            'jatuh_tempo' => ['bail', 'nullable', 'string', 'date_format:Y-m-d'],
             'detail' => ['required', 'array', 'min:1', 'max:20'],
             'detail.*.nama_komponen' => ['required', 'string', 'max:100'],
             'detail.*.nominal' => ['required', 'numeric', 'gt:0', 'max:999999999', 'decimal:0,2'],
@@ -99,6 +99,7 @@ class TagihanRequest extends FormRequest
             'id_periode.exists' => 'Periode akademik tidak ditemukan.',
             'id_periode.integer' => 'Periode akademik tidak valid.',
             'jenis.in' => 'Jenis tagihan tidak valid.',
+            'jatuh_tempo.string' => 'Jatuh tempo harus berformat tahun-bulan-tanggal.',
             'jatuh_tempo.date_format' => 'Jatuh tempo harus berformat tahun-bulan-tanggal.',
         ];
     }

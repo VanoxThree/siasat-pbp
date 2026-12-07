@@ -322,7 +322,7 @@ class TagihanController extends Controller
 
             if (round((float) $data['nominal_bayar'], 2) !== round((float) $va->nominal, 2)) {
                 throw ValidationException::withMessages([
-                    'nominal_bayar' => 'Nominal bayar harus sama dengan nominal virtual account (Rp '.number_format((float) $va->nominal, 0, ',', '.').').',
+                    'nominal_bayar' => 'Nominal bayar harus sama dengan nominal virtual account (Rp '.$this->rupiah((float) $va->nominal).').',
                 ]);
             }
 
@@ -571,5 +571,15 @@ class TagihanController extends Controller
     private function conflict(string $message): JsonResponse
     {
         return response()->json(['message' => $message], Response::HTTP_CONFLICT);
+    }
+
+    /**
+     * Sen hanya ditampilkan bila ada, supaya angka di pesan tidak dibulatkan.
+     */
+    private function rupiah(float $nominal): string
+    {
+        $desimal = (int) round($nominal * 100) % 100 === 0 ? 0 : 2;
+
+        return number_format($nominal, $desimal, ',', '.');
     }
 }

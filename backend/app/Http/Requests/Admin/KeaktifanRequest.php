@@ -45,7 +45,7 @@ class KeaktifanRequest extends FormRequest
         $rules = [
             'id_kategori' => ['required', 'integer', Rule::exists('kategori_keaktifan', 'id_kategori')],
             'nama_kegiatan' => ['required', 'string', 'max:150'],
-            'tanggal_kegiatan' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
+            'tanggal_kegiatan' => ['bail', 'required', 'string', 'date_format:Y-m-d', 'before_or_equal:today'],
             'poin' => ['required', 'integer', 'min:1', 'max:'.self::POIN_MAKS],
             'keterangan' => ['nullable', 'string', 'max:255'],
         ];
@@ -65,6 +65,7 @@ class KeaktifanRequest extends FormRequest
         return [
             'required' => ':attribute wajib diisi.',
             'integer' => ':attribute harus berupa bilangan bulat.',
+            'tanggal_kegiatan.string' => 'Tanggal kegiatan harus berformat tahun-bulan-tanggal.',
             'min' => ':attribute minimal :min.',
             'poin.max' => 'Poin maksimal :max.',
             'nama_kegiatan.max' => 'Nama kegiatan maksimal :max karakter.',

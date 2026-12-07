@@ -19,6 +19,26 @@ class PeriodeAkademikRequest extends FormRequest
     }
 
     /**
+     * Jadwal wajib menyertakan jam, supaya tanggal tutup tidak diam-diam berarti pukul 00:00.
+     */
+    private const FORMAT_WAKTU = 'date_format:Y-m-d\TH:i,Y-m-d\TH:i:s,Y-m-d H:i,Y-m-d H:i:s';
+
+    /**
+     * Aturan "after" membaca kolom pembandingnya mentah-mentah, sehingga angka atau array di sana
+     * membuat galat 500. Nilai bukan teks diganti teks yang pasti ditolak aturan tanggal.
+     */
+    protected function prepareForValidation(): void
+    {
+        foreach (['tgl_mulai', 'tgl_selesai', 'reg_ulang_buka', 'reg_ulang_tutup', 'krs_buka', 'krs_tutup'] as $kolom) {
+            $nilai = $this->input($kolom);
+
+            if ($nilai !== null && ! is_string($nilai)) {
+                $this->merge([$kolom => 'tidak valid']);
+            }
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, list<mixed>>
@@ -48,12 +68,12 @@ class PeriodeAkademikRequest extends FormRequest
                     ->where('tahun_ajaran', $this->input('tahun_ajaran'))
                     ->ignore($idPeriode, 'id_periode'),
             ],
-            'tgl_mulai' => ['required', 'date'],
-            'tgl_selesai' => ['required', 'date', 'after:tgl_mulai'],
-            'reg_ulang_buka' => ['required', 'date'],
-            'reg_ulang_tutup' => ['required', 'date', 'after:reg_ulang_buka'],
-            'krs_buka' => ['required', 'date'],
-            'krs_tutup' => ['required', 'date', 'after:krs_buka'],
+            'tgl_mulai' => ['bail', 'required', 'string', 'date_format:Y-m-d'],
+            'tgl_selesai' => ['bail', 'required', 'string', 'date_format:Y-m-d', 'after:tgl_mulai'],
+            'reg_ulang_buka' => ['bail', 'required', 'string', self::FORMAT_WAKTU],
+            'reg_ulang_tutup' => ['bail', 'required', 'string', self::FORMAT_WAKTU, 'after:reg_ulang_buka'],
+            'krs_buka' => ['bail', 'required', 'string', self::FORMAT_WAKTU],
+            'krs_tutup' => ['bail', 'required', 'string', self::FORMAT_WAKTU, 'after:krs_buka'],
         ];
     }
 
@@ -106,7 +126,12 @@ class PeriodeAkademikRequest extends FormRequest
     {
         return [
             'required' => ':attribute wajib diisi.',
-            'date' => ':attribute harus berupa tanggal yang valid.',
+            'string' => ':attribute harus berupa teks.',
+            'date_format' => ':attribute harus berupa tanggal yang valid.',
+            'reg_ulang_buka.date_format' => 'Pembukaan registrasi ulang harus berisi tanggal dan jam.',
+            'reg_ulang_tutup.date_format' => 'Penutupan registrasi ulang harus berisi tanggal dan jam.',
+            'krs_buka.date_format' => 'Pembukaan KRS harus berisi tanggal dan jam.',
+            'krs_tutup.date_format' => 'Penutupan KRS harus berisi tanggal dan jam.',
             'tahun_ajaran.regex' => 'Tahun ajaran harus berformat 2026/2027.',
             'tipe_semester.in' => 'Tipe semester harus GANJIL, GENAP, atau PENDEK.',
             'tipe_semester.unique' => 'Periode untuk tahun ajaran dan tipe semester ini sudah ada.',
