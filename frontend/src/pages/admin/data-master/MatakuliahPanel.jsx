@@ -13,6 +13,7 @@ import EmptyState from "../../../components/ui/EmptyState";
 import FormCard from "../../../components/ui/FormCard";
 import FormField from "../../../components/ui/FormField";
 import useCrudPage from "../../../hooks/useCrudPage";
+import FilterInfo from "./FilterInfo";
 
 const EMPTY_VALUES = {
   kode_mk: "",
@@ -86,8 +87,13 @@ function validate(values) {
 }
 
 /** [Admin] Tab Mata Kuliah (BR-05). */
-function MatakuliahPanel() {
-  const [prodiOptions, setProdiOptions] = useState([]);
+function MatakuliahPanel({
+  prodiId,
+  onShowAll,
+  onOpenFakultas,
+  onOpenProdi,
+}) {
+  const [prodiList, setProdiList] = useState(null);
 
   const crud = useCrudPage({
     listRequest: listMatakuliahRequest,
@@ -105,17 +111,12 @@ function MatakuliahPanel() {
     listProdiRequest()
       .then((response) => {
         if (!ignore) {
-          setProdiOptions(
-            response.data.map((prodi) => ({
-              value: String(prodi.id_prodi),
-              label: `${prodi.kode_prodi} - ${prodi.nama_prodi} (${prodi.jenjang})`,
-            })),
-          );
+          setProdiList(response.data);
         }
       })
       .catch(() => {
         if (!ignore) {
-          setProdiOptions([]);
+          setProdiList([]);
         }
       });
 
@@ -123,6 +124,11 @@ function MatakuliahPanel() {
       ignore = true;
     };
   }, []);
+
+  const prodiOptions = (prodiList ?? []).map((prodi) => ({
+    value: String(prodi.id_prodi),
+    label: `${prodi.kode_prodi} - ${prodi.nama_prodi} (${prodi.jenjang})`,
+  }));
 
   const isEditing = crud.form?.mode === "edit";
   const totalSks =
@@ -238,13 +244,50 @@ function MatakuliahPanel() {
     },
   ];
 
+  const rows = prodiId
+    ? crud.items?.filter((matakuliah) => String(matakuliah.id_prodi) === prodiId)
+    : crud.items;
+  const prodi = prodiList?.find((item) => String(item.id_prodi) === prodiId);
+  const prodiLabel =
+    prodiOptions.find((option) => option.value === prodiId)?.label ??
+    (prodiList === null ? "Memuat..." : "Program studi tidak ditemukan");
+
+  /** [Admin] Saat difilter, prodi di formulir tambah langsung terisi. */
+  function openCreateForm() {
+    crud.openCreateForm();
+
+    if (prodiId) {
+      crud.setFieldValue("id_prodi", prodiId);
+    }
+  }
+
   return (
     <div className="app-stack">
+      {prodiId && (
+        <FilterInfo
+          trail={[
+            { label: "Fakultas", onClick: onOpenFakultas },
+            ...(prodi
+              ? [
+                  {
+                    label: `${prodi.kode_fakultas} - ${prodi.nama_fakultas}`,
+                    onClick: () => onOpenProdi(prodi.id_fakultas),
+                  },
+                ]
+              : []),
+            { label: prodiLabel },
+            { label: "Mata Kuliah" },
+          ]}
+          showAllLabel="Tampilkan semua mata kuliah"
+          onShowAll={onShowAll}
+        />
+      )}
+
       <div className="app-toolbar">
         <button
           type="button"
           className="app-button"
-          onClick={crud.openCreateForm}
+          onClick={openCreateForm}
           disabled={crud.form !== null}
         >
           Tambah mata kuliah
@@ -278,18 +321,26 @@ function MatakuliahPanel() {
 
       {crud.loadError && <Alert>{crud.loadError}</Alert>}
 
-      {crud.items?.length === 0 && (
+      {rows?.length === 0 && (
         <EmptyState
           icon="master-data"
-          title="Belum ada mata kuliah"
-          text="Klik Tambah mata kuliah untuk membuat data pertama."
+          title={
+            prodiId
+              ? "Belum ada mata kuliah di program studi ini"
+              : "Belum ada mata kuliah"
+          }
+          text={
+            prodiId
+              ? "Klik Tambah mata kuliah untuk menambahkannya."
+              : "Klik Tambah mata kuliah untuk membuat data pertama."
+          }
         />
       )}
 
-      {crud.items?.length > 0 && (
+      {rows?.length > 0 && (
         <DataTable
           columns={columns}
-          rows={crud.items}
+          rows={rows}
           getRowKey={(matakuliah) => matakuliah.kode_mk}
         />
       )}

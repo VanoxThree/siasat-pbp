@@ -24,6 +24,16 @@ function DataMasterPage() {
     ? requestedTab
     : TABS[0].key;
 
+  const fakultasId = searchParams.get("fakultas");
+  const prodiId = searchParams.get("prodi");
+
+  /** [Admin] Pindah tab dengan filter; tombol Kembali browser tetap berfungsi. */
+  const openFiltered = (tab, name, id) =>
+    setSearchParams({ tab, [name]: String(id) });
+  const showAll = (tab) => setSearchParams({ tab }, { replace: true });
+  const openFakultas = () => setSearchParams({ tab: "fakultas" });
+  const openProdi = (id) => openFiltered("prodi", "fakultas", id);
+
   return (
     <div className="app-stack">
       <PageHeader
@@ -38,9 +48,25 @@ function DataMasterPage() {
         label="Jenis data master"
       />
 
-      {activeKey === "fakultas" && <FakultasPanel />}
-      {activeKey === "prodi" && <ProdiPanel />}
-      {activeKey === "matakuliah" && <MatakuliahPanel />}
+      {activeKey === "fakultas" && (
+        <FakultasPanel onOpenProdi={openProdi} />
+      )}
+      {activeKey === "prodi" && (
+        <ProdiPanel
+          fakultasId={fakultasId}
+          onShowAll={() => showAll("prodi")}
+          onOpenFakultas={openFakultas}
+          onOpenMatakuliah={(id) => openFiltered("matakuliah", "prodi", id)}
+        />
+      )}
+      {activeKey === "matakuliah" && (
+        <MatakuliahPanel
+          prodiId={prodiId}
+          onShowAll={() => showAll("matakuliah")}
+          onOpenFakultas={openFakultas}
+          onOpenProdi={openProdi}
+        />
+      )}
       {activeKey === "ruang" && <RuangPanel />}
       {activeKey === "skala-nilai" && <SkalaNilaiPanel />}
     </div>
