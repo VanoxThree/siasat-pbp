@@ -365,4 +365,6 @@ Route::middleware(['auth:sanctum', 'role:DOSEN', TolakNilaiBoolean::class])
             ->where('idKelas', '[0-9]{1,18}')->name('presensi.index');
         Route::get('/presensi/{idKelas}/rekap', [DosenPresensiController::class, 'rekap'])
             ->where('idKelas', '[0-9]{1,18}')->name('presensi.rekap');
+        Route::patch('/presensi/{idKelas}/pertemuan/{idPertemuan}', [DosenPresensiController::class, 'updatePertemuan']);
+        Route::delete('/presensi/{idKelas}/pertemuan/{idPertemuan}', [DosenPresensiController::class, 'destroyPertemuan']);
     });
