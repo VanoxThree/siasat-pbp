@@ -16,9 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KartuStudiController extends Controller
 {
-    /**
-     * Return student banner info, academic periods, and study card courses for the selected period.
-     */
+    /** [Mahasiswa] Daftar mata kuliah di Kartu Studi. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -69,9 +67,7 @@ class KartuStudiController extends Controller
         ]);
     }
 
-    /**
-     * Delete a course entry from the student's study card when the KRS window is still open and ungraded.
-     */
+    /** [Mahasiswa] Hapus mata kuliah selama KRS masih dibuka dan belum dinilai. */
     public function destroy(Request $request, int $idKrs): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -119,7 +115,7 @@ class KartuStudiController extends Controller
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        // Cek dan hapus dalam satu transaksi, supaya presensi tidak bisa masuk di sela keduanya.
+        // [Mahasiswa] Cek dan hapus dalam satu transaksi.
         $terhapus = DB::transaction(function () use ($idKrs): bool {
             if (DB::table('presensi')->where('id_krs', $idKrs)->exists()) {
                 return false;
@@ -141,9 +137,7 @@ class KartuStudiController extends Controller
         ]);
     }
 
-    /**
-     * Export approved courses for the selected period as Kartu Studi Tetap PDF.
-     */
+    /** [Mahasiswa] Unduh Kartu Studi Tetap PDF. */
     public function pdf(Request $request): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -341,4 +335,3 @@ class KartuStudiController extends Controller
         });
     }
 }
-

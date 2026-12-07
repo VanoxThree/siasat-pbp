@@ -5,10 +5,7 @@ namespace App\Database;
 use Illuminate\Database\SQLiteConnection;
 use Throwable;
 
-/**
- * Laravel baru menghormati transaction_mode mulai PHP 8.4. Di bawahnya transaksi selalu DEFERRED,
- * sehingga dua permintaan yang membaca lalu menulis bisa saling mengunci dan langsung galat.
- */
+/** [Bersama] Paksa transaksi IMMEDIATE di bawah PHP 8.4 agar tulis serentak tidak galat. */
 class KoneksiSqlite extends SQLiteConnection
 {
     protected function executeBeginTransactionStatement()
@@ -19,7 +16,7 @@ class KoneksiSqlite extends SQLiteConnection
             return;
         }
 
-        // PDO tetap mencatat ada transaksi; isinya diganti dengan yang langsung memegang kunci tulis.
+        // [Bersama] Ganti transaksi PDO dengan yang langsung mengunci tulis.
         $pdo = $this->getPdo();
         $pdo->exec('ROLLBACK');
 

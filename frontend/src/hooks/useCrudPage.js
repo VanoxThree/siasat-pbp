@@ -1,22 +1,6 @@
 import { useEffect, useState } from "react";
 
-/**
- * Logika bersama halaman manajemen data admin: memuat daftar, membuka formulir tambah atau ubah,
- * validasi sisi klien, mengirim ke server, dan menjalankan aksi baris (hapus, aktifkan, dan lainnya).
- *
- * Fungsi request harus berupa fungsi tetap (misalnya hasil import), bukan fungsi yang dibuat ulang
- * pada setiap render. Daftar dimuat ulang dari server setelah setiap perubahan berhasil, supaya
- * tampilan selalu sama dengan data di database.
- *
- * Opsi:
- * - listRequest()                  -> Promise<{ data: array }>
- * - createRequest(values)          -> Promise<{ message }>
- * - updateRequest(id, values)      -> Promise<{ message }>
- * - idKey                          nama kolom id pada tiap baris
- * - emptyValues                    nilai awal formulir tambah
- * - toFormValues(item)             mengubah baris menjadi nilai formulir ubah
- * - validate(values)               mengembalikan { kolom: [pesan] }, kosong jika valid
- */
+/** [Admin] Logika bersama halaman kelola data. */
 function useCrudPage({
   listRequest,
   createRequest,
@@ -81,10 +65,7 @@ function useCrudPage({
     setFieldErrors({});
   }
 
-  /**
-   * Mengisi satu nilai formulir dan menghapus pesan error kolom itu serta isian bersarangnya
-   * (misalnya mengubah "jadwal" membersihkan error "jadwal.0.jam_mulai").
-   */
+  /** [Admin] Isi nilai dan hapus error terkait. */
   function setFieldValue(name, value) {
     setValues((current) => ({ ...current, [name]: value }));
     setFieldErrors((current) => {

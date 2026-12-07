@@ -99,9 +99,7 @@ const COLUMNS = {
   ],
 };
 
-/**
- * Isi satu rekap sesuai filter. Dipasang ulang lewat `key` setiap filter berganti.
- */
+/** [Admin] Isi rekap sesuai filter. */
 function RekapHasil({ jenis, filters }) {
   const request = useCallback(
     () => getRekapRequest(jenis, filters),
@@ -185,9 +183,7 @@ function RekapHasil({ jenis, filters }) {
   );
 }
 
-/**
- * Rekap pembayaran dan jadwal (endpoint /api/admin/rekap). Tab disimpan di alamat (?tab=jadwal).
- */
+/** [Admin] Halaman rekap pembayaran dan jadwal. */
 function RekapPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const jenis = searchParams.get("tab") === "jadwal" ? "jadwal" : "pembayaran";
@@ -199,7 +195,7 @@ function RekapPage() {
     setFilters((current) => ({ ...current, [name]: value }));
   }
 
-  // Objek filter harus tetap sama antar render, supaya rekap tidak dimuat ulang tanpa perubahan.
+  // [Admin] Filter dibuat stabil agar tidak memuat ulang.
   const activeFilters = useMemo(
     () =>
       jenis === "pembayaran" ? filters : { id_periode: filters.id_periode },

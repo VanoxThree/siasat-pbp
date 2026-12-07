@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SkalaNilaiController extends Controller
 {
-    /**
-     * List the grade scale from the highest weight to the lowest.
-     */
+    /** [Admin] Daftar skala nilai, bobot tertinggi dulu. */
     public function index(): JsonResponse
     {
         $skala = $this->skalaQuery()
@@ -26,9 +24,7 @@ class SkalaNilaiController extends Controller
         return response()->json(['data' => $skala]);
     }
 
-    /**
-     * Create a letter grade.
-     */
+    /** [Admin] Tambah nilai huruf. */
     public function store(SkalaNilaiRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -41,9 +37,7 @@ class SkalaNilaiController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a letter grade. The letter stays the same because grades refer to it.
-     */
+    /** [Admin] Ubah nilai huruf; hurufnya tetap. */
     public function update(SkalaNilaiRequest $request, string $nilaiHuruf): JsonResponse
     {
         $nilaiHuruf = strtoupper($nilaiHuruf);
@@ -62,9 +56,7 @@ class SkalaNilaiController extends Controller
         ]);
     }
 
-    /**
-     * Delete a letter grade that no student grade refers to.
-     */
+    /** [Admin] Hapus nilai huruf yang belum dipakai. */
     public function destroy(string $nilaiHuruf): JsonResponse
     {
         $nilaiHuruf = strtoupper($nilaiHuruf);
@@ -111,7 +103,7 @@ class SkalaNilaiController extends Controller
     }
 
     /**
-     * Numbers are returned as strings with two decimals so no precision is lost.
+     * [Admin] Angka dikirim sebagai teks 2 desimal agar presisi.
      *
      * @return array<string, mixed>
      */

@@ -13,9 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KelasController extends Controller
 {
-    /**
-     * List classes with their lecturers, schedules, and enrolment count. Optionally limited to one period.
-     */
+    /** [Admin] Daftar kelas dengan dosen, jadwal, dan jumlah peserta. */
     public function index(Request $request): JsonResponse
     {
         $query = $this->kelasQuery()
@@ -31,9 +29,7 @@ class KelasController extends Controller
         return response()->json(['data' => $this->formatBanyak($query->get())]);
     }
 
-    /**
-     * Create a class together with its lecturers and schedule in one transaction.
-     */
+    /** [Admin] Buat kelas, dosen, dan jadwal dalam satu transaksi. */
     public function store(KelasRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -57,9 +53,7 @@ class KelasController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update quota, lecturers, and schedule. Course, period, and class code stay the same.
-     */
+    /** [Admin] Ubah kuota, dosen, dan jadwal. */
     public function update(KelasRequest $request, int $idKelas): JsonResponse
     {
         if ($this->findKelas($idKelas) === null) {
@@ -82,9 +76,7 @@ class KelasController extends Controller
         ]);
     }
 
-    /**
-     * Delete a class that has no enrolments, meetings, or files. Its lecturers and schedule go with it.
-     */
+    /** [Admin] Hapus kelas yang belum punya peserta, pertemuan, atau berkas. */
     public function destroy(int $idKelas): JsonResponse
     {
         if ($this->findKelas($idKelas) === null) {
@@ -167,7 +159,7 @@ class KelasController extends Controller
     }
 
     /**
-     * Build the response rows with two extra queries for lecturers and schedules instead of one per class.
+     * [Admin] Bentuk respons tanpa query berulang per kelas.
      *
      * @param  Collection<int, object>  $rows
      * @return list<array<string, mixed>>

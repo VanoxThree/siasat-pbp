@@ -3,10 +3,7 @@ import dosenModules from "./dosen";
 import mahasiswaModules from "./mahasiswa";
 import { changePasswordModule, guideModule } from "./shared";
 
-/**
- * Urutan array menentukan urutan menu di sidebar: Panduan (Menu Utama), fitur role,
- * lalu Ganti Password (Pengaturan).
- */
+/** [Bersama] Urutan array = urutan menu. */
 export const roleModules = {
   MAHASISWA: [guideModule, ...mahasiswaModules, changePasswordModule],
   DOSEN: [guideModule, ...dosenModules, changePasswordModule],

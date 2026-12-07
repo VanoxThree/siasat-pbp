@@ -14,9 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HomeController extends Controller
 {
-    /**
-     * Return the authenticated student's home summary and non-encrypted administration fields.
-     */
+    /** [Mahasiswa] Data Home mahasiswa. */
     public function show(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -74,9 +72,7 @@ class HomeController extends Controller
         ]);
     }
 
-    /**
-     * Save or update the student's administrative data, preserving encrypted fields when left blank.
-     */
+    /** [Mahasiswa] Simpan data administrasi; isian sensitif kosong tidak diubah. */
     public function updateAdministrasi(DataAdministrasiRequest $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -137,7 +133,7 @@ class HomeController extends Controller
     }
 
     /**
-     * Never expose encrypted KK, NIK, or account numbers in API responses.
+     * [Mahasiswa] Jangan kirim KK, NIK, dan nomor rekening.
      *
      * @return array<string, string|null>
      */
@@ -156,4 +152,3 @@ class HomeController extends Controller
         ];
     }
 }
-

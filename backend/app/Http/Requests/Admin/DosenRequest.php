@@ -9,17 +9,13 @@ use Illuminate\Validation\Rule;
 
 class DosenRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Normalise codes, usernames, and emails so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Seragamkan huruf kode, username, dan email. */
     protected function prepareForValidation(): void
     {
         $normalised = [];
@@ -40,7 +36,7 @@ class DosenRequest extends FormRequest
     }
 
     /**
-     * The lecturer code and username are only accepted when creating, because other data refers to them.
+     * [Admin] Kode dan username hanya saat tambah.
      *
      * @return array<string, list<mixed>>
      */
@@ -92,7 +88,7 @@ class DosenRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -113,7 +109,7 @@ class DosenRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

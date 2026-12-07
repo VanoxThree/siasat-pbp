@@ -6,11 +6,7 @@ import "./Tagihan.css";
 import { EMPTY_RINCIAN, JENIS_OPTIONS } from "./konstanta";
 import { formatRupiah, totalRincian } from "./format";
 
-/**
- * Isi formulir tagihan: mahasiswa, periode, jenis, jatuh tempo, dan baris rincian biaya.
- * Tombol "Isi dari biaya prodi" mengambil usulan rincian dari server, lalu admin bebas mengubahnya.
- * Total yang tampil hanya pratinjau, server selalu menghitung total dari jumlah rincian (BR-06).
- */
+/** [Admin] Formulir tagihan; total dihitung server (BR-06). */
 function TagihanForm({ crud, isEditing, mahasiswaOptions, periodeOptions }) {
   const { values, fieldErrors, handleChange, setFieldValue } = crud;
   const [usulanState, setUsulanState] = useState({

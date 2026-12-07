@@ -7,6 +7,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import "./KartuStudiPage.css";
 import "./JadwalPage.css";
 
+/** [Mahasiswa] Halaman Daftar Peserta. */
 function DaftarPesertaPage() {
   const { idKelas } = useParams();
   const [data, setData] = useState(null);

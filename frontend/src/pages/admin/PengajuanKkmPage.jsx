@@ -30,9 +30,7 @@ function today() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-/**
- * Formulir keputusan untuk satu pengajuan. `mode` bernilai "setujui" atau "tolak".
- */
+/** [Admin] Formulir setujui atau tolak. */
 function KeputusanForm({ pengajuan, mode, onDone, onCancel }) {
   const [values, setValues] = useState({
     tanggal_kegiatan: "",
@@ -123,9 +121,7 @@ function KeputusanForm({ pengajuan, mode, onDone, onCancel }) {
   );
 }
 
-/**
- * Satu pengajuan dalam bentuk kartu, karena isinya terlalu panjang untuk baris tabel.
- */
+/** [Admin] Kartu satu pengajuan. */
 function PengajuanCard({ pengajuan, onDecide }) {
   const [downloadError, setDownloadError] = useState("");
 
@@ -252,10 +248,7 @@ function PengajuanList({ status, q, onChanged }) {
   );
 }
 
-/**
- * Verifikasi pengajuan poin KKM (endpoint /api/admin/pengajuan-kkm).
- * Tab status disimpan di alamat (?tab=) supaya tetap sama setelah halaman dimuat ulang.
- */
+/** [Admin] Halaman verifikasi pengajuan KKM. */
 function PengajuanKkmPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");

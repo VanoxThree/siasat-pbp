@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { forgotPasswordRequest } from "../../api/auth";
 import AuthLayout from "../../components/auth/AuthLayout";
 
+/** [Bersama] Halaman lupa password. */
 function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);

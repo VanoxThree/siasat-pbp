@@ -62,6 +62,7 @@ function formatWaktuIndo(dateTimeValue) {
   return jam ? `${tanggal}, ${jam}` : tanggal;
 }
 
+/** [Mahasiswa] Halaman Presensi. */
 function PresensiPage() {
   const { idKelas } = useParams();
   const [data, setData] = useState(null);

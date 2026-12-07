@@ -1,6 +1,4 @@
-/**
- * Kartu formulir dua kolom dengan tombol simpan dan batal. Isian (FormField) dikirim sebagai children.
- */
+/** [Admin] Kartu formulir dua kolom. */
 function FormCard({
   title,
   children,

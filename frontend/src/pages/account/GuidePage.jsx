@@ -27,9 +27,7 @@ const GUIDE_ITEMS = [
   },
 ];
 
-/**
- * Panduan singkat penggunaan SIASAT. Isi berupa teks statis, mudah diubah di GUIDE_ITEMS.
- */
+/** [Bersama] Halaman panduan statis. */
 function GuidePage() {
   return (
     <div className="app-stack">

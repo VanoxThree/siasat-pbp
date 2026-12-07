@@ -9,6 +9,7 @@ import Alert from "../../components/ui/Alert";
 import EmptyState from "../../components/ui/EmptyState";
 import "./HasilStudiPage.css";
 
+/** [Mahasiswa] Halaman Transkrip Nilai. */
 function TranskripPage() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

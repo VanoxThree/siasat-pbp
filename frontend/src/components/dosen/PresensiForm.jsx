@@ -8,10 +8,7 @@ import Alert from "../ui/Alert";
 import EmptyState from "../ui/EmptyState";
 import "../../pages/dosen/DosenPages.css";
 
-/**
- * Formulir presensi satu pertemuan. Pasang dengan key={idPertemuan} agar
- * state ter-reset saat pertemuan berganti.
- */
+/** [Dosen] Formulir presensi; pasang dengan key={idPertemuan}. */
 function PresensiForm({ idKelas, idPertemuan, onSaved }) {
   const [data, setData] = useState(null);
   const [statuses, setStatuses] = useState({});

@@ -8,11 +8,11 @@ import PageHeader from "../../components/ui/PageHeader";
 import "./DosenPages.css";
 import "./DosenResponsive.css";
 
-// Samakan dengan path menu dosen di routes/navigation.js.
+// [Dosen] Samakan dengan path di navigation.js.
 const PRESENSI_PATH = "/dosen/presensi";
 const NILAI_PATH = "/dosen/nilai";
 
-// Asumsi: 1 = Senin ... 7 = Minggu. Jika kolom hari sudah berupa teks, ditampilkan apa adanya.
+// [Dosen] Asumsi: 1 = Senin sampai 7 = Minggu.
 const NAMA_HARI = ["", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
 
 function namaHari(value) {
@@ -30,9 +30,7 @@ function labelPeriode(periode) {
   }`;
 }
 
-/**
- * Detail satu kelas: jadwal dan daftar mahasiswa. Pasang dengan key={idKelas}.
- */
+/** [Dosen] Detail kelas; pasang dengan key={idKelas}. */
 function KelasDetail({ idKelas }) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -132,6 +130,7 @@ function KelasDetail({ idKelas }) {
   );
 }
 
+/** [Dosen] Halaman Kelas Saya. */
 function KelasSayaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [idPeriode, setIdPeriode] = useState(null);

@@ -9,6 +9,7 @@ import EmptyState from "../../components/ui/EmptyState";
 import "./KartuStudiPage.css";
 import "./JadwalPage.css";
 
+/** [Mahasiswa] Halaman Unduh Jadwal. */
 function UnduhJadwalPage() {
   const [data, setData] = useState(null);
   const [appliedFilters, setAppliedFilters] = useState({

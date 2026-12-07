@@ -66,11 +66,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Skala Nilai pada Data Master (endpoint /api/admin/skala-nilai).
- * Rentang nilai tidak boleh bertabrakan dengan nilai huruf lain (dicek server).
- * Nilai huruf tidak dapat diubah setelah dibuat karena dipakai oleh data nilai.
- */
+/** [Admin] Tab Skala Nilai. */
 function SkalaNilaiPanel() {
   const crud = useCrudPage({
     listRequest: listSkalaNilaiRequest,

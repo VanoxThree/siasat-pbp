@@ -15,9 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RekapPembayaranController extends Controller
 {
-    /**
-     * List filtered payment recap summary and transactions for the authenticated student.
-     */
+    /** [Mahasiswa] Rekap pembayaran sesuai filter. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -63,9 +61,7 @@ class RekapPembayaranController extends Controller
         ]);
     }
 
-    /**
-     * Export filtered payment recap as PDF.
-     */
+    /** [Mahasiswa] Unduh rekap pembayaran PDF. */
     public function pdf(Request $request): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -286,7 +282,7 @@ class RekapPembayaranController extends Controller
             ];
         }
 
-        // Order transactions newest-first by effective date, keeping id_tagihan desc as tie-breaker.
+        // [Mahasiswa] Urutkan terbaru dulu, lalu id_tagihan.
         usort($items, static fn (array $a, array $b): int => strcmp((string) ($b['tanggal_raw'] ?? ''), (string) ($a['tanggal_raw'] ?? ''))
             ?: ($b['id_tagihan'] <=> $a['id_tagihan']));
 
@@ -424,4 +420,3 @@ class RekapPembayaranController extends Controller
         };
     }
 }
-

@@ -2,9 +2,7 @@ import { apiRequest } from "./client";
 
 const BASE_PATH = "/admin/keaktifan";
 
-/**
- * Daftar kegiatan. `filters` boleh berisi id_kategori dan q (nama atau NIM); nilai kosong diabaikan.
- */
+/** [Admin] Ambil daftar kegiatan. */
 export function listKeaktifanRequest(filters = {}) {
   const params = new URLSearchParams();
 

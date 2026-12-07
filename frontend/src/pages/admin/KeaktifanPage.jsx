@@ -4,15 +4,13 @@ import Tabs from "../../components/ui/Tabs";
 import KategoriPanel from "./keaktifan/KategoriPanel";
 import KegiatanPanel from "./keaktifan/KegiatanPanel";
 
-/**
- * Tab Keaktifan. Tab yang terbuka disimpan di alamat (?tab=kategori) supaya tetap sama
- * setelah halaman dimuat ulang.
- */
+/** [Admin] Daftar tab Keaktifan; tab disimpan di URL. */
 const TABS = [
   { key: "kegiatan", label: "Kegiatan Mahasiswa" },
   { key: "kategori", label: "Kategori" },
 ];
 
+/** [Admin] Halaman Keaktifan. */
 function KeaktifanPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");

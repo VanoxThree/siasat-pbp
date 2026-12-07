@@ -21,6 +21,7 @@ function renderLines(items, renderItem, keyPrefix) {
   );
 }
 
+/** [Mahasiswa] Halaman Jadwal Kuliah. */
 function JadwalKuliahPage() {
   const [data, setData] = useState(null);
   const [selectedPeriodeId, setSelectedPeriodeId] = useState(null);

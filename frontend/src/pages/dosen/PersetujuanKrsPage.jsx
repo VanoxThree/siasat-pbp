@@ -10,6 +10,7 @@ import PageHeader from "../../components/ui/PageHeader";
 import "./DosenPages.css";
 import "./DosenResponsive.css";
 
+/** [Dosen] Halaman Persetujuan KRS. */
 function PersetujuanKrsPage() {
   const [rows, setRows] = useState([]);
   const [isLoading, setIsLoading] = useState(true);

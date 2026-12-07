@@ -107,11 +107,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Daftar kelas untuk satu periode (atau semua periode bila `idPeriode` kosong) beserta formulirnya.
- * Panel ini dipasang ulang lewat `key` setiap filter periode berganti, sehingga daftar dimuat ulang.
- * `filterSlot` adalah tempat pilihan periode di toolbar.
- */
+/** [Admin] Daftar kelas per periode beserta formulir. */
 function KelasJadwalPanel({ idPeriode, options, filterSlot }) {
   const [listRequest] = useState(() => () => listKelasRequest(idPeriode));
 
@@ -128,7 +124,7 @@ function KelasJadwalPanel({ idPeriode, options, filterSlot }) {
   const isEditing = crud.form?.mode === "edit";
   const bentrok = crud.fieldErrors.bentrok_mahasiswa;
 
-  // Persetujuan hanya berlaku untuk jadwal yang diperingatkan, jadi dibatalkan bila jadwal diubah.
+  // [Admin] Batalkan persetujuan bentrok bila jadwal berubah.
   const formCrud = {
     ...crud,
     setFieldValue(name, value) {
@@ -173,7 +169,7 @@ function KelasJadwalPanel({ idPeriode, options, filterSlot }) {
         kelas.dosen.map((dosen) => (
           <div className="app-nowrap" key={dosen.kode_dosen}>
             {dosen.nama_dosen}
-            {/* Penanda hanya perlu bila ada lebih dari satu pengampu. */}
+            {/* [Admin] Penanda hanya bila pengampu lebih dari satu. */}
             {kelas.dosen.length > 1 && dosen.peran === "KOORDINATOR" && (
               <span className="app-table-sub">Koordinator</span>
             )}
@@ -223,7 +219,7 @@ function KelasJadwalPanel({ idPeriode, options, filterSlot }) {
     },
   ];
 
-  // Saat satu periode dipilih, nilainya sama di setiap baris dan sudah terbaca di pilihan.
+  // [Admin] Sembunyikan kolom periode bila sudah difilter.
   const columns = semuaKolom.filter(
     (column) => column.key !== "periode" || !idPeriode,
   );
@@ -274,7 +270,7 @@ function KelasJadwalPanel({ idPeriode, options, filterSlot }) {
                   type="checkbox"
                   checked={crud.values.konfirmasi_bentrok === 1}
                   onChange={(event) =>
-                    // Lewat crud.values saja, supaya daftar di atas tetap terlihat.
+                    // [Admin] Ubah lewat crud.values agar daftar tetap tampil.
                     crud.handleChange({
                       target: {
                         name: "konfirmasi_bentrok",

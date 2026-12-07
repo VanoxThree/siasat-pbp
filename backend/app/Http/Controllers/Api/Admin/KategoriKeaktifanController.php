@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KategoriKeaktifanController extends Controller
 {
-    /**
-     * List activity categories with the number of recorded activities.
-     */
+    /** [Admin] Daftar kategori beserta jumlah kegiatan. */
     public function index(): JsonResponse
     {
         $kategori = $this->kategoriQuery()
@@ -25,9 +23,7 @@ class KategoriKeaktifanController extends Controller
         return response()->json(['data' => $kategori]);
     }
 
-    /**
-     * Create a category.
-     */
+    /** [Admin] Tambah kategori. */
     public function store(KategoriKeaktifanRequest $request): JsonResponse
     {
         $id = DB::table('kategori_keaktifan')->insertGetId($request->validated());
@@ -38,9 +34,7 @@ class KategoriKeaktifanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Rename a category.
-     */
+    /** [Admin] Ubah nama kategori. */
     public function update(KategoriKeaktifanRequest $request, int $idKategori): JsonResponse
     {
         if ($this->findKategori($idKategori) === null) {
@@ -55,9 +49,7 @@ class KategoriKeaktifanController extends Controller
         ]);
     }
 
-    /**
-     * Delete a category that no activity refers to.
-     */
+    /** [Admin] Hapus kategori yang belum dipakai. */
     public function destroy(int $idKategori): JsonResponse
     {
         if ($this->findKategori($idKategori) === null) {

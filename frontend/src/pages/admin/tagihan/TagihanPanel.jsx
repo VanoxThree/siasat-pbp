@@ -76,11 +76,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Daftar tagihan sesuai filter dari halaman, formulir terbit atau ubah, dan detail satu tagihan.
- * Panel dipasang ulang lewat `key` setiap filter berganti, sehingga daftar dimuat ulang.
- * `filterSlot` adalah tempat filter di toolbar.
- */
+/** [Admin] Daftar, formulir, dan detail tagihan. */
 function TagihanPanel({
   filters,
   defaultPeriode,

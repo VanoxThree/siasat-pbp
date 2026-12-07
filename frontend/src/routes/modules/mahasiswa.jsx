@@ -9,11 +9,7 @@ import TagihanPage from "../../pages/mahasiswa/TagihanPage";
 import TranskripPage from "../../pages/mahasiswa/TranskripPage";
 import UnduhJadwalPage from "../../pages/mahasiswa/UnduhJadwalPage";
 
-/**
- * Daftar fitur untuk role MAHASISWA. Satu entri = satu menu sidebar + satu rute /mahasiswa/<path>.
- * `group` menentukan judul kelompok menu di sidebar. Saat fitur selesai, ganti `element`
- * dengan halaman aslinya.
- */
+/** [Mahasiswa] Daftar menu dan rute. */
 const GROUP = "Akademik & Biaya";
 
 const mahasiswaModules = [

@@ -10,23 +10,16 @@ use Illuminate\Validation\Validator;
 
 class PeriodeAkademikRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Jadwal wajib menyertakan jam, supaya tanggal tutup tidak diam-diam berarti pukul 00:00.
-     */
+    /** [Admin] Jadwal wajib menyertakan jam. */
     private const FORMAT_WAKTU = 'date_format:Y-m-d\TH:i,Y-m-d\TH:i:s,Y-m-d H:i,Y-m-d H:i:s';
 
-    /**
-     * Aturan "after" membaca kolom pembandingnya mentah-mentah, sehingga angka atau array di sana
-     * membuat galat 500. Nilai bukan teks diganti teks yang pasti ditolak aturan tanggal.
-     */
+    /** [Admin] Ganti nilai bukan teks agar tidak galat 500. */
     protected function prepareForValidation(): void
     {
         foreach (['tgl_mulai', 'tgl_selesai', 'reg_ulang_buka', 'reg_ulang_tutup', 'krs_buka', 'krs_tutup'] as $kolom) {
@@ -39,7 +32,7 @@ class PeriodeAkademikRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * [Admin] Aturan validasi.
      *
      * @return array<string, list<mixed>>
      */
@@ -78,9 +71,7 @@ class PeriodeAkademikRequest extends FormRequest
     }
 
     /**
-     * Keep the registration and KRS windows near the semester they belong to.
-     *
-     * Windows may open up to 180 days before the semester starts, but must close before it ends.
+     * [Admin] Jendela registrasi dan KRS harus dekat semesternya.
      *
      * @return array<int, Closure(Validator): void>
      */
@@ -118,7 +109,7 @@ class PeriodeAkademikRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -142,7 +133,7 @@ class PeriodeAkademikRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

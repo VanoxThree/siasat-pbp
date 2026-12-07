@@ -1,8 +1,4 @@
-/**
- * Tabel data di dalam kartu. Tiap kolom berbentuk { key, label, render?, align? }.
- * `render(row)` boleh mengembalikan elemen apa saja, jika tidak ada nilai row[key] yang ditampilkan.
- * `minWidth` menjaga tabel tetap terbaca dan membuatnya bisa digeser di layar sempit.
- */
+/** [Admin] Tabel data dari definisi kolom. */
 function DataTable({ columns, rows, getRowKey, minWidth = 860 }) {
   return (
     <section className="app-card app-card--flush">

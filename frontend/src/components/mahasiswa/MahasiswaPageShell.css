@@ -1,4 +1,4 @@
-/* Kerangka halaman mahasiswa: banner penuh di atas dan footer UKSW di bawah. */
+/* [Mahasiswa] Kerangka banner dan footer. */
 .app-shell .app-content:has(.mhs-home) {
   max-width: none;
   padding: 0;

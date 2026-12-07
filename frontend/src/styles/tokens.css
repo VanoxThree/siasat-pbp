@@ -1,10 +1,6 @@
-/*
- * Design tokens SIASAT.
- * Nilai warna diambil dari halaman login yang sudah ada supaya identitas visual tetap satu.
- * Halaman fitur sebaiknya memakai variabel ini, bukan menulis warna sendiri.
- */
+/* [Bersama] Variabel warna dan ukuran. */
 :root {
-  /* Warna utama */
+  /* [Bersama] Warna utama. */
   --color-primary: #24449b;
   --color-primary-hover: #1d397f;
   --color-primary-dark: #1d347a;
@@ -12,18 +8,18 @@
 
   --color-sidebar-active: #2f62e8;
 
-  /* Teks */
+  /* [Bersama] Teks. */
   --color-text: #30343a;
   --color-text-muted: #73777d;
   --color-text-on-primary: #ffffff;
 
-  /* Permukaan dan garis */
+  /* [Bersama] Permukaan dan garis. */
   --color-bg: #f1f4fa;
   --color-surface: #ffffff;
   --color-surface-muted: #f8f9fc;
   --color-border: #d9dfe9;
 
-  /* Status */
+  /* [Bersama] Status. */
   --color-success: #1b7f4b;
   --color-success-soft: #e4f5ec;
   --color-warning: #9a6b00;
@@ -35,14 +31,14 @@
   --color-neutral: #565b62;
   --color-neutral-soft: #eceef2;
 
-  /* Bentuk */
+  /* [Bersama] Bentuk. */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 14px;
   --shadow-card: 0 1px 2px rgb(9 25 67 / 6%), 0 6px 18px rgb(9 25 67 / 6%);
   --focus-ring: 0 0 0 3px rgb(36 68 155 / 28%);
 
-  /* Jarak */
+  /* [Bersama] Jarak. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -50,7 +46,7 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  /* Kerangka halaman */
+  /* [Bersama] Kerangka halaman. */
   --sidebar-width: 256px;
   --topbar-height: 64px;
 }

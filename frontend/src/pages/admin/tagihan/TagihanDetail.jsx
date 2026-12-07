@@ -12,13 +12,7 @@ import "./Tagihan.css";
 import { CHANNEL_LABEL, CHANNEL_OPTIONS, JENIS_LABEL } from "./konstanta";
 import { formatRupiah, formatTanggal } from "./format";
 
-/**
- * Rincian satu tagihan beserta virtual account dan riwayat pembayarannya.
- * Aksi yang tersedia mengikuti status: tagihan belum lunas dapat diubah, diberi virtual account,
- * dicatat pembayarannya, atau dibatalkan. Tagihan lunas dan batal hanya dapat dilihat.
- *
- * `onUpdated(data, message)` dipanggil setelah aksi berhasil, `onEdit(data)` membuka formulir ubah.
- */
+/** [Admin] Detail tagihan dan aksi sesuai status. */
 function TagihanDetail({ detail, onClose, onEdit, onUpdated, onError }) {
   const [masaBerlaku, setMasaBerlaku] = useState("7");
   const [vaError, setVaError] = useState("");

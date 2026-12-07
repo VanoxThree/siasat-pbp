@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\DB;
 
 class PeriodeAktif
 {
-    /**
-     * Periode akademik milik sebuah kelas, lengkap dengan rentang tanggal dan status aktif.
-     */
+    /** [Dosen] Periode milik sebuah kelas. */
     public static function periodeKelas(int $idKelas): ?object
     {
         return DB::table('kelas')
@@ -25,9 +23,7 @@ class PeriodeAktif
             ->first();
     }
 
-    /**
-     * Apakah kelas berada pada periode akademik yang sedang aktif.
-     */
+    /** [Dosen] Cek kelas di periode aktif. */
     public static function kelasAktif(int $idKelas): bool
     {
         $periode = self::periodeKelas($idKelas);

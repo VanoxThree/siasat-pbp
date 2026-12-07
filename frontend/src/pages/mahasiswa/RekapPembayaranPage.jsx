@@ -52,6 +52,7 @@ function StatIcon({ kind }) {
   );
 }
 
+/** [Mahasiswa] Halaman Rekap Pembayaran. */
 function RekapPembayaranPage() {
   const [data, setData] = useState(null);
   const [draftFilters, setDraftFilters] = useState(INITIAL_FILTERS);

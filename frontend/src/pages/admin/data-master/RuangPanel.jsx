@@ -74,10 +74,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Ruang pada Data Master (endpoint /api/admin/ruang).
- * Ruang yang sudah dipakai jadwal kelas tidak dapat dihapus.
- */
+/** [Admin] Tab Ruang. */
 function RuangPanel() {
   const crud = useCrudPage({
     listRequest: listRuangRequest,

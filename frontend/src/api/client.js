@@ -55,7 +55,7 @@ export async function apiFetch(path, options = {}) {
 
   let response = await send();
 
-  // Refresh CSRF cookie once if the session/CSRF token rotated or expired.
+  // [Bersama] Ulangi sekali setelah perbarui CSRF.
   if (needsCsrf && response.status === 419) {
     await fetchCsrfCookie();
     response = await send();

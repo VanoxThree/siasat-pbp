@@ -1,10 +1,7 @@
 import Icon from "../components/ui/Icon";
 import PageHeader from "../components/ui/PageHeader";
 
-/**
- * Halaman sementara untuk fitur yang belum dibuat.
- * Saat fitur selesai, ganti element-nya di routes/modules/<role>.jsx.
- */
+/** [Bersama] Halaman sementara. */
 function PlaceholderPage({ title, icon = "file" }) {
   return (
     <>

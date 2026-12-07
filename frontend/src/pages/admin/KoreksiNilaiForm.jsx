@@ -4,9 +4,7 @@ import Alert from "../../components/ui/Alert";
 import FormCard from "../../components/ui/FormCard";
 import FormField from "../../components/ui/FormField";
 
-/**
- * Formulir koreksi satu nilai. Alasan wajib karena tersimpan di Riwayat.
- */
+/** [Admin] Formulir koreksi nilai; alasan wajib. */
 function KoreksiNilaiForm({ idKelas, peserta, onSelesai, onBatal }) {
   const [values, setValues] = useState({
     nilai_angka: peserta.nilai_angka === null ? "" : String(peserta.nilai_angka),
@@ -18,7 +16,7 @@ function KoreksiNilaiForm({ idKelas, peserta, onSelesai, onBatal }) {
 
   const wadah = useRef(null);
 
-  // Form berada di atas tabel, jadi dibawa ke layar saat dibuka dari baris paling bawah.
+  // [Admin] Gulir ke formulir saat dibuka.
   useEffect(() => {
     wadah.current.scrollIntoView({ block: "center" });
     wadah.current.querySelector("input").focus({ preventScroll: true });
@@ -38,7 +36,7 @@ function KoreksiNilaiForm({ idKelas, peserta, onSelesai, onBatal }) {
 
     try {
       const response = await koreksiNilaiRequest(idKelas, peserta.id_krs, {
-        // Kosong dikirim null; Number("") akan menjadi nilai 0.
+        // [Admin] Kosong dikirim null, bukan 0.
         nilai_angka: values.nilai_angka === "" ? null : Number(values.nilai_angka),
         alasan: values.alasan,
       });

@@ -7,10 +7,7 @@ import ProdiPanel from "./data-master/ProdiPanel";
 import RuangPanel from "./data-master/RuangPanel";
 import SkalaNilaiPanel from "./data-master/SkalaNilaiPanel";
 
-/**
- * Tab Data Master. Tambahkan tab baru di sini saat panelnya selesai dibuat.
- * Tab yang terbuka disimpan di alamat (?tab=prodi) supaya tetap sama setelah halaman dimuat ulang.
- */
+/** [Admin] Daftar tab Data Master; tab disimpan di URL. */
 const TABS = [
   { key: "fakultas", label: "Fakultas" },
   { key: "prodi", label: "Program Studi" },
@@ -19,6 +16,7 @@ const TABS = [
   { key: "skala-nilai", label: "Skala Nilai" },
 ];
 
+/** [Admin] Halaman Data Master. */
 function DataMasterPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");

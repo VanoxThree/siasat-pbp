@@ -10,6 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HomeController extends Controller
 {
+    /** [Dosen] Data Home dosen. */
     public function show(Request $request): JsonResponse
     {
         $akun = $request->user();

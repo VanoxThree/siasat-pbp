@@ -5,6 +5,7 @@ import AuthLayout from "../../components/auth/AuthLayout";
 import { useAuth } from "../../hooks/useAuth";
 import { getRoleHomePath } from "../../routes/roleHomePath";
 
+/** [Bersama] Halaman login. */
 function LoginPage() {
   const navigate = useNavigate();
   const { akun, isLoading, login } = useAuth();

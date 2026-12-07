@@ -8,10 +8,7 @@ import "../../styles/layout.css";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
-/**
- * Kerangka halaman setelah login: topbar penuh, sidebar sesuai role, dan area konten (Outlet).
- * Halaman fitur cukup didaftarkan di routes/modules/<role>.jsx, menu dibuat otomatis.
- */
+/** [Bersama] Kerangka halaman: topbar, sidebar, dan konten. */
 function AppShell() {
   const navigate = useNavigate();
   const { akun, logout } = useAuth();
@@ -44,7 +41,7 @@ function AppShell() {
     try {
       await logout();
     } catch {
-      // Sesi lokal sudah dibersihkan oleh logout, jadi tetap lanjut ke halaman login.
+      // [Bersama] Sesi lokal sudah bersih, lanjut ke login.
     }
 
     navigate("/login", { replace: true });

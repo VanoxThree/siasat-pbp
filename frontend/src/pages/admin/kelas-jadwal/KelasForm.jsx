@@ -7,10 +7,7 @@ import {
   PERAN_OPTIONS,
 } from "./konstanta";
 
-/**
- * Isi formulir kelas: data kelas, baris dosen pengampu, dan baris jadwal.
- * Nilai dan error dikelola oleh useCrudPage milik halaman, komponen ini hanya menampilkannya.
- */
+/** [Admin] Isi formulir kelas, dosen, dan jadwal. */
 function KelasForm({
   crud,
   isEditing,

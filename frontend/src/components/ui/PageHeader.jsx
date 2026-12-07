@@ -1,3 +1,4 @@
+/** [Bersama] Judul halaman. */
 function PageHeader({ title, description }) {
   return (
     <header className="app-page-header">

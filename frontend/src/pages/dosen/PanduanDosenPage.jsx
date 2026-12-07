@@ -32,6 +32,7 @@ const LANGKAH = [
   },
 ];
 
+/** [Dosen] Halaman Panduan. */
 function PanduanDosenPage() {
   return (
     <div className="app-stack">

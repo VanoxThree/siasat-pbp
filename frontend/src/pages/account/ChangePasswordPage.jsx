@@ -64,9 +64,7 @@ function PasswordField({
   );
 }
 
-/**
- * Ganti kata sandi akun yang sedang masuk. Dipakai semua role (POST /api/auth/change-password).
- */
+/** [Bersama] Halaman ganti password. */
 function ChangePasswordPage() {
   const [values, setValues] = useState(EMPTY_VALUES);
   const [fieldErrors, setFieldErrors] = useState({});

@@ -5,17 +5,14 @@ import AkunPanel from "./akun-pengguna/AkunPanel";
 import DosenPanel from "./akun-pengguna/DosenPanel";
 import MahasiswaPanel from "./akun-pengguna/MahasiswaPanel";
 
-/**
- * Halaman Akun Pengguna. Dosen dan mahasiswa dikelola bersama akunnya,
- * sedangkan tab Semua Akun mengatur status aktif, reset password, dan akun admin.
- * Tab yang terbuka disimpan di alamat (?tab=mahasiswa).
- */
+/** [Admin] Halaman Akun Pengguna; tab disimpan di URL. */
 const TABS = [
   { key: "dosen", label: "Dosen" },
   { key: "mahasiswa", label: "Mahasiswa" },
   { key: "akun", label: "Semua Akun" },
 ];
 
+/** [Admin] Halaman Akun Pengguna. */
 function AkunPenggunaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("tab");

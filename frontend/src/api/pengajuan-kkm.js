@@ -2,9 +2,7 @@ import { apiFetch, apiRequest } from "./client";
 
 const BASE_PATH = "/admin/pengajuan-kkm";
 
-/**
- * Daftar pengajuan. `filters` boleh berisi status dan q (nama atau NIM); nilai kosong diabaikan.
- */
+/** [Admin] Ambil daftar pengajuan. */
 export function listPengajuanKkmRequest(filters = {}) {
   const params = new URLSearchParams(
     Object.entries(filters).filter(([, value]) => value),
@@ -29,11 +27,7 @@ export function tolakPengajuanKkmRequest(id, payload) {
   });
 }
 
-/**
- * Mengunduh file bukti (PDF atau gambar). Lewat fetch, bukan tautan biasa: Sanctum hanya mengenali
- * sesi bila permintaan membawa header Referer atau Origin dari aplikasi ini. Nama berkas diambil
- * dari data pengajuan, karena nama yang memuat ";" terpotong bila dibaca dari header respons.
- */
+/** [Admin] Unduh bukti lewat fetch agar sesi Sanctum terbawa. */
 export async function unduhBuktiPengajuanKkmRequest(id, namaFile) {
   const response = await apiFetch(`${BASE_PATH}/${id}/bukti`, { method: "GET" });
 

@@ -133,6 +133,7 @@ function validateForm(values) {
   return errors;
 }
 
+/** [Mahasiswa] Halaman Home. */
 function MahasiswaHomePage() {
   const [home, setHome] = useState(null);
   const [values, setValues] = useState(EMPTY_FORM);

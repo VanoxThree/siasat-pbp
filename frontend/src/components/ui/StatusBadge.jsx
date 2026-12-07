@@ -35,9 +35,7 @@ function resolveTone(status) {
   return found ? found[0] : "neutral";
 }
 
-/**
- * Badge berwarna untuk nilai enum status dari database (DISETUJUI, LUNAS, dan lainnya).
- */
+/** [Bersama] Badge status. */
 function StatusBadge({ status }) {
   if (!status) {
     return null;

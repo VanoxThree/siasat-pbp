@@ -12,19 +12,14 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Pemantauan kelas untuk Admin: status KRS, presensi, dan nilai, serta koreksi nilai dan penarikan
- * persetujuan KRS, keduanya beralasan.
- */
+/** [Admin] Pemantauan kelas, koreksi nilai, dan penarikan KRS. */
 class PemantauanController extends Controller
 {
     private const STATUS_KRS = ['diajukan', 'disetujui', 'ditolak'];
 
     private const STATUS_PRESENSI = ['hadir', 'izin', 'sakit', 'alpa'];
 
-    /**
-     * Without a period filter the active period is shown.
-     */
+    /** [Admin] Daftar kelas, default periode aktif. */
     public function index(Request $request): JsonResponse
     {
         $request->validate([
@@ -49,6 +44,7 @@ class PemantauanController extends Controller
         ]);
     }
 
+    /** [Admin] Detail peserta satu kelas. */
     public function show(int $idKelas): JsonResponse
     {
         $kelas = $this->queryKelas()->where('kelas.id_kelas', $idKelas)->first();
@@ -112,10 +108,7 @@ class PemantauanController extends Controller
         ]);
     }
 
-    /**
-     * Koreksi satu nilai, juga untuk periode yang sudah tidak aktif. SKS dan dosen penginput lama
-     * dipertahankan; huruf dan bobot mengikuti skala nilai.
-     */
+    /** [Admin] Koreksi nilai dengan alasan, termasuk periode lampau. */
     public function koreksiNilai(KoreksiNilaiRequest $request, int $idKelas, int $idKrs): JsonResponse
     {
         $krs = DB::table('krs')
@@ -168,10 +161,7 @@ class PemantauanController extends Controller
         return response()->json(['message' => 'Nilai berhasil dikoreksi.']);
     }
 
-    /**
-     * Mengembalikan KRS yang sudah disetujui ke status DIAJUKAN, supaya dosen wali memutuskan lagi.
-     * Ditolak bila sudah ada nilai atau presensi, atau bila tidak ada yang bisa memprosesnya.
-     */
+    /** [Admin] Kembalikan KRS disetujui ke DIAJUKAN bila belum ada nilai atau presensi. */
     public function tarikKrs(TarikKrsRequest $request, int $idKelas, int $idKrs): JsonResponse
     {
         $alasan = $request->validated('alasan');
@@ -198,7 +188,7 @@ class PemantauanController extends Controller
                 ! $krs->is_aktif => 'Persetujuan hanya bisa ditarik pada periode yang sedang aktif.',
                 $krs->kode_dosen_pa === null => 'Mahasiswa ini belum punya dosen wali. Isi dosen walinya lebih dulu.',
                 DB::table('nilai')->where('id_krs', $idKrs)->exists() => 'KRS ini sudah memiliki nilai sehingga persetujuannya tidak bisa ditarik.',
-                // Baris presensi tanpa status hanya berisi pesan mahasiswa.
+                // [Admin] Baris tanpa status hanya berisi pesan mahasiswa.
                 DB::table('presensi')->where('id_krs', $idKrs)->whereNotNull('status')->exists() => 'KRS ini sudah memiliki presensi sehingga persetujuannya tidak bisa ditarik.',
                 default => null,
             };
@@ -222,7 +212,7 @@ class PemantauanController extends Controller
                 $alasan,
             ));
 
-            // Tagihan pelunasan dihitung dari KRS disetujui saat diterbitkan, jadi tidak ikut berubah.
+            // [Admin] Tagihan pelunasan yang sudah terbit tidak ikut berubah.
             $adaTagihan = DB::table('tagihan')
                 ->where('nim', $krs->nim)
                 ->where('id_periode', $krs->id_periode)
@@ -249,7 +239,7 @@ class PemantauanController extends Controller
     }
 
     /**
-     * Grades only count for approved participants, the same rows the lecturer can grade.
+     * [Admin] Hitung ringkasan kelas dari peserta disetujui.
      *
      * @return list<array<string, mixed>>
      */

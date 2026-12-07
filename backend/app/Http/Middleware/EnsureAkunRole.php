@@ -9,9 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureAkunRole
 {
-    /**
-     * Ensure the authenticated account is active and holds one of the allowed roles.
-     */
+    /** [Bersama] Pastikan akun aktif dan role sesuai. */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $akun = $request->user();

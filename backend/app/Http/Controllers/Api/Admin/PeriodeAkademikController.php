@@ -12,15 +12,13 @@ use Symfony\Component\HttpFoundation\Response;
 class PeriodeAkademikController extends Controller
 {
     /**
-     * Tables that reference a period and therefore block its deletion.
+     * [Admin] Tabel yang membuat periode tidak bisa dihapus.
      *
      * @var list<string>
      */
     private const REFERENCING_TABLES = ['registrasi_ulang', 'tagihan', 'kelas'];
 
-    /**
-     * List every academic period, newest first.
-     */
+    /** [Admin] Daftar periode, terbaru dulu. */
     public function index(): JsonResponse
     {
         $periode = DB::table('periode_akademik')
@@ -33,9 +31,7 @@ class PeriodeAkademikController extends Controller
         return response()->json(['data' => $periode]);
     }
 
-    /**
-     * Create a new academic period. A new period always starts inactive.
-     */
+    /** [Admin] Tambah periode, status awal nonaktif. */
     public function store(PeriodeAkademikRequest $request): JsonResponse
     {
         $idPeriode = DB::table('periode_akademik')->insertGetId([
@@ -49,9 +45,7 @@ class PeriodeAkademikController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update the data of an academic period. Activation is handled separately.
-     */
+    /** [Admin] Ubah data periode. */
     public function update(PeriodeAkademikRequest $request, int $idPeriode): JsonResponse
     {
         if ($this->findPeriode($idPeriode) === null) {
@@ -68,9 +62,7 @@ class PeriodeAkademikController extends Controller
         ]);
     }
 
-    /**
-     * Make one period the only active period.
-     */
+    /** [Admin] Jadikan satu-satunya periode aktif. */
     public function activate(int $idPeriode): JsonResponse
     {
         if ($this->findPeriode($idPeriode) === null) {
@@ -94,9 +86,7 @@ class PeriodeAkademikController extends Controller
         ]);
     }
 
-    /**
-     * Deactivate a period without activating another one.
-     */
+    /** [Admin] Nonaktifkan periode. */
     public function deactivate(int $idPeriode): JsonResponse
     {
         if ($this->findPeriode($idPeriode) === null) {
@@ -113,9 +103,7 @@ class PeriodeAkademikController extends Controller
         ]);
     }
 
-    /**
-     * Delete a period that is inactive and not yet used by other data.
-     */
+    /** [Admin] Hapus periode nonaktif yang belum dipakai. */
     public function destroy(int $idPeriode): JsonResponse
     {
         $periode = $this->findPeriode($idPeriode);
@@ -146,7 +134,7 @@ class PeriodeAkademikController extends Controller
     }
 
     /**
-     * Normalize the validated request into column values.
+     * [Admin] Ubah input tervalidasi menjadi kolom.
      *
      * @return array<string, string>
      */
@@ -179,7 +167,7 @@ class PeriodeAkademikController extends Controller
     }
 
     /**
-     * Shape a period row for the API, including the state of each time window.
+     * [Admin] Format periode beserta status jendela waktu.
      *
      * @return array<string, mixed>
      */
@@ -201,9 +189,7 @@ class PeriodeAkademikController extends Controller
         ];
     }
 
-    /**
-     * Describe whether a time window has not opened yet, is open, or has closed.
-     */
+    /** [Admin] Status jendela: belum buka, buka, atau tutup. */
     private function windowStatus(string $buka, string $tutup): string
     {
         $now = now();

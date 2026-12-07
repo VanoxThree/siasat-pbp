@@ -36,10 +36,7 @@ function statusJendela(pertemuan) {
   return "Belum dibuka";
 }
 
-/**
- * Daftar pertemuan satu kelas, pembuatan pertemuan, dan pengisian presensi.
- * Pasang dengan key={idKelas}.
- */
+/** [Dosen] Pertemuan dan presensi; pasang dengan key={idKelas}. */
 function PresensiKelas({ idKelas }) {
   const [pertemuan, setPertemuan] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -435,6 +432,7 @@ function PresensiKelas({ idKelas }) {
   );
 }
 
+/** [Dosen] Halaman Presensi. */
 function PresensiPage() {
   const { kelas, isLoading, error, idKelas, setIdKelas } = useKelasDosen();
 

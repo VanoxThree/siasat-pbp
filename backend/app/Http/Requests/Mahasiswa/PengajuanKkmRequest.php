@@ -80,7 +80,7 @@ class PengajuanKkmRequest extends FormRequest
     }
 
     /**
-     * Ensure Kegiatan belongs to Jenis Kegiatan and Posisi belongs to Kegiatan.
+     * [Mahasiswa] Kegiatan dan posisi harus sesuai jenisnya.
      *
      * @return list<callable>
      */
@@ -112,4 +112,3 @@ class PengajuanKkmRequest extends FormRequest
         ];
     }
 }
-

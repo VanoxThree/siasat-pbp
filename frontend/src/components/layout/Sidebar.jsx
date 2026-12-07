@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import Icon from "../ui/Icon";
 
+/** [Bersama] Menu samping. */
 function Sidebar({ items, isOpen, onNavigate }) {
   return (
     <aside

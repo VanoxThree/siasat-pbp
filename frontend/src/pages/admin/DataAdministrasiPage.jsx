@@ -21,11 +21,7 @@ const STATUS_OPTIONS = [
 
 const EMPTY_FILTERS = { id_prodi: "", status_akademik: "", q: "" };
 
-/**
- * Halaman Data Administrasi (endpoint /api/admin/administrasi), hanya untuk dibaca.
- * Setiap baris merangkum satu mahasiswa: status akademik, registrasi dan SKS periode aktif,
- * tagihan yang belum dibayar, dan poin keaktifan. Tombol Detail membuka catatan lengkapnya.
- */
+/** [Admin] Halaman Data Administrasi, hanya baca. */
 function DataAdministrasiPage() {
   const [prodiOptions, setProdiOptions] = useState([]);
   const [filters, setFilters] = useState(EMPTY_FILTERS);

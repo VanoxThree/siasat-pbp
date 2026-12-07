@@ -1,4 +1,4 @@
-/* Perbaikan tampilan layar sempit (audit A-12). */
+/* [Dosen] Perbaikan layar sempit (A-12). */
 @media (max-width: 640px) {
   .dsn-select,
   .dsn-select--small {

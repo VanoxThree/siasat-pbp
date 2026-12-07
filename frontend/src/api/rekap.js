@@ -10,7 +10,7 @@ function withQuery(path, filters) {
   return `${path}${params ? `?${params}` : ""}`;
 }
 
-/** `jenis` bernilai "pembayaran" atau "jadwal". */
+/** [Admin] jenis: "pembayaran" atau "jadwal". */
 export function getRekapRequest(jenis, filters = {}) {
   return apiRequest(withQuery(`${BASE_PATH}/${jenis}`, filters), {
     method: "GET",

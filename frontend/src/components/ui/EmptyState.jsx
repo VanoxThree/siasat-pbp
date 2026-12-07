@@ -1,8 +1,6 @@
 import Icon from "./Icon";
 
-/**
- * Kartu kosong untuk daftar tanpa data atau proses memuat. Ikon dan judul bersifat opsional.
- */
+/** [Bersama] Tampilan kosong atau sedang memuat. */
 function EmptyState({ icon, title, text }) {
   return (
     <section className="app-card app-empty">

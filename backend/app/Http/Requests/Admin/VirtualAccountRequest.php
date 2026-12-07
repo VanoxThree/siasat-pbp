@@ -8,9 +8,7 @@ class VirtualAccountRequest extends FormRequest
 {
     public const MASA_BERLAKU_STANDAR = 7;
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;

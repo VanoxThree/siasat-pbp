@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ProdiController extends Controller
 {
-    /**
-     * List every study program with its faculty and usage counts.
-     */
+    /** [Admin] Daftar prodi beserta fakultas dan pemakaian. */
     public function index(): JsonResponse
     {
         $prodi = $this->prodiQuery()
@@ -25,9 +23,7 @@ class ProdiController extends Controller
         return response()->json(['data' => $prodi]);
     }
 
-    /**
-     * Create a study program.
-     */
+    /** [Admin] Tambah prodi. */
     public function store(ProdiRequest $request): JsonResponse
     {
         $idProdi = DB::table('prodi')->insertGetId($request->validated());
@@ -38,9 +34,7 @@ class ProdiController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a study program.
-     */
+    /** [Admin] Ubah prodi. */
     public function update(ProdiRequest $request, int $idProdi): JsonResponse
     {
         if ($this->findProdi($idProdi) === null) {
@@ -57,9 +51,7 @@ class ProdiController extends Controller
         ]);
     }
 
-    /**
-     * Delete a study program that no course or student refers to.
-     */
+    /** [Admin] Hapus prodi yang belum dipakai. */
     public function destroy(int $idProdi): JsonResponse
     {
         if ($this->findProdi($idProdi) === null) {
@@ -114,7 +106,7 @@ class ProdiController extends Controller
     }
 
     /**
-     * Money columns are returned as strings with two decimals so no precision is lost.
+     * [Admin] Nominal dikirim sebagai teks 2 desimal agar presisi.
      *
      * @return array<string, mixed>
      */

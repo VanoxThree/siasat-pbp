@@ -12,9 +12,7 @@ class PembayaranRequest extends FormRequest
 
     public const PESAN_REF_GANDA = 'Referensi bank ini sudah tercatat pada pembayaran lain.';
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;

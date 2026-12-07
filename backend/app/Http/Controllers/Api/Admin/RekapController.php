@@ -10,20 +10,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Rekap pembayaran dan rekap jadwal untuk seluruh mahasiswa dan kelas.
- */
+/** [Admin] Rekap pembayaran dan jadwal. */
 class RekapController extends Controller
 {
     private const BARIS_PDF_MAKS = 300;
 
     private const HARI = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
+    /** [Admin] Rekap pembayaran (JSON). */
     public function pembayaran(Request $request): JsonResponse
     {
         return response()->json($this->rekapPembayaran($request));
     }
 
+    /** [Admin] Unduh rekap pembayaran PDF. */
     public function pembayaranPdf(Request $request): Response
     {
         $rekap = $this->rekapPembayaran($request);
@@ -31,18 +31,20 @@ class RekapController extends Controller
         return $this->pdf('pdf.rekap-pembayaran-admin', $rekap, 'rekap-pembayaran.pdf');
     }
 
+    /** [Admin] Rekap jadwal (JSON). */
     public function jadwal(Request $request): JsonResponse
     {
         return response()->json($this->rekapJadwal($request));
     }
 
+    /** [Admin] Unduh rekap jadwal PDF. */
     public function jadwalPdf(Request $request): Response
     {
         return $this->pdf('pdf.rekap-jadwal-admin', $this->rekapJadwal($request), 'rekap-jadwal.pdf');
     }
 
     /**
-     * Cancelled invoices are left out. Amounts are added up in cents so the totals never drift.
+     * [Admin] Hitung dalam sen, tagihan batal dilewati.
      *
      * @return array{data: list<array<string, mixed>>, meta: array<string, mixed>}
      */
@@ -116,7 +118,7 @@ class RekapController extends Controller
     }
 
     /**
-     * One row per weekly meeting. Without a period filter the active period is shown.
+     * [Admin] Satu baris per pertemuan mingguan.
      *
      * @return array{data: list<array<string, mixed>>, meta: array<string, mixed>}
      */
@@ -181,7 +183,7 @@ class RekapController extends Controller
      */
     private function pdf(string $view, array $rekap, string $namaBerkas): Response
     {
-        // dompdf boros memori: pada memory_limit 128M, 400 baris bernama panjang sudah gagal dirender.
+        // [Admin] Batasi baris PDF karena dompdf boros memori.
         if (count($rekap['data']) > self::BARIS_PDF_MAKS) {
             return response()->json([
                 'message' => 'Data terlalu banyak untuk satu PDF. Persempit filter (maksimal '.self::BARIS_PDF_MAKS.' baris).',

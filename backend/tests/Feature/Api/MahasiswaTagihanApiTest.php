@@ -105,4 +105,3 @@ test('prevents accessing or paying another student invoice', function () {
         ->postJson("/api/mahasiswa/tagihan/{$idTagihanDina}/simulasi-bayar")
         ->assertNotFound();
 });
-

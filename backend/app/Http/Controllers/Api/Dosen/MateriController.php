@@ -10,13 +10,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Link materi, link meet, dan berkas kelas yang dibaca mahasiswa di halaman presensi.
- */
+/** [Dosen] Link materi, link meet, dan berkas kelas. */
 class MateriController extends Controller
 {
     private const NAMA_MAKS = 150;
 
+    /** [Dosen] Daftar link dan berkas kelas. */
     public function index(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -37,13 +36,14 @@ class MateriController extends Controller
         ]);
     }
 
+    /** [Dosen] Simpan link materi dan meet. */
     public function updateTautan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
             return $this->tidakDitemukan('Kelas');
         }
 
-        // Hanya http dan https, karena mahasiswa membuka tautan ini langsung.
+        // [Dosen] Hanya http/https karena dibuka langsung oleh mahasiswa.
         $aturan = ['present', 'nullable', 'string', 'max:255', 'url:http,https'];
         $data = $request->validate(['link_materi' => $aturan, 'join_meet' => $aturan], [
             'present' => ':attribute wajib dikirim.',
@@ -63,6 +63,7 @@ class MateriController extends Controller
         return response()->json(['message' => 'Link pertemuan berhasil disimpan.']);
     }
 
+    /** [Dosen] Unggah berkas kelas. */
     public function storeFile(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -96,6 +97,7 @@ class MateriController extends Controller
         ], Response::HTTP_CREATED);
     }
 
+    /** [Dosen] Hapus berkas kelas. */
     public function destroyFile(Request $request, int $idKelas, int $idFile): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {

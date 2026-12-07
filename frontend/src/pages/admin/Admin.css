@@ -1,7 +1,4 @@
-/*
- * Perapian tampilan khusus area Admin. Semua aturan berada di bawah .adm
- * supaya halaman Mahasiswa dan Dosen tidak ikut berubah.
- */
+/* [Admin] Gaya area ini, dibatasi kelas .adm. */
 .adm {
   --radius-md: 6px;
   --radius-lg: 8px;
@@ -44,7 +41,7 @@
   text-transform: none;
 }
 
-/* Tombol di baris tabel dibuat tenang; warna penuh hanya untuk konfirmasi dan aksi utama halaman. */
+/* [Admin] Tombol baris tabel dibuat tenang. */
 .adm
   .app-table
   .app-row-actions:not(:has(.app-row-confirm))
@@ -62,7 +59,7 @@
 }
 
 @media (max-width: 640px) {
-  /* Kolom aksi tetap terlihat saat tabel digeser. */
+  /* [Admin] Kolom aksi tetap terlihat saat digeser. */
   .adm .app-table:has(td:last-child .app-button) th:last-child,
   .adm .app-table td:last-child:has(.app-button) {
     position: sticky;
@@ -107,7 +104,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Tabel di ponsel digeser ke samping, jadi isi sel tidak perlu dipatah-patah. */
+  /* [Admin] Sel tidak dipatah di ponsel. */
   .adm .app-table td {
     white-space: nowrap;
   }
@@ -119,7 +116,7 @@
   font-size: 13px;
 }
 
-/* Kepala kartu tanpa isi di bawahnya (detail kelas di Pemantauan). */
+/* [Admin] Kepala kartu tanpa isi. */
 .adm .app-card-head:last-child {
   margin-bottom: 0;
 }

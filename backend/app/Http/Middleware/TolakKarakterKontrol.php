@@ -7,10 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Menolak karakter kontrol (misalnya null byte) pada isian Admin, supaya tidak tersimpan ke database
- * dan tidak merusak tampilan atau file CSV. Isian penjelasan tetap boleh memakai baris baru dan tab.
- */
+/** [Admin] Tolak karakter kontrol pada isian. */
 class TolakKarakterKontrol
 {
     private const BOLEH_BARIS_BARU = ['keterangan', 'alasan'];

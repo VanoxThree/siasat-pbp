@@ -15,9 +15,7 @@ class RegistrasiMatakuliahController extends Controller
 {
     private const STATUS_AKTIF_KRS = ['DIAJUKAN', 'DISETUJUI'];
 
-    /**
-     * Return active-period course registration offerings or blocking reason for the student.
-     */
+    /** [Mahasiswa] Penawaran mata kuliah atau alasan terblokir. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -52,9 +50,7 @@ class RegistrasiMatakuliahController extends Controller
         ]);
     }
 
-    /**
-     * Enroll the student in a class for the active period with SKS, quota, duplicate, and schedule checks.
-     */
+    /** [Mahasiswa] Ambil kelas dengan cek SKS, kuota, ganda, dan bentrok. */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -416,4 +412,3 @@ class RegistrasiMatakuliahController extends Controller
         ];
     }
 }
-

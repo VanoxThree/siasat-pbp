@@ -85,11 +85,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Mata Kuliah pada Data Master (endpoint /api/admin/matakuliah).
- * Total SKS dihitung server dari SKS teori ditambah SKS praktik (BR-05).
- * Kode tidak dapat diubah setelah dibuat karena dipakai oleh kelas.
- */
+/** [Admin] Tab Mata Kuliah (BR-05). */
 function MatakuliahPanel() {
   const [prodiOptions, setProdiOptions] = useState([]);
 

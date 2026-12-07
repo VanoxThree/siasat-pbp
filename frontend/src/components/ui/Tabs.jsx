@@ -1,10 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./Tabs.css";
 
-/**
- * Deretan tab. `tabs` berbentuk [{ key, label }], `activeKey` menandai tab yang terbuka.
- * Di layar sempit deretan tab dapat digeser, dan tab aktif otomatis digeser ke area terlihat.
- */
+/** [Admin] Deretan tab yang bisa digeser. */
 function Tabs({ tabs, activeKey, onChange, label = "Bagian halaman" }) {
   const listRef = useRef(null);
 

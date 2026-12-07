@@ -6,22 +6,16 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-/**
- * Creates an ADMIN account. Dosen and mahasiswa accounts are created together with their own data.
- */
+/** [Admin] Validasi pembuatan akun admin. */
 class AkunAdminRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Normalise the username and email so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Seragamkan huruf username dan email. */
     protected function prepareForValidation(): void
     {
         $normalised = [];
@@ -38,7 +32,7 @@ class AkunAdminRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * [Admin] Aturan validasi.
      *
      * @return array<string, list<mixed>>
      */
@@ -64,7 +58,7 @@ class AkunAdminRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -81,7 +75,7 @@ class AkunAdminRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

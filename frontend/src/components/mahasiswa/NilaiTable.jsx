@@ -4,9 +4,7 @@ function formatDecimal(value) {
   return Number(value ?? 0).toFixed(2);
 }
 
-/**
- * Tabel daftar nilai matakuliah beserta ringkasan Total SKS, Total AK, dan IPS/IPK.
- */
+/** [Mahasiswa] Tabel nilai beserta total SKS dan IP. */
 function NilaiTable({
   items,
   totalSks,

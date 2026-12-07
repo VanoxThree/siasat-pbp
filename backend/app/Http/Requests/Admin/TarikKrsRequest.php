@@ -17,7 +17,7 @@ class TarikKrsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Minimal satu huruf atau angka, supaya karakter tak terlihat tidak lolos sebagai alasan.
+            // [Admin] Alasan harus mengandung huruf atau angka.
             'alasan' => ['bail', 'required', 'string', 'min:5', 'max:255', 'regex:/[\p{L}\p{N}]/u'],
         ];
     }

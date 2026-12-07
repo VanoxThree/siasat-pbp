@@ -10,9 +10,7 @@ class KeaktifanRequest extends FormRequest
 {
     public const POIN_MAKS = 100;
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
@@ -36,7 +34,7 @@ class KeaktifanRequest extends FormRequest
     }
 
     /**
-     * The student cannot change once the activity is recorded, so `nim` only applies on create.
+     * [Admin] nim hanya dipakai saat tambah.
      *
      * @return array<string, list<mixed>>
      */

@@ -6,10 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * The "integer" and "numeric" rules accept JSON true as 1, which would silently store a boolean as a number.
- * No admin field is a boolean, so every JSON boolean is turned into a value that fails those rules.
- */
+/** [Bersama] Cegah boolean JSON dianggap angka. */
 class TolakNilaiBoolean
 {
     public function handle(Request $request, Closure $next): Response

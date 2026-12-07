@@ -83,11 +83,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Mahasiswa pada Akun Pengguna (endpoint /api/admin/mahasiswa).
- * Akun role MAHASISWA dibuat bersamaan dengan data mahasiswa (BR-09), username sama dengan NIM.
- * Status akademik diatur di sini dan terpisah dari status aktif akun.
- */
+/** [Admin] Tab Mahasiswa (BR-09). */
 function MahasiswaPanel() {
   const [prodiOptions, setProdiOptions] = useState([]);
   const [dosenOptions, setDosenOptions] = useState([]);

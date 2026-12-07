@@ -135,4 +135,3 @@ test('rejects invalid formats, duplicate nik from another student, and boolean v
     'unknown bank' => [['nama_bank' => 'Bank Fiktif'], 'nama_bank'],
     'boolean value' => [['tempat_lahir' => true], 'tempat_lahir'],
 ]);
-

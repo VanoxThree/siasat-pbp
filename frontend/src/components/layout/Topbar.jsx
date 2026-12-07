@@ -1,5 +1,6 @@
 import Icon from "../ui/Icon";
 
+/** [Bersama] Bilah atas. */
 function Topbar({ displayName, roleLabel, isMenuOpen, onMenuToggle, onLogout }) {
   return (
     <header className="app-topbar">

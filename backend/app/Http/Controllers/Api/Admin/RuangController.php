@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RuangController extends Controller
 {
-    /**
-     * List every room with the number of class schedules that use it.
-     */
+    /** [Admin] Daftar ruang beserta pemakaian. */
     public function index(): JsonResponse
     {
         $ruang = $this->ruangQuery()
@@ -25,9 +23,7 @@ class RuangController extends Controller
         return response()->json(['data' => $ruang]);
     }
 
-    /**
-     * Create a room.
-     */
+    /** [Admin] Tambah ruang. */
     public function store(RuangRequest $request): JsonResponse
     {
         $idRuang = DB::table('ruang')->insertGetId($request->validated());
@@ -38,9 +34,7 @@ class RuangController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a room.
-     */
+    /** [Admin] Ubah ruang. */
     public function update(RuangRequest $request, int $idRuang): JsonResponse
     {
         if ($this->findRuang($idRuang) === null) {
@@ -57,9 +51,7 @@ class RuangController extends Controller
         ]);
     }
 
-    /**
-     * Delete a room that no class schedule refers to.
-     */
+    /** [Admin] Hapus ruang tanpa jadwal. */
     public function destroy(int $idRuang): JsonResponse
     {
         if ($this->findRuang($idRuang) === null) {

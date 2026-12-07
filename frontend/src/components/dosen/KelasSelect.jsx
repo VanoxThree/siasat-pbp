@@ -1,8 +1,6 @@
 import "../../pages/dosen/DosenPages.css";
 
-/**
- * Pilihan kelas yang diampu dosen. Dipakai di halaman Presensi dan Input Nilai.
- */
+/** [Dosen] Pilihan kelas yang diampu. */
 function KelasSelect({ kelas, value, onChange, id = "dosen-kelas" }) {
   return (
     <div className="dsn-filter">

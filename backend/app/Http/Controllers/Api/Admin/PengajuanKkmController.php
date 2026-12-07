@@ -13,16 +13,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Verifikasi pengajuan poin KKM dari mahasiswa. Disetujui berarti kegiatan masuk ke Transkrip KKM.
- */
+/** [Admin] Verifikasi pengajuan poin KKM. */
 class PengajuanKkmController extends Controller
 {
     private const STATUS = ['DIAJUKAN', 'DISETUJUI', 'DITOLAK'];
 
-    /**
-     * List submissions, newest first, with the number of submissions per status.
-     */
+    /** [Admin] Daftar pengajuan beserta jumlah per status. */
     public function index(Request $request): JsonResponse
     {
         $request->validate([
@@ -53,9 +49,7 @@ class PengajuanKkmController extends Controller
         ]);
     }
 
-    /**
-     * Approve a waiting submission and record it as a student activity.
-     */
+    /** [Admin] Setujui pengajuan dan catat sebagai kegiatan. */
     public function setujui(SetujuiPengajuanKkmRequest $request, int $idPengajuan): JsonResponse
     {
         $pengajuan = $this->findPengajuan($idPengajuan);
@@ -68,12 +62,12 @@ class PengajuanKkmController extends Controller
         $idAkun = (int) $request->user()->id_akun;
 
         $hasil = DB::transaction(function () use ($pengajuan, $data, $idAkun): string {
-            // Kembaran yang lahir sebelum pemeriksaan di pengajuan ada tidak boleh menambah poin dua kali.
+            // [Admin] Cegah pengajuan kembar menambah poin dua kali.
             if ($pengajuan->status === 'DIAJUKAN' && PengajuanKkmKembar::ada($pengajuan->nim, (array) $pengajuan, ['DISETUJUI'], (int) $pengajuan->id_pengajuan)) {
                 return 'kembar';
             }
 
-            // Klaim lebih dulu: baris hanya berubah bila statusnya masih DIAJUKAN.
+            // [Admin] Klaim hanya bila masih DIAJUKAN.
             if (! $this->klaim((int) $pengajuan->id_pengajuan, 'DISETUJUI', $idAkun)) {
                 return 'diproses';
             }
@@ -110,9 +104,7 @@ class PengajuanKkmController extends Controller
         ]);
     }
 
-    /**
-     * Reject a waiting submission with a reason.
-     */
+    /** [Admin] Tolak pengajuan dengan alasan. */
     public function tolak(Request $request, int $idPengajuan): JsonResponse
     {
         if ($this->findPengajuan($idPengajuan) === null) {
@@ -144,9 +136,7 @@ class PengajuanKkmController extends Controller
         ]);
     }
 
-    /**
-     * Stream the evidence file of a submission.
-     */
+    /** [Admin] Unduh berkas bukti. */
     public function bukti(int $idPengajuan): Response
     {
         $pengajuan = $this->findPengajuan($idPengajuan);
@@ -173,9 +163,7 @@ class PengajuanKkmController extends Controller
             ]) === 1;
     }
 
-    /**
-     * The activity category carries the same name as the submitted type; create it when missing.
-     */
+    /** [Admin] Ambil atau buat kategori sesuai jenis kegiatan. */
     private function idKategori(string $nama): int
     {
         $id = DB::table('kategori_keaktifan')->where('nama_kategori', $nama)->value('id_kategori');

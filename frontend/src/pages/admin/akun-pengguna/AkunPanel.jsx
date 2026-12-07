@@ -27,9 +27,7 @@ const EMPTY_VALUES = { username: "", email: "" };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Akun hanya dibuat dari sini untuk role ADMIN, sehingga tidak ada pengeditan lewat formulir.
- */
+/** [Admin] Akun tidak diubah lewat formulir. */
 function updateNotSupported() {
   return Promise.reject(new Error("Akun tidak dapat diubah dari formulir."));
 }
@@ -69,11 +67,7 @@ function formatLastLogin(value) {
   }).format(new Date(value.replace(" ", "T")));
 }
 
-/**
- * Tab Semua Akun pada Akun Pengguna (endpoint /api/admin/akun).
- * Admin dapat mengaktifkan, menonaktifkan, mereset password, dan menambah akun admin.
- * Akun dosen dan mahasiswa dibuat dan dihapus lewat data masing-masing.
- */
+/** [Admin] Tab Semua Akun. */
 function AkunPanel() {
   const [roleFilter, setRoleFilter] = useState("");
 

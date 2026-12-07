@@ -12,9 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TranskripController extends Controller
 {
-    /**
-     * Return student banner info and cumulative graded transcript items.
-     */
+    /** [Mahasiswa] Transkrip nilai kumulatif. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -33,9 +31,7 @@ class TranskripController extends Controller
         ]);
     }
 
-    /**
-     * Export cumulative academic transcript as PDF.
-     */
+    /** [Mahasiswa] Unduh transkrip PDF. */
     public function pdf(Request $request): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -72,7 +68,7 @@ class TranskripController extends Controller
     }
 
     /**
-     * Load best graded attempt per course code for the student and compute IPK.
+     * [Mahasiswa] Ambil nilai terbaik per mata kuliah dan hitung IPK.
      *
      * @return array<string, mixed>
      */
@@ -104,7 +100,7 @@ class TranskripController extends Controller
             ])
             ->get();
 
-        // Rows arrive ordered newest-first per kode_mk, so strict '>' picks highest bobot and breaks ties with the latest attempt.
+        // [Mahasiswa] Urutan terbaru membuat '>' memilih bobot tertinggi.
         $bestByKode = [];
 
         foreach ($rows as $row) {
@@ -130,4 +126,3 @@ class TranskripController extends Controller
         ];
     }
 }
-

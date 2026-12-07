@@ -10,9 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class FakultasController extends Controller
 {
-    /**
-     * List every faculty with the number of study programs it holds.
-     */
+    /** [Admin] Daftar fakultas beserta jumlah prodi. */
     public function index(): JsonResponse
     {
         $fakultas = DB::table('fakultas')
@@ -31,9 +29,7 @@ class FakultasController extends Controller
         return response()->json(['data' => $fakultas]);
     }
 
-    /**
-     * Create a faculty.
-     */
+    /** [Admin] Tambah fakultas. */
     public function store(FakultasRequest $request): JsonResponse
     {
         $idFakultas = DB::table('fakultas')->insertGetId($request->validated());
@@ -44,9 +40,7 @@ class FakultasController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a faculty.
-     */
+    /** [Admin] Ubah fakultas. */
     public function update(FakultasRequest $request, int $idFakultas): JsonResponse
     {
         if ($this->findFakultas($idFakultas) === null) {
@@ -63,9 +57,7 @@ class FakultasController extends Controller
         ]);
     }
 
-    /**
-     * Delete a faculty that has no study program.
-     */
+    /** [Admin] Hapus fakultas tanpa prodi. */
     public function destroy(int $idFakultas): JsonResponse
     {
         if ($this->findFakultas($idFakultas) === null) {

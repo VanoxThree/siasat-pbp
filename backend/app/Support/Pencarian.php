@@ -6,17 +6,13 @@ use Illuminate\Contracts\Database\Query\Builder;
 
 class Pencarian
 {
-    /**
-     * Build a LIKE pattern that matches the term literally, using "!" as the escape character.
-     */
+    /** [Admin] Pola LIKE harfiah dengan escape "!". */
     public static function pola(string $kata): string
     {
         return '%'.str_replace(['!', '%', '_'], ['!!', '!%', '!_'], trim($kata)).'%';
     }
 
-    /**
-     * Apply a literal "contains" search on the student's NIM and name.
-     */
+    /** [Admin] Cari berdasarkan NIM atau nama. */
     public static function mahasiswa(Builder $query, string $kata): void
     {
         $pola = self::pola($kata);

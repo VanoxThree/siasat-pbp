@@ -7,13 +7,10 @@ import EmptyState from "../ui/EmptyState";
 import "../../pages/dosen/DosenPages.css";
 import "./RekapPresensi.css";
 
-// Batas minimal kehadiran (persen). Ubah sesuai aturan kampus.
+// [Dosen] Batas minimal kehadiran (persen).
 const BATAS_HADIR = 75;
 
-/**
- * Rekap kehadiran per mahasiswa untuk satu kelas.
- * reloadKey diganti oleh induk setiap presensi disimpan agar rekap ikut diperbarui.
- */
+/** [Dosen] Rekap kehadiran; reloadKey memicu muat ulang. */
 function RekapPresensi({ idKelas, reloadKey = 0 }) {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

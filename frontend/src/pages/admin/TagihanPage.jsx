@@ -22,12 +22,7 @@ const JENIS_FILTER_OPTIONS = [
 
 const EMPTY_FILTERS = { id_periode: "", status: "", jenis: "", q: "" };
 
-/**
- * Halaman Tagihan (endpoint /api/admin/tagihan).
- * Admin menerbitkan tagihan per mahasiswa dan periode. Rincian dapat diisi otomatis dari biaya prodi
- * lalu diubah, dan total selalu dihitung server dari jumlah rincian (BR-06). Dari halaman ini admin
- * juga menerbitkan virtual account, mencatat pembayaran bank, dan membatalkan tagihan yang belum lunas.
- */
+/** [Admin] Halaman Tagihan. */
 function TagihanPage() {
   const [options, setOptions] = useState(null);
   const [loadError, setLoadError] = useState("");

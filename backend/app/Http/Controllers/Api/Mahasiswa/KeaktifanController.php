@@ -14,9 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KeaktifanController extends Controller
 {
-    /**
-     * Return student banner summary, grouped KKM transcript, KKM submissions, and form options.
-     */
+    /** [Mahasiswa] Transkrip dan pengajuan KKM. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -89,9 +87,7 @@ class KeaktifanController extends Controller
         ]);
     }
 
-    /**
-     * Store a new KKM point submission with its evidence file.
-     */
+    /** [Mahasiswa] Kirim pengajuan KKM beserta bukti. */
     public function storePengajuan(PengajuanKkmRequest $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -100,7 +96,7 @@ class KeaktifanController extends Controller
             return $this->profileNotFound();
         }
 
-        // Pemeriksaan dan penyimpanan dalam satu transaksi, supaya kiriman serentak tidak lolos berdua.
+        // [Mahasiswa] Satu transaksi agar kiriman serentak tidak ganda.
         $id = DB::transaction(function () use ($request, $mahasiswa): ?int {
             if (PengajuanKkmKembar::ada($mahasiswa->nim, $request->validated(), ['DIAJUKAN', 'DISETUJUI'])) {
                 return null;
@@ -141,9 +137,7 @@ class KeaktifanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Stream the student's own uploaded evidence file.
-     */
+    /** [Mahasiswa] Unduh bukti milik sendiri. */
     public function downloadBukti(Request $request, int $idPengajuan): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -193,4 +187,3 @@ class KeaktifanController extends Controller
         ];
     }
 }
-

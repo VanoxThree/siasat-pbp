@@ -34,7 +34,7 @@ export async function openBuktiPengajuanRequest(idPengajuan) {
   const blob = await response.blob();
   const url = window.URL.createObjectURL(blob);
   window.open(url, "_blank", "noopener,noreferrer");
-  // Tunda revoke agar tab baru sempat memuat preview PDF/gambar.
+  // [Mahasiswa] Tunda revoke agar tab baru sempat memuat.
   window.setTimeout(() => window.URL.revokeObjectURL(url), 60_000);
 }
 

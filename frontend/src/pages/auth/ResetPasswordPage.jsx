@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { resetPasswordRequest } from "../../api/auth";
 import AuthLayout from "../../components/auth/AuthLayout";
 
+/** [Bersama] Halaman reset password. */
 function ResetPasswordPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
