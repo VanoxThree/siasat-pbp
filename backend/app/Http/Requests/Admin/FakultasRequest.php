@@ -3,8 +3,10 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class FakultasRequest extends FormRequest
 {
@@ -21,6 +23,10 @@ class FakultasRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
+        if (is_string($this->input('nama_fakultas'))) {
+            $this->merge(['nama_fakultas' => trim($this->input('nama_fakultas'))]);
+        }
+
         if (is_string($this->input('kode_fakultas'))) {
             $this->merge([
                 'kode_fakultas' => Str::upper(trim($this->input('kode_fakultas'))),
@@ -44,6 +50,31 @@ class FakultasRequest extends FormRequest
                 Rule::unique('fakultas', 'kode_fakultas')->ignore($this->route('idFakultas'), 'id_fakultas'),
             ],
             'nama_fakultas' => ['required', 'string', 'max:100'],
+        ];
+    }
+
+    /**
+     * The faculty name must be unique regardless of letter case.
+     *
+     * @return list<callable>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                $exists = DB::table('fakultas')
+                    ->whereRaw('lower(nama_fakultas) = ?', [Str::lower($this->input('nama_fakultas'))])
+                    ->when($this->route('idFakultas') !== null, fn ($query) => $query->where('id_fakultas', '!=', $this->route('idFakultas')))
+                    ->exists();
+
+                if ($exists) {
+                    $validator->errors()->add('nama_fakultas', 'Nama fakultas sudah dipakai.');
+                }
+            },
         ];
     }
 
