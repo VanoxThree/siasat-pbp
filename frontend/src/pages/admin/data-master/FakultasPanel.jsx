@@ -138,6 +138,12 @@ function FakultasPanel({ onOpenProdi }) {
         </button>
       </div>
 
+      {crud.items?.length > 0 && (
+        <p className="app-field-hint">
+          Klik nama fakultas untuk melihat program studinya.
+        </p>
+      )}
+
       {crud.alert && <Alert type={crud.alert.type}>{crud.alert.message}</Alert>}
 
       {crud.form && (

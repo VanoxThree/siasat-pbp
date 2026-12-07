@@ -102,8 +102,14 @@ function validate(values) {
 }
 
 /** [Admin] Tab Program Studi. */
-function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
+function ProdiPanel({
+  fakultasId,
+  onShowAll,
+  onOpenFakultas,
+  onOpenMatakuliah,
+}) {
   const [fakultasOptions, setFakultasOptions] = useState([]);
+  const [isFakultasLoading, setIsFakultasLoading] = useState(true);
 
   const crud = useCrudPage({
     listRequest: listProdiRequest,
@@ -132,6 +138,11 @@ function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
       .catch(() => {
         if (!ignore) {
           setFakultasOptions([]);
+        }
+      })
+      .finally(() => {
+        if (!ignore) {
+          setIsFakultasLoading(false);
         }
       });
 
@@ -240,7 +251,7 @@ function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
     : crud.items;
   const fakultasLabel =
     fakultasOptions.find((option) => option.value === fakultasId)?.label ??
-    "fakultas terpilih";
+    (isFakultasLoading ? "Memuat..." : "Fakultas tidak ditemukan");
 
   /** [Admin] Saat difilter, fakultas di formulir tambah langsung terisi. */
   function openCreateForm() {
@@ -255,9 +266,20 @@ function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
     <div className="app-stack">
       {fakultasId && (
         <FilterInfo
-          text={`Menampilkan program studi: ${fakultasLabel}`}
+          trail={[
+            { label: "Fakultas", onClick: onOpenFakultas },
+            { label: fakultasLabel },
+            { label: "Program Studi" },
+          ]}
+          showAllLabel="Tampilkan semua program studi"
           onShowAll={onShowAll}
         />
+      )}
+
+      {rows?.length > 0 && (
+        <p className="app-field-hint">
+          Klik nama program studi untuk melihat mata kuliahnya.
+        </p>
       )}
 
       <div className="app-toolbar">
@@ -349,8 +371,16 @@ function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
       {rows?.length === 0 && (
         <EmptyState
           icon="master-data"
-          title="Belum ada program studi"
-          text="Klik Tambah program studi untuk membuat data pertama."
+          title={
+            fakultasId
+              ? "Belum ada program studi di fakultas ini"
+              : "Belum ada program studi"
+          }
+          text={
+            fakultasId
+              ? "Klik Tambah program studi untuk menambahkannya."
+              : "Klik Tambah program studi untuk membuat data pertama."
+          }
         />
       )}
 

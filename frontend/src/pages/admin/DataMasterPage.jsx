@@ -31,6 +31,8 @@ function DataMasterPage() {
   const openFiltered = (tab, name, id) =>
     setSearchParams({ tab, [name]: String(id) });
   const showAll = (tab) => setSearchParams({ tab }, { replace: true });
+  const openFakultas = () => setSearchParams({ tab: "fakultas" });
+  const openProdi = (id) => openFiltered("prodi", "fakultas", id);
 
   return (
     <div className="app-stack">
@@ -47,14 +49,13 @@ function DataMasterPage() {
       />
 
       {activeKey === "fakultas" && (
-        <FakultasPanel
-          onOpenProdi={(id) => openFiltered("prodi", "fakultas", id)}
-        />
+        <FakultasPanel onOpenProdi={openProdi} />
       )}
       {activeKey === "prodi" && (
         <ProdiPanel
           fakultasId={fakultasId}
           onShowAll={() => showAll("prodi")}
+          onOpenFakultas={openFakultas}
           onOpenMatakuliah={(id) => openFiltered("matakuliah", "prodi", id)}
         />
       )}
@@ -62,6 +63,8 @@ function DataMasterPage() {
         <MatakuliahPanel
           prodiId={prodiId}
           onShowAll={() => showAll("matakuliah")}
+          onOpenFakultas={openFakultas}
+          onOpenProdi={openProdi}
         />
       )}
       {activeKey === "ruang" && <RuangPanel />}
