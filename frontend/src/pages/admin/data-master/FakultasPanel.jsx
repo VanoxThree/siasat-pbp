@@ -56,7 +56,7 @@ function validate(values) {
 }
 
 /** [Admin] Tab Fakultas. */
-function FakultasPanel() {
+function FakultasPanel({ onOpenProdi }) {
   const crud = useCrudPage({
     listRequest: listFakultasRequest,
     createRequest: createFakultasRequest,
@@ -69,11 +69,33 @@ function FakultasPanel() {
 
   const columns = [
     { key: "kode_fakultas", label: "Kode" },
-    { key: "nama_fakultas", label: "Nama fakultas" },
+    {
+      key: "nama_fakultas",
+      label: "Nama fakultas",
+      render: (fakultas) => (
+        <button
+          type="button"
+          className="app-link-button"
+          onClick={() => onOpenProdi(fakultas.id_fakultas)}
+        >
+          {fakultas.nama_fakultas}
+        </button>
+      ),
+    },
     {
       key: "jumlah_prodi",
       label: "Program studi",
       align: "right",
+      render: (fakultas) => (
+        <button
+          type="button"
+          className="app-link-button"
+          aria-label={`Lihat program studi ${fakultas.nama_fakultas}`}
+          onClick={() => onOpenProdi(fakultas.id_fakultas)}
+        >
+          {fakultas.jumlah_prodi}
+        </button>
+      ),
     },
     {
       key: "aksi",

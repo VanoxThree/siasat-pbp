@@ -13,6 +13,7 @@ import EmptyState from "../../../components/ui/EmptyState";
 import FormCard from "../../../components/ui/FormCard";
 import FormField from "../../../components/ui/FormField";
 import useCrudPage from "../../../hooks/useCrudPage";
+import FilterInfo from "./FilterInfo";
 
 const JENJANG_OPTIONS = ["D3", "D4", "S1", "S2", "S3"].map((value) => ({
   value,
@@ -101,7 +102,7 @@ function validate(values) {
 }
 
 /** [Admin] Tab Program Studi. */
-function ProdiPanel() {
+function ProdiPanel({ fakultasId, onShowAll, onOpenMatakuliah }) {
   const [fakultasOptions, setFakultasOptions] = useState([]);
 
   const crud = useCrudPage({
@@ -146,7 +147,13 @@ function ProdiPanel() {
       label: "Program studi",
       render: (prodi) => (
         <>
-          <strong>{prodi.nama_prodi}</strong>
+          <button
+            type="button"
+            className="app-link-button"
+            onClick={() => onOpenMatakuliah(prodi.id_prodi)}
+          >
+            <strong>{prodi.nama_prodi}</strong>
+          </button>
           <span className="app-table-sub">
             {prodi.jenjang} - minimal {prodi.sks_min_lulus} SKS
           </span>
@@ -185,7 +192,14 @@ function ProdiPanel() {
         <>
           {prodi.jumlah_mahasiswa} mahasiswa
           <span className="app-table-sub">
-            {prodi.jumlah_matakuliah} mata kuliah
+            <button
+              type="button"
+              className="app-link-button"
+              aria-label={`Lihat mata kuliah ${prodi.nama_prodi}`}
+              onClick={() => onOpenMatakuliah(prodi.id_prodi)}
+            >
+              {prodi.jumlah_matakuliah} mata kuliah
+            </button>
           </span>
         </>
       ),
@@ -221,13 +235,36 @@ function ProdiPanel() {
     ...fakultasOptions,
   ];
 
+  const rows = fakultasId
+    ? crud.items?.filter((prodi) => String(prodi.id_fakultas) === fakultasId)
+    : crud.items;
+  const fakultasLabel =
+    fakultasOptions.find((option) => option.value === fakultasId)?.label ??
+    "fakultas terpilih";
+
+  /** [Admin] Saat difilter, fakultas di formulir tambah langsung terisi. */
+  function openCreateForm() {
+    crud.openCreateForm();
+
+    if (fakultasId) {
+      crud.setFieldValue("id_fakultas", fakultasId);
+    }
+  }
+
   return (
     <div className="app-stack">
+      {fakultasId && (
+        <FilterInfo
+          text={`Menampilkan program studi: ${fakultasLabel}`}
+          onShowAll={onShowAll}
+        />
+      )}
+
       <div className="app-toolbar">
         <button
           type="button"
           className="app-button"
-          onClick={crud.openCreateForm}
+          onClick={openCreateForm}
           disabled={crud.form !== null}
         >
           Tambah program studi
@@ -309,7 +346,7 @@ function ProdiPanel() {
 
       {crud.loadError && <Alert>{crud.loadError}</Alert>}
 
-      {crud.items?.length === 0 && (
+      {rows?.length === 0 && (
         <EmptyState
           icon="master-data"
           title="Belum ada program studi"
@@ -317,10 +354,10 @@ function ProdiPanel() {
         />
       )}
 
-      {crud.items?.length > 0 && (
+      {rows?.length > 0 && (
         <DataTable
           columns={columns}
-          rows={crud.items}
+          rows={rows}
           getRowKey={(prodi) => prodi.id_prodi}
         />
       )}
