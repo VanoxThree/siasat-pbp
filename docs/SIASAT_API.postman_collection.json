@@ -1,0 +1,729 @@
+{
+ "info": {
+  "name": "SIASAT API-01 sampai API-15",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://127.0.0.1:8000"
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "// Sanctum hanya memakai sesi bila Origin/Referer dikenali",
+     "pm.request.headers.upsert({ key: 'Origin', value: 'http://localhost:5173' });",
+     "pm.request.headers.upsert({ key: 'Referer', value: 'http://localhost:5173/' });",
+     "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+     "const t = pm.collectionVariables.get('xsrfToken');",
+     "if (t) pm.request.headers.upsert({ key: 'X-XSRF-TOKEN', value: t });"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "const c = pm.cookies.get('XSRF-TOKEN');",
+     "if (c) pm.collectionVariables.set('xsrfToken', decodeURIComponent(c));"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "API-01 health",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/health"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-05 me tanpa sesi",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/me"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "csrf",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/sanctum/csrf-cookie"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-03 login password salah",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"672025001\", \"password\": \"salah\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-02 login valid",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"672025001\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-04 me setelah login",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/me"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('role MAHASISWA', () => pm.expect(pm.response.json().akun.role).to.eql('MAHASISWA'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-14 mahasiswa akses dasbor admin",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/admin/dasbor"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 403', () => pm.response.to.have.status(403));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "daftar kelas tersedia",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/mahasiswa/registrasi-matakuliah"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "const k = pm.response.json().data.items.find(i => i.kode_mk === 'TC304' && !i.status_krs);",
+       "pm.test('ada kelas yang bisa diambil (butuh data demo baru)', () => pm.expect(k).to.exist);",
+       "if (k) pm.collectionVariables.set('idKelas', k.id_kelas);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-06 ajukan kelas",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/mahasiswa/registrasi-matakuliah",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"id_kelas\": {{idKelas}}}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-07 ajukan kelas yang sama",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/mahasiswa/registrasi-matakuliah",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"id_kelas\": {{idKelas}}}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 409', () => pm.response.to.have.status(409));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "logout sebelum dosen1",
+   "request": {
+    "method": "POST",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/logout"
+   },
+   "event": []
+  },
+  {
+   "name": "csrf dosen1",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/sanctum/csrf-cookie"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "login dosen1",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"dosen1\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "daftar KRS menunggu",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/dosen/krs"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "const cari = (o, a=[]) => { if (o && typeof o === 'object') { if (o.id_krs) a.push(o); Object.values(o).forEach(v => cari(v, a)); } return a; };",
+       "const semua = cari(pm.response.json());",
+       "const k = semua.find(i => i.nim === '672025001' && i.kode_mk === 'TC304');",
+       "pm.test('KRS yang diajukan ada di daftar dosen wali', () => pm.expect(k).to.exist);",
+       "if (k) pm.collectionVariables.set('idKrs', k.id_krs);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-08 setujui KRS",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/dosen/krs/{{idKrs}}/setujui",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"keterangan\": \"Disetujui\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "logout sebelum dosen3",
+   "request": {
+    "method": "POST",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/logout"
+   },
+   "event": []
+  },
+  {
+   "name": "csrf dosen3",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/sanctum/csrf-cookie"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "login dosen3",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"dosen3\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-09 input nilai valid",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/dosen/nilai/{{idKelas}}",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"nilai\": [{\"id_krs\": {{idKrs}}, \"nilai_angka\": 85.5}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-10 nilai di luar rentang",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/dosen/nilai/{{idKelas}}",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"nilai\": [{\"id_krs\": {{idKrs}}, \"nilai_angka\": 101}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 422', () => pm.response.to.have.status(422));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "logout sebelum 672025001",
+   "request": {
+    "method": "POST",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/logout"
+   },
+   "event": []
+  },
+  {
+   "name": "csrf 672025001",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/sanctum/csrf-cookie"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "login 672025001",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"username\": \"672025001\", \"password\": \"password123\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-11 hasil studi",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/mahasiswa/hasil-studi"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "daftar tagihan",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/mahasiswa/tagihan"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "const cari = (o, a=[]) => { if (o && typeof o === 'object') { if (o.id_tagihan && o.status === 'BELUM_LUNAS') a.push(o.id_tagihan); Object.values(o).forEach(v => cari(v, a)); } return a; };",
+       "const t = cari(pm.response.json());",
+       "pm.test('ada tagihan belum lunas (butuh data demo baru)', () => pm.expect(t.length).to.be.above(0));",
+       "if (t.length) pm.collectionVariables.set('idTagihan', t[0]);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-12 minta VA",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{baseUrl}}/api/mahasiswa/tagihan/{{idTagihan}}/va",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"bank\": \"BCA\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-13 simulasi bayar",
+   "request": {
+    "method": "POST",
+    "header": [],
+    "url": "{{baseUrl}}/api/mahasiswa/tagihan/{{idTagihan}}/simulasi-bayar"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-15 logout",
+   "request": {
+    "method": "POST",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/logout"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-15 me setelah logout",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": "{{baseUrl}}/api/auth/me"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
