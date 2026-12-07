@@ -1,8 +1,6 @@
 import { apiRequest } from "./client";
 
-/**
- * Daftar kelas dosen. Tanpa idPeriode = periode aktif; dengan idPeriode = periode itu.
- */
+/** [Dosen] Daftar kelas, default periode aktif. */
 export function fetchKelasPeriodeRequest(idPeriode) {
   const query = idPeriode
     ? `?id_periode=${encodeURIComponent(idPeriode)}`
@@ -10,16 +8,12 @@ export function fetchKelasPeriodeRequest(idPeriode) {
   return apiRequest(`/dosen/kelas${query}`);
 }
 
-/**
- * Rekap kehadiran per mahasiswa untuk satu kelas.
- */
+/** [Dosen] Ambil rekap kehadiran. */
 export function fetchRekapPresensiRequest(idKelas) {
   return apiRequest(`/dosen/presensi/${idKelas}/rekap`);
 }
 
-/**
- * Ubah tanggal/materi satu pertemuan. data: { tanggal?, materi? }
- */
+/** [Dosen] Ubah pertemuan. */
 export function updatePertemuanRequest(idKelas, idPertemuan, data) {
   return apiRequest(`/dosen/presensi/${idKelas}/pertemuan/${idPertemuan}`, {
     method: "PATCH",
@@ -27,9 +21,7 @@ export function updatePertemuanRequest(idKelas, idPertemuan, data) {
   });
 }
 
-/**
- * Hapus satu pertemuan (hanya bila belum ada data presensi).
- */
+/** [Dosen] Hapus pertemuan. */
 export function deletePertemuanRequest(idKelas, idPertemuan) {
   return apiRequest(`/dosen/presensi/${idKelas}/pertemuan/${idPertemuan}`, {
     method: "DELETE",

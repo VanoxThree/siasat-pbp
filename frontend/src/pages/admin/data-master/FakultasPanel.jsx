@@ -55,10 +55,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Fakultas pada Data Master (endpoint /api/admin/fakultas).
- * Fakultas yang masih memiliki program studi tidak dapat dihapus.
- */
+/** [Admin] Tab Fakultas. */
 function FakultasPanel() {
   const crud = useCrudPage({
     listRequest: listFakultasRequest,

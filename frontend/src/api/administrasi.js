@@ -2,9 +2,7 @@ import { apiRequest } from "./client";
 
 const BASE_PATH = "/admin/administrasi";
 
-/**
- * Ringkasan administrasi per mahasiswa. `filters` boleh berisi id_prodi, status_akademik, dan q.
- */
+/** [Admin] Ambil ringkasan administrasi. */
 export function listAdministrasiRequest(filters = {}) {
   const params = new URLSearchParams();
 

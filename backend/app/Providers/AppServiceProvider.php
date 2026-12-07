@@ -14,17 +14,13 @@ use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    /** [Bersama] Daftar layanan. */
     public function register(): void
     {
         Connection::resolverFor('sqlite', fn (...$argumen): KoneksiSqlite => new KoneksiSqlite(...$argumen));
     }
 
-    /**
-     * Bootstrap any application services.
-     */
+    /** [Bersama] Konfigurasi awal aplikasi. */
     public function boot(): void
     {
         Schema::defaultStringLength(191);
@@ -32,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! app()->isProduction());
 
         RateLimiter::for('login', function (Request $request): Limit {
-            // Arrays reach the limiter before validation does, so only strings are used as the key.
+            // [Bersama] Hanya string yang dipakai sebagai kunci limiter.
             $username = $request->input('username');
             $identifier = Str::lower(trim(is_string($username) ? $username : 'guest'));
 

@@ -27,6 +27,7 @@ function KartuStudiStatus({ status }) {
   );
 }
 
+/** [Mahasiswa] Halaman Kartu Studi. */
 function KartuStudiPage() {
   const [data, setData] = useState(null);
   const [selectedPeriodeId, setSelectedPeriodeId] = useState(null);

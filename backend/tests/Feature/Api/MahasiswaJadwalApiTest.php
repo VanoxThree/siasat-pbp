@@ -225,4 +225,3 @@ test('exports all approved schedules for selected period as pdf and rejects empt
 
     expect($pdfResponse->getContent())->toStartWith('%PDF-');
 });
-

@@ -16,7 +16,7 @@ class HeaderKeamanan
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-        // Versi PHP tidak perlu diumumkan.
+        // [Bersama] Sembunyikan versi PHP.
         $response->headers->remove('X-Powered-By');
 
         if (! headers_sent()) {

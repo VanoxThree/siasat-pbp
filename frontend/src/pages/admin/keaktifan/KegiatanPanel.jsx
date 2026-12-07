@@ -73,9 +73,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Daftar kegiatan sesuai filter dan formulirnya. Dipasang ulang lewat `key` setiap filter berganti.
- */
+/** [Admin] Daftar dan formulir kegiatan. */
 function KegiatanList({ filters, mahasiswaOptions, kategoriOptions, filterSlot }) {
   const [listRequest] = useState(() => () => listKeaktifanRequest(filters));
 
@@ -284,10 +282,7 @@ function KegiatanList({ filters, mahasiswaOptions, kategoriOptions, filterSlot }
   );
 }
 
-/**
- * Tab Kegiatan Mahasiswa pada halaman Keaktifan (endpoint /api/admin/keaktifan).
- * Panel memuat pilihan mahasiswa dan kategori setiap dibuka, supaya kategori baru langsung tersedia.
- */
+/** [Admin] Tab Kegiatan Mahasiswa. */
 function KegiatanPanel() {
   const [options, setOptions] = useState(null);
   const [loadError, setLoadError] = useState("");

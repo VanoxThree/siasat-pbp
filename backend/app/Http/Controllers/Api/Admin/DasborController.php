@@ -6,13 +6,12 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Ringkasan untuk halaman Home Admin.
- */
+/** [Admin] Ringkasan halaman Home. */
 class DasborController extends Controller
 {
     private const TERBARU = 5;
 
+    /** [Admin] Data ringkasan Home. */
     public function show(): JsonResponse
     {
         $periode = DB::table('periode_akademik')->where('is_aktif', true)->first();
@@ -52,7 +51,7 @@ class DasborController extends Controller
                     ->where('status_akademik', 'AKTIF')
                     ->whereNull('kode_dosen_pa')
                     ->count(),
-                // Kelas yang masih punya peserta disetujui tanpa nilai.
+                // [Admin] Kelas dengan peserta disetujui yang belum dinilai.
                 'kelas_belum_dinilai' => DB::table('krs')
                     ->join('kelas', 'kelas.id_kelas', '=', 'krs.id_kelas')
                     ->leftJoin('nilai', 'nilai.id_krs', '=', 'krs.id_krs')

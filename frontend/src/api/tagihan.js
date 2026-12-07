@@ -2,10 +2,7 @@ import { apiRequest, downloadPdfFile } from "./client";
 
 const BASE_PATH = "/admin/tagihan";
 
-/**
- * Daftar tagihan. `filters` boleh berisi id_periode, status, jenis, dan q (nama atau NIM);
- * nilai kosong diabaikan.
- */
+/** [Bersama] Ambil daftar tagihan. */
 export function listTagihanRequest(filters = {}) {
   const params = new URLSearchParams();
 
@@ -26,9 +23,7 @@ export function showTagihanRequest(id) {
   return apiRequest(`${BASE_PATH}/${id}`, { method: "GET" });
 }
 
-/**
- * Usulan rincian dari biaya prodi untuk satu mahasiswa, periode, dan jenis tagihan.
- */
+/** [Bersama] Ambil usulan rincian tagihan. */
 export function usulanTagihanRequest({ nim, id_periode, jenis }) {
   const params = new URLSearchParams({ nim, id_periode, jenis });
 

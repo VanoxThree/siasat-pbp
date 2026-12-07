@@ -13,9 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KeaktifanController extends Controller
 {
-    /**
-     * List recorded activities, newest first. Filterable by category and by student name or NIM.
-     */
+    /** [Admin] Daftar kegiatan, bisa difilter. */
     public function index(Request $request): JsonResponse
     {
         $request->validate([
@@ -43,9 +41,7 @@ class KeaktifanController extends Controller
         ]);
     }
 
-    /**
-     * Record an activity for a student.
-     */
+    /** [Admin] Catat kegiatan mahasiswa. */
     public function store(KeaktifanRequest $request): JsonResponse
     {
         $id = DB::table('keaktifan_mahasiswa')->insertGetId($request->validated() + ['created_at' => now()]);
@@ -56,9 +52,7 @@ class KeaktifanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update an activity. The student stays the same.
-     */
+    /** [Admin] Ubah kegiatan; mahasiswa tetap. */
     public function update(KeaktifanRequest $request, int $idKeaktifan): JsonResponse
     {
         if ($this->findKeaktifan($idKeaktifan) === null) {
@@ -73,9 +67,7 @@ class KeaktifanController extends Controller
         ]);
     }
 
-    /**
-     * Delete a recorded activity.
-     */
+    /** [Admin] Hapus kegiatan. */
     public function destroy(int $idKeaktifan): JsonResponse
     {
         if ($this->findKeaktifan($idKeaktifan) === null) {
@@ -83,7 +75,7 @@ class KeaktifanController extends Controller
         }
 
         DB::transaction(function () use ($idKeaktifan): void {
-            // Pengajuan KKM asalnya kembali menunggu, supaya tidak tertulis "Disetujui" tanpa poin.
+            // [Admin] Pengajuan KKM asal kembali menunggu agar tidak "Disetujui" tanpa poin.
             DB::table('pengajuan_kkm')->where('id_keaktifan', $idKeaktifan)->update([
                 'status' => 'DIAJUKAN',
                 'id_keaktifan' => null,

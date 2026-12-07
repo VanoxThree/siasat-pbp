@@ -45,6 +45,7 @@ function renderRoleRoutes(role, basePath) {
   );
 }
 
+/** [Bersama] Daftar rute aplikasi. */
 function AppRoutes() {
   return (
     <Routes>

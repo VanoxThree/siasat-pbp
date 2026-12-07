@@ -20,14 +20,10 @@ class TagihanController extends Controller
 {
     private const KODE_JENIS = ['REGISTRASI' => 'R', 'PELUNASAN' => 'P'];
 
-    /**
-     * Prefix for virtual account numbers issued here, kept apart from the 8808 range used by the demo seed.
-     */
+    /** [Admin] Prefix VA terbitan Admin, beda dari data demo (8808). */
     private const PREFIX_VA = '8809';
 
-    /**
-     * List invoices with the student and the active virtual account. Filterable by period, status, type, and name or NIM.
-     */
+    /** [Admin] Daftar tagihan dengan VA aktif, bisa difilter. */
     public function index(Request $request): JsonResponse
     {
         $request->validate([
@@ -69,9 +65,7 @@ class TagihanController extends Controller
         ]);
     }
 
-    /**
-     * One invoice with its line items, virtual accounts, and payments.
-     */
+    /** [Admin] Detail tagihan, VA, dan pembayaran. */
     public function show(int $idTagihan): JsonResponse
     {
         $this->kedaluwarsakanVa();
@@ -85,9 +79,7 @@ class TagihanController extends Controller
         return response()->json(['data' => $this->formatLengkap($tagihan)]);
     }
 
-    /**
-     * Suggest line items from the study programme fees so the admin can edit them before saving.
-     */
+    /** [Admin] Usulan rincian dari biaya prodi. */
     public function usulan(Request $request): JsonResponse
     {
         $input = $request->validate([
@@ -160,9 +152,7 @@ class TagihanController extends Controller
         ]]);
     }
 
-    /**
-     * Issue an invoice. The total is always the sum of its line items (BR-06).
-     */
+    /** [Admin] Terbitkan tagihan; total dari rincian (BR-06). */
     public function store(TagihanRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -170,7 +160,7 @@ class TagihanController extends Controller
         $idTagihan = DB::transaction(function () use ($data): int {
             $this->kunciMahasiswa($data['nim']);
 
-            // The request rule ran before the lock, so a concurrent request may have created the same invoice since.
+            // [Admin] Cek ulang setelah kunci untuk cegah tagihan ganda.
             if (TagihanRequest::tagihanHidupAda($data['nim'], $data['id_periode'], $data['jenis'])) {
                 throw ValidationException::withMessages(['jenis' => TagihanRequest::PESAN_GANDA]);
             }
@@ -203,9 +193,7 @@ class TagihanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Change the due date and line items of an unpaid invoice. Active virtual accounts no longer match and are cancelled.
-     */
+    /** [Admin] Ubah tagihan belum lunas dan batalkan VA lama. */
     public function update(TagihanRequest $request, int $idTagihan): JsonResponse
     {
         $this->kedaluwarsakanVa();
@@ -246,9 +234,7 @@ class TagihanController extends Controller
         ]);
     }
 
-    /**
-     * Issue a virtual account for an unpaid invoice.
-     */
+    /** [Admin] Terbitkan virtual account. */
     public function terbitkanVa(VirtualAccountRequest $request, int $idTagihan): JsonResponse
     {
         $this->kedaluwarsakanVa();
@@ -290,9 +276,7 @@ class TagihanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Record a bank payment for the active virtual account. The invoice becomes lunas only when the amount matches.
-     */
+    /** [Admin] Catat pembayaran; lunas bila nominal pas. */
     public function catatPembayaran(PembayaranRequest $request, int $idTagihan): JsonResponse
     {
         $this->kedaluwarsakanVa();
@@ -352,9 +336,7 @@ class TagihanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Cancel an unpaid invoice together with its active virtual account. Paid invoices stay as financial records.
-     */
+    /** [Admin] Batalkan tagihan belum lunas. */
     public function batalkan(int $idTagihan): JsonResponse
     {
         $this->kedaluwarsakanVa();
@@ -390,10 +372,7 @@ class TagihanController extends Controller
         ]);
     }
 
-    /**
-     * Take the write lock on one invoice and return its latest state. Must be the first query of a transaction:
-     * the no-op update locks the SQLite database as well as the MySQL row, so checks made afterwards stay true.
-     */
+    /** [Admin] Kunci tagihan; harus query pertama dalam transaksi. */
     private function kunciTagihan(int $idTagihan): object
     {
         DB::table('tagihan')->where('id_tagihan', $idTagihan)->update(['status' => DB::raw('status')]);
@@ -401,25 +380,19 @@ class TagihanController extends Controller
         return DB::table('tagihan')->where('id_tagihan', $idTagihan)->lockForUpdate()->first();
     }
 
-    /**
-     * Same lock on the student, used while a new invoice has no row of its own yet.
-     */
+    /** [Admin] Kunci mahasiswa saat membuat tagihan baru. */
     private function kunciMahasiswa(string $nim): void
     {
         DB::table('mahasiswa')->where('nim', $nim)->update(['nama' => DB::raw('nama')]);
     }
 
-    /**
-     * Abort with 409 from inside a transaction so that it is rolled back.
-     */
+    /** [Admin] Batalkan transaksi dengan respons 409. */
     private function tolak(string $message): never
     {
         throw new HttpResponseException($this->conflict($message));
     }
 
-    /**
-     * Virtual accounts past their expiry stop being payable.
-     */
+    /** [Admin] Tandai VA kedaluwarsa. */
     private function kedaluwarsakanVa(): void
     {
         DB::table('virtual_account')
@@ -573,9 +546,7 @@ class TagihanController extends Controller
         return response()->json(['message' => $message], Response::HTTP_CONFLICT);
     }
 
-    /**
-     * Sen hanya ditampilkan bila ada, supaya angka di pesan tidak dibulatkan.
-     */
+    /** [Admin] Format rupiah tanpa membulatkan sen. */
     private function rupiah(float $nominal): string
     {
         $desimal = (int) round($nominal * 100) % 100 === 0 ? 0 : 2;

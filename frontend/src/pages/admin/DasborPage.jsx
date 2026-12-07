@@ -15,10 +15,7 @@ const STATS = [
   { key: "kelas", label: "Kelas periode ini", to: "/admin/kelas" },
 ];
 
-/**
- * Home Admin (endpoint /api/admin/dasbor): angka ringkas, hal yang menunggu tindakan,
- * tagihan periode aktif, dan aktivitas terbaru.
- */
+/** [Admin] Halaman Home: ringkasan dan tindakan. */
 function DasborPage() {
   const { akun } = useAuth();
   const { data: response, error } = useFetch(getDasborRequest);

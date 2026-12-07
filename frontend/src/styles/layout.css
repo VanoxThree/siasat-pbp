@@ -1,7 +1,4 @@
-/*
- * Kerangka halaman setelah login (sidebar, topbar, area konten) dan komponen dasar.
- * Semua kelas memakai awalan "app-" agar tidak bentrok dengan gaya login di index.css.
- */
+/* [Bersama] Kerangka dan komponen dasar berawalan app-. */
 .app-shell {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -12,7 +9,7 @@
   color: var(--color-text);
 }
 
-/* Sidebar */
+/* [Bersama] Sidebar. */
 .app-sidebar {
   position: sticky;
   top: var(--topbar-height);
@@ -113,7 +110,7 @@
   stroke-linejoin: round;
 }
 
-/* Topbar penuh di bagian atas */
+/* [Bersama] Topbar. */
 .app-topbar {
   grid-column: 1 / -1;
   position: sticky;
@@ -243,7 +240,7 @@
   padding: var(--space-5);
 }
 
-/* Tombol */
+/* [Bersama] Tombol. */
 .app-button {
   display: inline-flex;
   align-items: center;
@@ -300,7 +297,7 @@
   cursor: pointer;
 }
 
-/* Header halaman */
+/* [Bersama] Header halaman. */
 .app-page-header {
   margin-bottom: var(--space-5);
 }
@@ -320,7 +317,7 @@
   line-height: 22px;
 }
 
-/* Kartu dan grid */
+/* [Bersama] Kartu dan grid. */
 .app-card {
   padding: var(--space-5);
   border: 1px solid var(--color-border);
@@ -388,7 +385,7 @@
   font-weight: 600;
 }
 
-/* Badge status */
+/* [Bersama] Badge status. */
 .app-badge {
   display: inline-flex;
   align-items: center;
@@ -426,7 +423,7 @@
   color: var(--color-neutral);
 }
 
-/* Tampilan kosong / halaman belum jadi */
+/* [Bersama] Tampilan kosong. */
 .app-empty {
   display: grid;
   justify-items: center;
@@ -456,7 +453,7 @@
   line-height: 22px;
 }
 
-/* Formulir dan pesan */
+/* [Bersama] Formulir dan pesan. */
 .app-form {
   display: grid;
   gap: var(--space-4);
@@ -565,7 +562,7 @@
   display: none;
 }
 
-/* Layar kecil: sidebar menjadi menu geser */
+/* [Bersama] Layar kecil: sidebar geser. */
 @media (max-width: 900px) {
   .app-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -627,7 +624,7 @@
   }
 }
 
-/* Tabel data, toolbar, dan formulir lebar (dipakai halaman manajemen admin) */
+/* [Bersama] Tabel, toolbar, dan formulir lebar. */
 .app-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -635,7 +632,7 @@
   gap: var(--space-3);
 }
 
-/* Tombol di samping isian setinggi isiannya supaya sejajar */
+/* [Bersama] Tombol toolbar sejajar dengan isian. */
 .app-toolbar > .app-button,
 .app-filter-form .app-button,
 .tagihan-filter-form .app-button {
@@ -758,7 +755,7 @@
   }
 }
 
-/* Dasbor, kartu pengajuan, dan rekap (halaman admin) */
+/* [Bersama] Dasbor, kartu pengajuan, dan rekap. */
 .app-grid--wide {
   grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   align-items: stretch;
@@ -814,7 +811,7 @@
   flex: none;
 }
 
-/* Teks panjang dipotong dua baris supaya daftar ringkas tetap rapi */
+/* [Bersama] Potong teks dua baris. */
 .app-clamp .app-table-sub {
   display: -webkit-box;
   overflow: hidden;
@@ -867,7 +864,7 @@
   }
 }
 
-/* Tabel DataTable: judul kolom dan tombol aksi tetap satu baris, tabel digeser bila sempit */
+/* [Bersama] Judul dan aksi tabel satu baris. */
 .app-table--data th,
 .app-table--data .app-row-confirm {
   white-space: nowrap;

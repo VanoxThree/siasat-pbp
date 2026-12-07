@@ -14,9 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AkunController extends Controller
 {
-    /**
-     * List every account with the name from its dosen or mahasiswa profile.
-     */
+    /** [Admin] Daftar semua akun beserta nama profil. */
     public function index(): JsonResponse
     {
         $akun = $this->akunQuery()
@@ -29,9 +27,7 @@ class AkunController extends Controller
         return response()->json(['data' => $akun]);
     }
 
-    /**
-     * Create an ADMIN account with the initial password.
-     */
+    /** [Admin] Buat akun admin dengan password awal. */
     public function store(AkunAdminRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -43,9 +39,7 @@ class AkunController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Allow an account to sign in again.
-     */
+    /** [Admin] Aktifkan akun. */
     public function activate(int $idAkun): JsonResponse
     {
         if ($this->findAkun($idAkun) === null) {
@@ -60,9 +54,7 @@ class AkunController extends Controller
         ]);
     }
 
-    /**
-     * Block an account from signing in and sign it out everywhere.
-     */
+    /** [Admin] Nonaktifkan akun dan cabut semua sesinya. */
     public function deactivate(Request $request, int $idAkun): JsonResponse
     {
         $akun = $this->findAkun($idAkun);
@@ -84,9 +76,7 @@ class AkunController extends Controller
         ]);
     }
 
-    /**
-     * Set the account password back to the initial one and sign it out everywhere.
-     */
+    /** [Admin] Reset password ke password awal dan cabut sesi. */
     public function resetPassword(Request $request, int $idAkun): JsonResponse
     {
         if ($this->findAkun($idAkun) === null) {
@@ -98,7 +88,7 @@ class AkunController extends Controller
         ]);
 
         if ((int) $request->user()->id_akun === $idAkun) {
-            // Refresh the in-memory model so Sanctum's AuthenticateSession stores the new hash.
+            // [Admin] Segarkan model agar Sanctum menyimpan hash baru.
             $request->user()->refresh();
         } else {
             AdminAkun::cabutSesi($idAkun);
@@ -109,9 +99,7 @@ class AkunController extends Controller
         ]);
     }
 
-    /**
-     * Delete an ADMIN account. Dosen and mahasiswa accounts go away with their own data.
-     */
+    /** [Admin] Hapus akun admin. */
     public function destroy(Request $request, int $idAkun): JsonResponse
     {
         $akun = $this->findAkun($idAkun);
@@ -137,9 +125,7 @@ class AkunController extends Controller
         ]);
     }
 
-    /**
-     * An admin cannot lock out or delete the account in use, so at least one admin can always sign in.
-     */
+    /** [Admin] Cegah admin mengunci atau menghapus akunnya sendiri. */
     private function guardAdminAccess(Request $request, object $akun, string $verb): ?JsonResponse
     {
         if ((int) $request->user()->id_akun === (int) $akun->id_akun) {

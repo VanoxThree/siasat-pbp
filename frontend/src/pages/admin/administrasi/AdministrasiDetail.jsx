@@ -43,9 +43,7 @@ function Tabel({ kolom, baris, getKey, kosong }) {
   );
 }
 
-/**
- * Catatan administrasi lengkap satu mahasiswa (hanya baca). Bagian yang terbuka dipilih lewat tab kecil.
- */
+/** [Admin] Detail administrasi, hanya baca. */
 function AdministrasiDetail({ detail, onClose }) {
   const [aktif, setAktif] = useState("registrasi");
 

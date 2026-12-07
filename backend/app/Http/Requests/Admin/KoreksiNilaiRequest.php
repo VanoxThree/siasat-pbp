@@ -18,7 +18,7 @@ class KoreksiNilaiRequest extends FormRequest
     {
         return [
             'nilai_angka' => ['bail', 'required', 'numeric', 'decimal:0,2', 'min:0', 'max:100'],
-            // Minimal satu huruf atau angka, supaya karakter tak terlihat tidak lolos sebagai alasan.
+            // [Admin] Alasan harus mengandung huruf atau angka.
             'alasan' => ['bail', 'required', 'string', 'min:5', 'max:255', 'regex:/[\p{L}\p{N}]/u'],
         ];
     }

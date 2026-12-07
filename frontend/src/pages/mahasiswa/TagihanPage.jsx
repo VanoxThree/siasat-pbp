@@ -63,6 +63,7 @@ function formatDateTimeBerlaku(value) {
   return `${tanggal}, ${jam}:${menit}`;
 }
 
+/** [Mahasiswa] Halaman Tagihan Uang Kuliah. */
 function TagihanPage() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

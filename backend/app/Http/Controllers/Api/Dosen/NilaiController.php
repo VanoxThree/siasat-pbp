@@ -12,10 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class NilaiController extends Controller
 {
-    /**
-     * Daftar mahasiswa di satu kelas beserta nilai saat ini.
-     * Boleh dilihat untuk kelas periode lalu; hanya mengubah yang dibatasi ke periode aktif.
-     */
+    /** [Dosen] Daftar mahasiswa dan nilai satu kelas. */
     public function index(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -34,24 +31,21 @@ class NilaiController extends Controller
         return response()->json(['data' => $rows]);
     }
 
-    /**
-     * Simpan nilai angka; huruf, bobot, dan SKS dihitung otomatis dari skala_nilai dan matakuliah.
-     * Body: { "nilai": [ { "id_krs": 1, "nilai_angka": 85.5 }, ... ] }
-     */
+    /** [Dosen] Simpan nilai; huruf, bobot, dan SKS dihitung otomatis. */
     public function update(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
             return response()->json(['message' => 'Kelas tidak ditemukan.'], Response::HTTP_NOT_FOUND);
         }
 
-        // A-01: nilai kelas periode lalu tidak boleh diubah.
+        // [Dosen] A-01: nilai periode lalu tidak boleh diubah.
         if (! PeriodeAktif::kelasAktif($idKelas)) {
             return response()->json([
                 'message' => PeriodeAktif::pesanKelasTidakAktif(),
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        // N-06: 'distinct' menolak id_krs yang sama dua kali dalam satu permintaan.
+        // [Dosen] N-06: tolak id_krs ganda.
         $validated = $request->validate([
             'nilai' => ['required', 'array', 'min:1'],
             'nilai.*.id_krs' => ['required', 'integer', 'distinct'],
@@ -85,7 +79,7 @@ class NilaiController extends Controller
         foreach ($validated['nilai'] as $item) {
             $angka = (float) $item['nilai_angka'];
 
-            // Ambil baris skala dengan nilai_min tertinggi yang masih <= angka.
+            // [Dosen] Ambil skala dengan nilai_min tertinggi yang terpenuhi.
             $baris = $skala
                 ->filter(fn ($s): bool => (float) $s->nilai_min <= $angka)
                 ->sortByDesc('nilai_min')

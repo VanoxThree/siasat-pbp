@@ -134,4 +134,3 @@ test('downloads payment recap pdf and returns 422 when no rows match', function 
         ->getJson('/api/mahasiswa/rekap-pembayaran/pdf?bulan=2020-01')
         ->assertStatus(422);
 });
-

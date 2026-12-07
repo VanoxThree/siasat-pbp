@@ -28,10 +28,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Kategori pada halaman Keaktifan (endpoint /api/admin/kategori-keaktifan).
- * Kategori yang sudah dipakai kegiatan tidak dapat dihapus.
- */
+/** [Admin] Tab Kategori Keaktifan. */
 function KategoriPanel() {
   const crud = useCrudPage({
     listRequest: listKategoriKeaktifanRequest,

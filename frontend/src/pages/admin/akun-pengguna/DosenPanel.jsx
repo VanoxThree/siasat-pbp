@@ -70,11 +70,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Dosen pada Akun Pengguna (endpoint /api/admin/dosen).
- * Akun role DOSEN dibuat bersamaan dengan data dosen (BR-09) memakai password awal.
- * Kode dan username tidak dapat diubah setelah dibuat.
- */
+/** [Admin] Tab Dosen (BR-09). */
 function DosenPanel() {
   const crud = useCrudPage({
     listRequest: listDosenRequest,

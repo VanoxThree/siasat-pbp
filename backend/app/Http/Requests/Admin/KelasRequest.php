@@ -21,17 +21,13 @@ class KelasRequest extends FormRequest
         7 => 'Minggu',
     ];
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Normalise codes so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Seragamkan huruf kode. */
     protected function prepareForValidation(): void
     {
         $normalised = [];
@@ -56,7 +52,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * Course, period, and class code are only accepted when creating, because enrolments refer to the class.
+     * [Admin] Mata kuliah, periode, dan kode hanya saat tambah.
      *
      * @return array<string, list<mixed>>
      */
@@ -86,7 +82,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * Business rules that need the database: class code (BR-04), coordinator, quota, and schedule clashes (FR-20).
+     * [Admin] Cek kode (BR-04), koordinator, kuota, dan bentrok (FR-20).
      *
      * @return list<callable>
      */
@@ -159,9 +155,7 @@ class KelasRequest extends FormRequest
         }
     }
 
-    /**
-     * A class cannot be in two places at once, so its own schedule rows may not overlap.
-     */
+    /** [Admin] Jadwal satu kelas tidak boleh tumpang tindih. */
     private function checkJadwalSendiri(Validator $validator): void
     {
         $jadwal = array_values($this->input('jadwal'));
@@ -223,10 +217,7 @@ class KelasRequest extends FormRequest
         }
     }
 
-    /**
-     * Moving a class may make enrolled students clash. That is sometimes unavoidable, so instead of a hard
-     * refusal the admin sees who is affected and may confirm. Clashes that already exist are not reported again.
-     */
+    /** [Admin] Peringatkan bentrok mahasiswa baru, admin boleh konfirmasi. */
     private function checkBentrokMahasiswa(Validator $validator, int $idPeriode, int $idKelas): void
     {
         $jadwalLain = DB::table('krs as ini')
@@ -277,7 +268,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * A stored schedule row in the same shape as a submitted one.
+     * [Admin] Samakan bentuk jadwal tersimpan dengan input.
      *
      * @return array{hari: int, jam_mulai: string, jam_selesai: string}
      */
@@ -291,7 +282,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * Schedules of other classes in the same period that overlap the given row on the same day.
+     * [Admin] Jadwal kelas lain yang bertabrakan.
      *
      * @param  array<string, mixed>  $baris
      */
@@ -323,7 +314,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -353,7 +344,7 @@ class KelasRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

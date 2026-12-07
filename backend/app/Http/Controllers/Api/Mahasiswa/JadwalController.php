@@ -17,9 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class JadwalController extends Controller
 {
-    /**
-     * Return student banner info, academic periods, and class schedule for the selected period.
-     */
+    /** [Mahasiswa] Jadwal kuliah per periode. */
     public function index(Request $request): JsonResponse
     {
         $context = $this->resolveScheduleContext($request);
@@ -48,9 +46,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Return approved schedule rows and filter options for the download schedule page.
-     */
+    /** [Mahasiswa] Data halaman unduh jadwal. */
     public function rekap(Request $request): JsonResponse
     {
         $context = $this->resolveScheduleContext($request);
@@ -98,9 +94,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Export all approved class schedule rows for the selected period as PDF.
-     */
+    /** [Mahasiswa] Unduh jadwal PDF. */
     public function pdf(Request $request): Response
     {
         $context = $this->resolveScheduleContext($request);
@@ -154,9 +148,7 @@ class JadwalController extends Controller
         return $pdf->download($filename);
     }
 
-    /**
-     * Return approved participants list for a class the student is enrolled in.
-     */
+    /** [Mahasiswa] Daftar peserta kelas yang diikuti. */
     public function peserta(Request $request, int $idKelas): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -218,9 +210,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Return class summary, meetings with attendance status/messages, and class files.
-     */
+    /** [Mahasiswa] Pertemuan, status presensi, dan berkas kelas. */
     public function presensi(Request $request, int $idKelas): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -351,9 +341,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Mark the student present for an open meeting.
-     */
+    /** [Mahasiswa] Tandai hadir saat presensi dibuka. */
     public function hadir(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -428,9 +416,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Save or update a student's message/comment for a meeting (before or after marking Hadir).
-     */
+    /** [Mahasiswa] Simpan pesan mahasiswa per pertemuan. */
     public function updatePesan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -440,7 +426,7 @@ class JadwalController extends Controller
         }
 
         $validated = $request->validate([
-            // Baris baru dan tab sah; karakter kendali lain ditolak.
+            // [Mahasiswa] Izinkan baris baru dan tab, tolak karakter kendali lain.
             'pesan' => ['required', 'string', 'max:1000', 'not_regex:/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/'],
         ], [
             'pesan.required' => 'Pesan tidak boleh kosong.',
@@ -504,9 +490,7 @@ class JadwalController extends Controller
         ]);
     }
 
-    /**
-     * Stream a class file (RPS or material) for an enrolled student.
-     */
+    /** [Mahasiswa] Unduh berkas kelas. */
     public function downloadFile(Request $request, int $idKelas, int $idFile): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -840,4 +824,3 @@ class JadwalController extends Controller
             ]));
     }
 }
-

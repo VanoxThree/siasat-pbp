@@ -10,16 +10,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Read-only administration overview: one row per student that brings together academic status,
- * re-registration, credits, billing, and activity points. Nothing is written here.
- */
+/** [Admin] Ringkasan administrasi per mahasiswa, hanya baca. */
 class AdministrasiController extends Controller
 {
-    /**
-     * One row per student. Re-registration, credits, and billing figures refer to the active period.
-     * Filterable by study programme, academic status, and name or NIM.
-     */
+    /** [Admin] Daftar mahasiswa dengan registrasi, SKS, dan tagihan periode aktif. */
     public function index(Request $request): JsonResponse
     {
         $request->validate([
@@ -102,9 +96,7 @@ class AdministrasiController extends Controller
         ]);
     }
 
-    /**
-     * Full administration record of one student: re-registrations, credits per period, invoices, and activities.
-     */
+    /** [Admin] Detail administrasi satu mahasiswa. */
     public function show(string $nim): JsonResponse
     {
         $nim = Str::upper($nim);

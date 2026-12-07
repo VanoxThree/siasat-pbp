@@ -11,7 +11,7 @@ function escapeCell(value) {
 
 export function downloadCsv(filename, header, rows) {
   const lines = [header, ...rows].map((row) => row.map(escapeCell).join(";"));
-  const blob = new Blob([`﻿${lines.join("\r\n")}`], {
+  const blob = new Blob([`\uFEFF${lines.join("\r\n")}`], {
     type: "text/csv;charset=utf-8;",
   });
   const url = window.URL.createObjectURL(blob);

@@ -11,15 +11,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KrsController extends Controller
 {
-    // Nilai status sesuai enum di migration krs.
+    // [Dosen] Nilai status sesuai enum tabel krs.
     private const STATUS_MENUNGGU = 'DIAJUKAN';
+
     private const STATUS_SETUJU = 'DISETUJUI';
+
     private const STATUS_TOLAK = 'DITOLAK';
 
-    /**
-     * Daftar KRS mahasiswa bimbingan (dosen PA) yang menunggu persetujuan,
-     * hanya untuk kelas pada periode akademik aktif.
-     */
+    /** [Dosen] Daftar KRS bimbingan yang menunggu persetujuan. */
     public function index(Request $request): JsonResponse
     {
         $dosen = DosenProfil::findByAkun((int) $request->user()->id_akun);
@@ -56,11 +55,13 @@ class KrsController extends Controller
         return response()->json(['data' => $rows]);
     }
 
+    /** [Dosen] Setujui KRS. */
     public function setujui(Request $request, int $idKrs): JsonResponse
     {
         return $this->ubahStatus($request, $idKrs, self::STATUS_SETUJU, 'KRS berhasil disetujui.');
     }
 
+    /** [Dosen] Tolak KRS. */
     public function tolak(Request $request, int $idKrs): JsonResponse
     {
         return $this->ubahStatus($request, $idKrs, self::STATUS_TOLAK, 'KRS ditolak.');
@@ -87,7 +88,7 @@ class KrsController extends Controller
             return response()->json(['message' => 'KRS tidak ditemukan.'], Response::HTTP_NOT_FOUND);
         }
 
-        // N-04: KRS dari periode lalu tidak boleh diproses lagi.
+        // [Dosen] N-04: KRS periode lalu tidak boleh diproses.
         if (! (bool) $krs->is_aktif) {
             return response()->json([
                 'message' => 'KRS ini bukan dari periode akademik aktif, sehingga tidak dapat diproses.',
@@ -100,8 +101,7 @@ class KrsController extends Controller
             ], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        // N-03: syarat status ikut dalam UPDATE, jadi bila dua permintaan datang
-        // bersamaan hanya satu yang mengubah baris; yang lain mendapat 0 baris.
+        // [Dosen] N-03: cek status di UPDATE agar keputusan serentak tidak saling timpa.
         $diubah = DB::table('krs')
             ->where('id_krs', $idKrs)
             ->where('status', self::STATUS_MENUNGGU)

@@ -8,22 +8,16 @@ use Illuminate\Validation\Rule;
 
 class ProdiRequest extends FormRequest
 {
-    /**
-     * Largest value that fits decimal(12,2).
-     */
+    /** [Admin] Batas decimal(12,2). */
     private const MAX_BIAYA = 9999999999.99;
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Trim and uppercase the code so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Rapikan dan kapitalkan kode. */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('kode_prodi'))) {
@@ -34,7 +28,7 @@ class ProdiRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * [Admin] Aturan validasi.
      *
      * @return array<string, list<mixed>>
      */
@@ -67,7 +61,7 @@ class ProdiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -90,7 +84,7 @@ class ProdiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

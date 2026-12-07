@@ -11,30 +11,22 @@ class Akun extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * The table associated with the model.
-     */
+    /** [Bersama] Nama tabel. */
     protected $table = 'akun';
 
-    /**
-     * The primary key for the model.
-     */
+    /** [Bersama] Primary key. */
     protected $primaryKey = 'id_akun';
 
-    /**
-     * Only created_at is stored on the akun table per the SRS schema.
-     */
+    /** [Bersama] Tabel akun hanya punya created_at. */
     public const CREATED_AT = 'created_at';
 
     public const UPDATED_AT = null;
 
-    /**
-     * The column name of the password field used during authentication.
-     */
+    /** [Bersama] Kolom password untuk login. */
     protected $authPasswordName = 'password_hash';
 
     /**
-     * The attributes that are mass assignable.
+     * [Bersama] Kolom yang boleh diisi massal.
      *
      * @var list<string>
      */
@@ -48,7 +40,7 @@ class Akun extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * [Bersama] Kolom tersembunyi.
      *
      * @var list<string>
      */
@@ -57,7 +49,7 @@ class Akun extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
+     * [Bersama] Konversi tipe kolom.
      *
      * @return array{is_aktif: string, last_login: string, created_at: string, password_hash: string}
      */
@@ -71,9 +63,7 @@ class Akun extends Authenticatable
         ];
     }
 
-    /**
-     * Determine whether the account holds one of the allowed roles.
-     */
+    /** [Bersama] Cek role akun. */
     public function hasRole(string ...$roles): bool
     {
         return in_array($this->role, $roles, true);

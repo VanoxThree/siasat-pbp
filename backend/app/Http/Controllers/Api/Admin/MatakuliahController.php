@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MatakuliahController extends Controller
 {
-    /**
-     * List every course with its study program and the number of classes that use it.
-     */
+    /** [Admin] Daftar mata kuliah beserta pemakaian. */
     public function index(): JsonResponse
     {
         $matakuliah = $this->matakuliahQuery()
@@ -25,9 +23,7 @@ class MatakuliahController extends Controller
         return response()->json(['data' => $matakuliah]);
     }
 
-    /**
-     * Create a course. The total credits are always theory plus practice (BR-05).
-     */
+    /** [Admin] Tambah mata kuliah; total SKS = teori + praktik (BR-05). */
     public function store(MatakuliahRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -41,10 +37,7 @@ class MatakuliahController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a course. Its code stays the same because classes refer to it.
-     * Credits and study program are locked while students take it in the active period.
-     */
+    /** [Admin] Ubah mata kuliah; SKS dan prodi terkunci saat diambil mahasiswa. */
     public function update(MatakuliahRequest $request, string $kodeMk): JsonResponse
     {
         $kodeMk = strtoupper($kodeMk);
@@ -56,7 +49,7 @@ class MatakuliahController extends Controller
         $data = $request->validated();
         $data['sks'] = $data['sks_teori'] + $data['sks_praktik'];
 
-        // Diperiksa dan disimpan dalam satu transaksi supaya KRS baru tidak menyelip di antaranya.
+        // [Admin] Satu transaksi agar KRS baru tidak menyelip.
         $terkunci = DB::transaction(function () use ($kodeMk, $data): bool {
             $lama = DB::table('matakuliah')->where('kode_mk', $kodeMk)->lockForUpdate()->first();
             $berubah = (int) $lama->sks !== (int) $data['sks'] || (int) $lama->id_prodi !== (int) $data['id_prodi'];
@@ -82,9 +75,7 @@ class MatakuliahController extends Controller
         ]);
     }
 
-    /**
-     * Delete a course that no class refers to.
-     */
+    /** [Admin] Hapus mata kuliah tanpa kelas. */
     public function destroy(string $kodeMk): JsonResponse
     {
         $kodeMk = strtoupper($kodeMk);

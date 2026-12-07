@@ -29,6 +29,7 @@ const COLUMNS = [
   },
 ];
 
+/** [Admin] Halaman Riwayat. */
 function RiwayatPage() {
   const { data: response, error } = useFetch(listRiwayatRequest);
 

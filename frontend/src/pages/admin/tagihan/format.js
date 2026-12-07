@@ -5,17 +5,12 @@ const rupiah = new Intl.NumberFormat("id-ID", {
   maximumFractionDigits: 2,
 });
 
-/**
- * Nominal uang dalam rupiah, misalnya 2500000 menjadi "Rp 2.500.000".
- */
+/** [Admin] Format angka ke rupiah. */
 export function formatRupiah(value) {
   return rupiah.format(Number(value) || 0).replace(/\s/g, " ");
 }
 
-/**
- * Tanggal "2026-12-31" atau "2026-12-31 14:05:00" menjadi "31/12/2026" atau "31/12/2026 14:05".
- * Server mengirim waktu apa adanya dari database, jadi tidak ada konversi zona waktu di sini.
- */
+/** [Admin] Format tanggal dd/mm/yyyy. */
 export function formatTanggal(value) {
   if (!value) {
     return "-";
@@ -28,9 +23,7 @@ export function formatTanggal(value) {
   return waktu ? `${hasil} ${waktu.slice(0, 5)}` : hasil;
 }
 
-/**
- * Jumlah semua nominal pada baris rincian formulir. Isian kosong atau bukan angka dihitung nol.
- */
+/** [Admin] Jumlahkan nominal rincian. */
 export function totalRincian(rows) {
   return rows.reduce((total, row) => {
     const nominal = Number(row.nominal);

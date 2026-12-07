@@ -86,4 +86,3 @@ test('exports kartu hasil studi pdf for graded period', function () {
 
     expect($pdfResponse->getContent())->toStartWith('%PDF-');
 });
-

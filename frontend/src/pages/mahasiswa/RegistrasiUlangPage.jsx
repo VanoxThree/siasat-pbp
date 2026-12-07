@@ -36,6 +36,7 @@ function formatDateTime(value) {
   return `${tanggal}, ${jam}:${menit}`;
 }
 
+/** [Mahasiswa] Halaman Registrasi Ulang. */
 function RegistrasiUlangPage() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

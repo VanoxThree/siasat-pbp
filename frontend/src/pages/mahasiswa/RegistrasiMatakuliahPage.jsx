@@ -8,6 +8,7 @@ import Alert from "../../components/ui/Alert";
 import EmptyState from "../../components/ui/EmptyState";
 import "./RegistrasiMatakuliahPage.css";
 
+/** [Mahasiswa] Halaman Registrasi Matakuliah. */
 function RegistrasiMatakuliahPage() {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);

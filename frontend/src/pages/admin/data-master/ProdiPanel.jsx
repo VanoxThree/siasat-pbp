@@ -100,10 +100,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Tab Program Studi pada Data Master (endpoint /api/admin/prodi).
- * Program studi yang dipakai mata kuliah atau mahasiswa tidak dapat dihapus.
- */
+/** [Admin] Tab Program Studi. */
 function ProdiPanel() {
   const [fakultasOptions, setFakultasOptions] = useState([]);
 

@@ -9,14 +9,10 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
-/**
- * Mencatat setiap permintaan Admin yang mengubah data dan berhasil.
- */
+/** [Admin] Catat setiap perubahan data yang berhasil. */
 class CatatRiwayatAdmin
 {
-    /**
-     * Isian yang mengenali data baru. Daftar ini sengaja terbatas supaya kata sandi tidak ikut tercatat.
-     */
+    /** [Admin] Daftar terbatas agar password tidak ikut tercatat. */
     private const PENGENAL = [
         'akun' => ['username'],
         'dosen' => ['kode_dosen', 'nama_dosen'],
@@ -37,12 +33,12 @@ class CatatRiwayatAdmin
     {
         $response = $next($request);
 
-        // Koreksi nilai dan penarikan KRS mencatat sendiri di dalam transaksinya.
+        // [Admin] Koreksi nilai dan tarik KRS mencatat sendiri.
         if ($request->isMethodSafe() || ! $response->isSuccessful() || $request->routeIs('api.admin.nilai.koreksi', 'api.admin.krs.tarik')) {
             return $response;
         }
 
-        // Perubahan sudah tersimpan, jadi gagal mencatat tidak boleh terlihat sebagai gagal menyimpan.
+        // [Admin] Gagal mencatat tidak boleh tampak gagal menyimpan.
         try {
             $aksi = Str::after((string) $request->route()?->getName(), 'api.admin.');
 
@@ -58,7 +54,7 @@ class CatatRiwayatAdmin
     {
         [$modul, $tindakan] = array_pad(explode('.', $aksi, 2), 2, '');
 
-        // Data baru belum punya ID di alamat, jadi dikenali dari isiannya.
+        // [Admin] Data baru dikenali dari isian karena belum ada ID di URL.
         $bagian = $tindakan === 'store'
             ? array_map(fn (string $nama) => $request->input($nama), self::PENGENAL[$modul] ?? [])
             : array_values($request->route()?->parameters() ?? []);

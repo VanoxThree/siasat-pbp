@@ -5,19 +5,13 @@ namespace App\Support;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * Shared account handling for the admin pages that create or remove users.
- */
+/** [Bersama] Pembuatan dan penghapusan akun. */
 class AdminAkun
 {
-    /**
-     * Initial password given to every account an admin creates (the user is expected to change it).
-     */
+    /** [Bersama] Password awal akun baru. */
     public const PASSWORD_AWAL = 'password123';
 
-    /**
-     * Create an active account with the initial password and return its id.
-     */
+    /** [Bersama] Buat akun aktif dan kembalikan ID. */
     public static function buat(string $role, string $username, string $email): int
     {
         return DB::table('akun')->insertGetId([
@@ -29,9 +23,7 @@ class AdminAkun
         ]);
     }
 
-    /**
-     * Sign the account out everywhere by removing its database sessions.
-     */
+    /** [Bersama] Cabut semua sesi akun. */
     public static function cabutSesi(int $idAkun): void
     {
         DB::table('sessions')
@@ -39,9 +31,7 @@ class AdminAkun
             ->delete();
     }
 
-    /**
-     * Remove an account together with its sessions.
-     */
+    /** [Bersama] Hapus akun dan sesinya. */
     public static function hapus(int $idAkun): void
     {
         self::cabutSesi($idAkun);

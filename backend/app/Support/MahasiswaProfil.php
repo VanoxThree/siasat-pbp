@@ -4,9 +4,7 @@ namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
 
-/**
- * Shared read helpers for the authenticated student's profile and active period banner.
- */
+/** [Mahasiswa] Pembantu data profil dan banner. */
 class MahasiswaProfil
 {
     public static function findByAkun(int $idAkun): ?object
@@ -32,7 +30,7 @@ class MahasiswaProfil
     }
 
     /**
-     * Build active-period header summary fields shared across student pages.
+     * [Mahasiswa] Ringkasan banner periode aktif.
      *
      * @return array<string, mixed>
      */
@@ -75,7 +73,7 @@ class MahasiswaProfil
     }
 
     /**
-     * Map a KRS + grade query row into the standardized grade table item.
+     * [Mahasiswa] Format satu baris nilai.
      *
      * @return array<string, mixed>
      */
@@ -105,4 +103,3 @@ class MahasiswaProfil
         ];
     }
 }
-

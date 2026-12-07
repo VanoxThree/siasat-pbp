@@ -9,17 +9,13 @@ use Illuminate\Validation\Validator;
 
 class MatakuliahRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Trim and uppercase the code so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Rapikan dan kapitalkan kode. */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('kode_mk'))) {
@@ -30,7 +26,7 @@ class MatakuliahRequest extends FormRequest
     }
 
     /**
-     * The code is the primary key that classes refer to, so it is only accepted when creating.
+     * [Admin] Kode hanya saat tambah.
      *
      * @return array<string, list<mixed>>
      */
@@ -59,7 +55,7 @@ class MatakuliahRequest extends FormRequest
     }
 
     /**
-     * BR-05: the total credits come from theory plus practice, so at least one must be above zero.
+     * [Admin] BR-05: minimal satu jenis SKS lebih dari nol.
      *
      * @return list<callable>
      */
@@ -79,7 +75,7 @@ class MatakuliahRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -99,7 +95,7 @@ class MatakuliahRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

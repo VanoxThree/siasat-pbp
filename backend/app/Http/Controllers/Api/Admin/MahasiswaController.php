@@ -12,9 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MahasiswaController extends Controller
 {
-    /**
-     * List every student with the study program, advisor, and account status.
-     */
+    /** [Admin] Daftar mahasiswa dengan prodi, dosen wali, dan akun. */
     public function index(): JsonResponse
     {
         $mahasiswa = $this->mahasiswaQuery()
@@ -26,9 +24,7 @@ class MahasiswaController extends Controller
         return response()->json(['data' => $mahasiswa]);
     }
 
-    /**
-     * Create a student together with a MAHASISWA account whose username is the NIM (BR-09).
-     */
+    /** [Admin] Tambah mahasiswa sekaligus akunnya (BR-09). */
     public function store(MahasiswaRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -53,9 +49,7 @@ class MahasiswaController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a student and the email of the linked account. The NIM stays the same.
-     */
+    /** [Admin] Ubah data mahasiswa; NIM tetap. */
     public function update(MahasiswaRequest $request, string $nim): JsonResponse
     {
         $nim = strtoupper($nim);
@@ -85,9 +79,7 @@ class MahasiswaController extends Controller
         ]);
     }
 
-    /**
-     * Delete a student (and the account created with it) that has no academic or billing records.
-     */
+    /** [Admin] Hapus mahasiswa tanpa data akademik atau tagihan. */
     public function destroy(string $nim): JsonResponse
     {
         $nim = strtoupper($nim);

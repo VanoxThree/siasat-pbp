@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 
-/**
- * Memuat data sekali saat dipasang. `request` harus berupa fungsi tetap; komponen yang
- * filternya berubah dipasang ulang lewat `key`.
- */
+/** [Admin] Muat data sekali saat dipasang. */
 function useFetch(request) {
   const [state, setState] = useState({ data: null, error: "" });
 

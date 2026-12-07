@@ -2,7 +2,7 @@ import { roleModules } from "./modules";
 import { getRoleHomePath } from "./roleHomePath";
 
 /**
- * Susun menu sidebar datar untuk satu role: Home di urutan pertama, diikuti modul role.
+ * [Bersama] Susun menu sidebar per role.
  *
  * @returns {{ to: string, label: string, icon: string, end?: boolean }[]}
  */

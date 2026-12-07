@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 
 class PeriodeKelas
 {
-    /** Periode tempat kelas ini berada, bila periodenya sedang aktif. */
+    /** [Bersama] Periode kelas bila sedang aktif. */
     public static function aktif(int $idKelas): ?object
     {
         return DB::table('kelas')

@@ -17,7 +17,7 @@
   text-align: right;
 }
 
-/* Jadwal kuliah: kode, hari, jam, dan ruang tidak dipatah; nama diberi ruang cukup */
+/* [Mahasiswa] Kolom jadwal tidak dipatah. */
 .app-table.jd-table--jadwal th,
 .app-table.jd-table--jadwal td {
   padding-right: 6px;
@@ -39,7 +39,7 @@
   min-width: 116px;
 }
 
-/* Nama berkas panjang dipotong satu baris, nama lengkapnya muncul saat kursor di atasnya */
+/* [Mahasiswa] Nama berkas panjang dipotong. */
 .jd-table--jadwal .jd-text-button {
   display: block;
   width: 96px;
@@ -128,7 +128,7 @@
   color: var(--color-danger);
 }
 
-/* Kartu ringkasan kelas pada halaman Presensi */
+/* [Mahasiswa] Kartu ringkasan kelas. */
 .pr-summary-card {
   display: grid;
   gap: var(--space-4);

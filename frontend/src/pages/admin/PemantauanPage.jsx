@@ -133,7 +133,7 @@ function unduhCsv({ kelas, peserta }) {
   const nama = `pemantauan-${kelas.kode_mk}${kelas.kode_kelas}-${kelas.periode}`;
 
   downloadCsv(
-    // Kode dan tahun ajaran bisa memuat spasi atau garis miring.
+    // [Admin] Bersihkan karakter untuk nama berkas.
     `${nama.replace(/[^A-Za-z0-9-]+/g, "-")}.csv`,
     JUDUL_CSV,
     peserta.map((row) => [
@@ -156,9 +156,9 @@ function unduhCsv({ kelas, peserta }) {
 function DetailKelas({ idKelas, onKembali }) {
   const request = useCallback(() => getPemantauanKelasRequest(idKelas), [idKelas]);
   const { data: response, error } = useFetch(request);
-  // Diisi setelah koreksi supaya tabel menampilkan nilai terbaru dari server.
+  // [Admin] Data terbaru setelah koreksi.
   const [segar, setSegar] = useState(null);
-  // Hanya satu formulir terbuka: koreksi nilai atau tarik persetujuan.
+  // [Admin] Hanya satu formulir terbuka.
   const [formulir, setFormulir] = useState(null);
   const [berhasil, setBerhasil] = useState("");
   const detail = segar ?? response?.data;
@@ -305,9 +305,10 @@ function DaftarKelas({ idPeriode, onPilih }) {
   );
 }
 
+/** [Admin] Halaman Pemantauan Kelas. */
 function PemantauanPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  // Nilai dari alamat hanya dipakai bila berupa angka, supaya tidak menjadi bagian jalur lain.
+  // [Admin] Parameter URL hanya diterima bila angka.
   const kelasParam = searchParams.get("kelas") ?? "";
   const idKelas = /^\d{1,18}$/.test(kelasParam) ? kelasParam : null;
   const idPeriode = searchParams.get("periode") ?? "";

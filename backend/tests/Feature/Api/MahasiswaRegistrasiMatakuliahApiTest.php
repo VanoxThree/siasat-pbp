@@ -200,4 +200,3 @@ test('enforces duplicate, schedule clash, quota, sks limit, and retake rules', f
     expect(DB::table('krs')->where('nim', '672025001')->where('id_kelas', $retakeKelasId)->value('jenis_ambil'))
         ->toBe('U');
 });
-

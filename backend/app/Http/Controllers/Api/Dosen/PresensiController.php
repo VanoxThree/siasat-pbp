@@ -13,12 +13,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PresensiController extends Controller
 {
-    // ASUMSI: sesuaikan dengan nilai kolom presensi.status di database.
+    // [Dosen] ASUMSI: samakan dengan nilai kolom presensi.status.
     private const STATUS = ['HADIR', 'IZIN', 'SAKIT', 'ALPA'];
 
-    /**
-     * Daftar pertemuan satu kelas beserta jumlah mahasiswa hadir.
-     */
+    /** [Dosen] Daftar pertemuan dan jumlah hadir. */
     public function index(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -42,10 +40,7 @@ class PresensiController extends Controller
         return response()->json(['data' => $rows]);
     }
 
-    /**
-     * Buat pertemuan baru.
-     * Body: { "pertemuan_ke": 1, "tanggal": "2026-12-04", "materi": "Pengantar" }
-     */
+    /** [Dosen] Buat pertemuan. */
     public function storePertemuan(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -90,9 +85,7 @@ class PresensiController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Daftar mahasiswa beserta status presensi pada satu pertemuan.
-     */
+    /** [Dosen] Presensi mahasiswa pada satu pertemuan. */
     public function show(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -120,10 +113,7 @@ class PresensiController extends Controller
         return response()->json(['data' => ['pertemuan' => $pertemuan, 'mahasiswa' => $rows]]);
     }
 
-    /**
-     * Simpan presensi satu pertemuan.
-     * Body: { "presensi": [ { "id_krs": 1, "status": "HADIR" }, ... ] }
-     */
+    /** [Dosen] Simpan presensi satu pertemuan. */
     public function update(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -140,7 +130,7 @@ class PresensiController extends Controller
             return $tolak;
         }
 
-        // Presensi yang sudah ditutup tidak boleh diubah sebelum dibuka kembali.
+        // [Dosen] Presensi tertutup harus dibuka dulu.
         if ($pertemuan->presensi_ditutup_at !== null) {
             return response()->json([
                 'message' => 'Presensi pertemuan ini sudah ditutup. Buka kembali sebelum mengubah.',
@@ -192,9 +182,7 @@ class PresensiController extends Controller
         return response()->json(['message' => 'Presensi berhasil disimpan.']);
     }
 
-    /**
-     * Rekap kehadiran per mahasiswa untuk satu kelas (semua pertemuan).
-     */
+    /** [Dosen] Rekap kehadiran per mahasiswa. */
     public function rekap(Request $request, int $idKelas): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -208,7 +196,7 @@ class PresensiController extends Controller
 
         $totalPertemuan = count($idPertemuan);
 
-        // Satu kolom hitung per status. Daftar STATUS berasal dari konstanta, bukan input pengguna.
+        // [Dosen] Kolom hitung per status dari konstanta, bukan input.
         $kolomHitung = array_map(
             fn (string $status): string => "COALESCE(SUM(presensi.status = '{$status}'), 0) AS ".strtolower($status),
             self::STATUS,
@@ -254,9 +242,7 @@ class PresensiController extends Controller
         ]);
     }
 
-    /**
-     * Buka jendela presensi untuk satu pertemuan.
-     */
+    /** [Dosen] Buka presensi. */
     public function buka(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         return $this->ubahJendela($request, $idKelas, $idPertemuan, [
@@ -265,9 +251,7 @@ class PresensiController extends Controller
         ], 'Presensi dibuka.');
     }
 
-    /**
-     * Tutup jendela presensi untuk satu pertemuan.
-     */
+    /** [Dosen] Tutup presensi. */
     public function tutup(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         return $this->ubahJendela($request, $idKelas, $idPertemuan, [
@@ -275,9 +259,7 @@ class PresensiController extends Controller
         ], 'Presensi ditutup.');
     }
 
-    /**
-     * Ubah tanggal/materi pertemuan. Body: { "tanggal": "2026-12-04", "materi": "..." } (keduanya opsional).
-     */
+    /** [Dosen] Ubah tanggal atau materi pertemuan. */
     public function updatePertemuan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {
@@ -310,9 +292,7 @@ class PresensiController extends Controller
         return response()->json(['message' => 'Pertemuan berhasil diubah.']);
     }
 
-    /**
-     * Hapus pertemuan. Ditolak bila sudah ada data presensi di dalamnya.
-     */
+    /** [Dosen] Hapus pertemuan yang belum ada presensinya. */
     public function destroyPertemuan(Request $request, int $idKelas, int $idPertemuan): JsonResponse
     {
         if (! $this->kelasMilikDosen($request, $idKelas)) {

@@ -38,20 +38,16 @@ class DataAdministrasiRequest extends FormRequest
         'Lainnya',
     ];
 
-    /** Minimal satu huruf, tanpa karakter kendali atau karakter tak terlihat. */
+    /** [Mahasiswa] Wajib ada huruf, tanpa karakter tak terlihat. */
     private const TEKS_BERHURUF = '/^(?=.*\p{L})[^\p{C}]+$/u';
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Mahasiswa] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Trim string inputs and convert empty strings to null so blank sensitive fields stay unchanged.
-     */
+    /** [Mahasiswa] Rapikan input; kosong menjadi null. */
     protected function prepareForValidation(): void
     {
         $fields = [
@@ -86,7 +82,7 @@ class DataAdministrasiRequest extends FormRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * [Mahasiswa] Aturan validasi.
      *
      * @return array<string, list<mixed>>
      */
@@ -107,7 +103,7 @@ class DataAdministrasiRequest extends FormRequest
     }
 
     /**
-     * Enforce NIK uniqueness via HMAC hash without leaking other students' NIKs.
+     * [Mahasiswa] NIK unik dicek lewat hash HMAC.
      *
      * @return list<callable>
      */
@@ -144,7 +140,7 @@ class DataAdministrasiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Mahasiswa] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -169,7 +165,7 @@ class DataAdministrasiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Mahasiswa] Nama isian.
      *
      * @return array<string, string>
      */
@@ -189,4 +185,3 @@ class DataAdministrasiRequest extends FormRequest
         ];
     }
 }
-

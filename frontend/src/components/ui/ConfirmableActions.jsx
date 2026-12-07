@@ -1,11 +1,6 @@
 import { useState } from "react";
 
-/**
- * Deretan tombol aksi pada satu baris tabel. Aksi yang punya `confirm` meminta konfirmasi
- * Ya atau Batal di tempat sebelum dijalankan.
- *
- * Bentuk aksi: { key, label, onClick, primary?, danger?, confirm? }
- */
+/** [Bersama] Tombol aksi baris dengan konfirmasi. */
 function ConfirmableActions({ actions, disabled = false }) {
   const [pendingKey, setPendingKey] = useState(null);
   const pending = actions.find((action) => action.key === pendingKey);

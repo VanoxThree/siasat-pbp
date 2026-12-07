@@ -20,9 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AuthController extends Controller
 {
-    /**
-     * Authenticate an account using username or email and start a stateful session.
-     */
+    /** [Bersama] Login dengan username atau email. */
     public function login(LoginRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -58,9 +56,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Return the currently authenticated account and its non-sensitive role profile.
-     */
+    /** [Bersama] Data akun yang sedang masuk. */
     public function me(Request $request): JsonResponse
     {
         $akun = $request->user();
@@ -84,9 +80,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Log out the authenticated account and invalidate the current session.
-     */
+    /** [Bersama] Logout dan hapus sesi. */
     public function logout(Request $request): JsonResponse
     {
         $this->invalidateCurrentSession($request);
@@ -96,9 +90,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Change the authenticated user's password after verifying the current password.
-     */
+    /** [Bersama] Ganti password. */
     public function changePassword(ChangePasswordRequest $request): JsonResponse
     {
         $akun = $request->user();
@@ -122,9 +114,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Issue a one-time hashed password reset token valid for 1 hour.
-     */
+    /** [Bersama] Buat token reset sekali pakai, berlaku 1 jam. */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
         $email = Str::lower(trim($request->validated()['email']));
@@ -159,9 +149,7 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Verify a one-time reset token and update the account password.
-     */
+    /** [Bersama] Reset password dengan token. */
     public function resetPassword(ResetPasswordRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -211,7 +199,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Build the serialized account payload including role-specific profile summary.
+     * [Bersama] Susun data akun dan profil role.
      *
      * @return array{
      *     id_akun: int,
@@ -243,7 +231,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Fetch the student summary linked to an account.
+     * [Bersama] Ringkasan profil mahasiswa.
      *
      * @return array<string, mixed>|null
      */
@@ -269,7 +257,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Fetch the lecturer summary linked to an account.
+     * [Bersama] Ringkasan profil dosen.
      *
      * @return array<string, mixed>|null
      */

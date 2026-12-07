@@ -5,9 +5,7 @@ namespace App\Support;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Catatan perubahan yang dilakukan Admin. Isi request tidak disimpan supaya kata sandi tidak ikut.
- */
+/** [Admin] Riwayat perubahan tanpa menyimpan isi request. */
 class RiwayatAdmin
 {
     private const MODUL = [

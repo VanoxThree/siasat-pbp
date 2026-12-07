@@ -540,6 +540,7 @@ function PengajuanFormSection({ katalog, onSuccess, onCancel }) {
   );
 }
 
+/** [Mahasiswa] Halaman Keaktifan. */
 function KeaktifanPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState(null);

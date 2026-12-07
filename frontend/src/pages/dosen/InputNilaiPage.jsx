@@ -9,9 +9,7 @@ import { downloadCsv } from "../../utils/downloadCsv";
 import "./DosenPages.css";
 import "./DosenResponsive.css";
 
-/**
- * Tabel input nilai satu kelas. Pasang dengan key={idKelas}.
- */
+/** [Dosen] Tabel input nilai; pasang dengan key={idKelas}. */
 function NilaiKelas({ idKelas }) {
   const [rows, setRows] = useState([]);
   const [inputs, setInputs] = useState({});
@@ -193,6 +191,7 @@ function NilaiKelas({ idKelas }) {
   );
 }
 
+/** [Dosen] Halaman Input Nilai. */
 function InputNilaiPage() {
   const { kelas, isLoading, error, idKelas, setIdKelas } = useKelasDosen();
 

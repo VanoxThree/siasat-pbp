@@ -128,10 +128,7 @@ function validate(values) {
   return errors;
 }
 
-/**
- * Manajemen periode akademik oleh Admin (endpoint /api/admin/periode).
- * Hanya satu periode yang boleh aktif, dan periode yang sudah dipakai data lain tidak bisa dihapus.
- */
+/** [Admin] Halaman periode akademik; hanya satu aktif. */
 function PeriodeAkademikPage() {
   const crud = useCrudPage({
     listRequest: listPeriodeRequest,
@@ -145,7 +142,7 @@ function PeriodeAkademikPage() {
 
   const [belumDinilai, setBelumDinilai] = useState(0);
 
-  // Dihitung ulang setiap daftar periode dimuat, karena periode aktif bisa berganti.
+  // [Admin] Muat ulang karena periode aktif bisa berganti.
   useEffect(() => {
     let ignore = false;
 

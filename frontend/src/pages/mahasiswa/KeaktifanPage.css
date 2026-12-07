@@ -50,7 +50,7 @@
   font-weight: 700;
 }
 
-/* Tabel Transkrip & Pengajuan KKM */
+/* [Mahasiswa] Tabel KKM. */
 .app-table.kkm-table {
   min-width: 720px;
 }
@@ -131,7 +131,7 @@
   color: var(--color-primary-hover);
 }
 
-/* Formulir Pengajuan Poin KKM */
+/* [Mahasiswa] Formulir pengajuan KKM. */
 .kkm-form-card {
   padding: 26px var(--space-5);
 }

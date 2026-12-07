@@ -2,10 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { fetchKelasRequest } from "../api/dosen-portal";
 
-/**
- * Memuat daftar kelas yang diampu dosen (periode aktif) dan menyimpan kelas
- * terpilih di query string (?kelas=ID), sehingga bisa di-link dari halaman lain.
- */
+/** [Dosen] Daftar kelas; pilihan disimpan di URL. */
 export function useKelasDosen() {
   const [state, setState] = useState({
     kelas: [],

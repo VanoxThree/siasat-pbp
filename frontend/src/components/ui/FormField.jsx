@@ -1,10 +1,4 @@
-/**
- * Satu isian formulir lengkap dengan label, petunjuk, dan pesan error dari server.
- *
- * - type "select" memakai `options` berbentuk [{ value, label }].
- * - `errors` adalah larik pesan untuk kolom ini (bentuk error Laravel).
- * - Props lain (placeholder, min, max, step, maxLength, dan seterusnya) diteruskan ke elemen isian.
- */
+/** [Admin] Satu isian dengan label dan pesan error. */
 function FormField({
   name,
   label,

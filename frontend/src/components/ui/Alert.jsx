@@ -1,6 +1,4 @@
-/**
- * Pesan hasil aksi. type: "success" atau "danger".
- */
+/** [Bersama] Pesan hasil aksi: success atau danger. */
 function Alert({ type = "danger", children }) {
   return (
     <div

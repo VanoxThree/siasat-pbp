@@ -17,9 +17,7 @@ class TagihanController extends Controller
 
     private const PREFIX_VA = '8809';
 
-    /**
-     * List active-period invoices (excluding cancelled ones) for the authenticated student.
-     */
+    /** [Mahasiswa] Tagihan periode aktif selain yang batal. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -62,9 +60,7 @@ class TagihanController extends Controller
         ]);
     }
 
-    /**
-     * Issue or switch the active virtual account for a chosen bank on an unpaid invoice.
-     */
+    /** [Mahasiswa] Terbitkan atau ganti VA sesuai bank. */
     public function terbitkanVa(Request $request, int $idTagihan): JsonResponse
     {
         $input = $request->validate([
@@ -142,9 +138,7 @@ class TagihanController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Simulate an instant demo payment using the invoice's active virtual account.
-     */
+    /** [Mahasiswa] Simulasi bayar untuk demo. */
     public function simulasiBayar(Request $request, int $idTagihan): JsonResponse
     {
         if (! config('services.simulasi_bayar.aktif')) {

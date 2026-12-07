@@ -6,11 +6,11 @@ use Illuminate\Support\Facades\DB;
 
 class PengajuanKkmKembar
 {
-    /** Isian formulir yang menentukan dua pengajuan sebagai kegiatan yang sama. */
+    /** [Bersama] Isian penentu pengajuan yang sama. */
     private const KOLOM = ['jenis_kegiatan', 'kegiatan', 'posisi', 'nama_kegiatan', 'waktu_kegiatan', 'kategori'];
 
     /**
-     * Apakah mahasiswa ini punya pengajuan lain yang sama pada salah satu status.
+     * [Bersama] Cek pengajuan kembar.
      *
      * @param  array<string, mixed>  $isian
      * @param  list<string>  $status
@@ -28,7 +28,7 @@ class PengajuanKkmKembar
     }
 
     /**
-     * Beda huruf besar, spasi ganda, dan karakter tak terlihat diabaikan.
+     * [Bersama] Abaikan beda huruf dan spasi.
      *
      * @param  array<string, mixed>  $isian
      * @return list<string>

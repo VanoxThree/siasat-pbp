@@ -9,12 +9,7 @@ import FormField from "../../components/ui/FormField";
 import PageHeader from "../../components/ui/PageHeader";
 import KelasJadwalPanel from "./kelas-jadwal/KelasJadwalPanel";
 
-/**
- * Halaman Kelas dan Jadwal (endpoint /api/admin/kelas).
- * Halaman ini memuat pilihan untuk formulir (mata kuliah, periode, dosen, ruang) dan filter periode.
- * Kelas, dosen pengampu, dan jadwal disimpan dalam satu langkah. Server menolak ruang atau dosen
- * yang bentrok pada periode yang sama (FR-20). Kelas yang sudah punya peserta KRS tidak dapat dihapus.
- */
+/** [Admin] Halaman Kelas dan Jadwal. */
 function KelasJadwalPage() {
   const [options, setOptions] = useState(null);
   const [loadError, setLoadError] = useState("");

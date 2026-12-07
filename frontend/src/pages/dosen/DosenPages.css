@@ -1,4 +1,4 @@
-/* Gaya khusus halaman dosen. Prefix dsn- agar tidak bentrok dengan role lain. */
+/* [Dosen] Gaya halaman, prefix dsn-. */
 
 .dsn-filter {
   display: flex;

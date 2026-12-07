@@ -4,9 +4,7 @@ import Alert from "../../components/ui/Alert";
 import FormCard from "../../components/ui/FormCard";
 import FormField from "../../components/ui/FormField";
 
-/**
- * Formulir penarikan persetujuan KRS. Alasan wajib karena tersimpan di Riwayat.
- */
+/** [Admin] Formulir tarik persetujuan KRS; alasan wajib. */
 function TarikKrsForm({ idKelas, peserta, onSelesai, onBatal }) {
   const [alasan, setAlasan] = useState("");
   const [errors, setErrors] = useState({});
@@ -14,7 +12,7 @@ function TarikKrsForm({ idKelas, peserta, onSelesai, onBatal }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const wadah = useRef(null);
 
-  // Form berada di atas tabel, jadi dibawa ke layar saat dibuka dari baris paling bawah.
+  // [Admin] Gulir ke formulir saat dibuka.
   useEffect(() => {
     wadah.current.scrollIntoView({ block: "center" });
     wadah.current.querySelector("input").focus({ preventScroll: true });

@@ -10,17 +10,13 @@ use Illuminate\Validation\Validator;
 
 class SkalaNilaiRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Trim and uppercase the letter grade so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Rapikan dan kapitalkan huruf nilai. */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('nilai_huruf'))) {
@@ -31,7 +27,7 @@ class SkalaNilaiRequest extends FormRequest
     }
 
     /**
-     * The letter is the primary key that grades refer to, so it is only accepted when creating.
+     * [Admin] Huruf hanya saat tambah.
      *
      * @return array<string, list<mixed>>
      */
@@ -58,7 +54,7 @@ class SkalaNilaiRequest extends FormRequest
     }
 
     /**
-     * The minimum may not exceed the maximum, and the range may not overlap another grade.
+     * [Admin] Rentang nilai valid dan tidak bertabrakan.
      *
      * @return list<callable>
      */
@@ -81,7 +77,7 @@ class SkalaNilaiRequest extends FormRequest
 
                 $nilaiHuruf = $this->route('nilaiHuruf');
 
-                // Unknown letters are answered with 404 by the controller, so skip the overlap check for them.
+                // [Admin] Huruf tak dikenal dijawab 404 oleh controller.
                 if ($nilaiHuruf !== null && ! DB::table('skala_nilai')->where('nilai_huruf', strtoupper((string) $nilaiHuruf))->exists()) {
                     return;
                 }
@@ -103,7 +99,7 @@ class SkalaNilaiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -122,7 +118,7 @@ class SkalaNilaiRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

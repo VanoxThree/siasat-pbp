@@ -2,9 +2,7 @@ import { apiRequest } from "./client";
 
 const BASE_PATH = "/admin/kelas";
 
-/**
- * Daftar kelas. `idPeriode` kosong berarti semua periode.
- */
+/** [Admin] Daftar kelas; idPeriode kosong = semua. */
 export function listKelasRequest(idPeriode = "") {
   const query = idPeriode ? `?id_periode=${encodeURIComponent(idPeriode)}` : "";
 

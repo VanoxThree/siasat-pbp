@@ -6,16 +6,14 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class SetujuiPengajuanKkmRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
     /**
-     * Waktu kegiatan dari mahasiswa berupa teks bebas, jadi Admin yang menetapkan tanggalnya.
+     * [Admin] Tanggal kegiatan ditetapkan admin.
      *
      * @return array<string, list<mixed>>
      */

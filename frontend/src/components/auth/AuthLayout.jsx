@@ -1,5 +1,6 @@
 import { Toaster } from "sonner";
 
+/** [Bersama] Kerangka halaman login dan reset. */
 function AuthLayout({ titleId, title, subtitle, children }) {
   return (
     <main className="login-page">

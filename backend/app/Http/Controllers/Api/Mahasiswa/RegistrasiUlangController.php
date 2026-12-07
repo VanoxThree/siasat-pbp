@@ -12,9 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RegistrasiUlangController extends Controller
 {
-    /**
-     * Return active-period re-registration summary and current status for the student.
-     */
+    /** [Mahasiswa] Status registrasi ulang periode aktif. */
     public function show(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -30,9 +28,7 @@ class RegistrasiUlangController extends Controller
         ]);
     }
 
-    /**
-     * Confirm re-registration for the active period and create the registration invoice when applicable.
-     */
+    /** [Mahasiswa] Konfirmasi registrasi ulang dan buat tagihan. */
     public function store(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -320,4 +316,3 @@ class RegistrasiUlangController extends Controller
         return true;
     }
 }
-

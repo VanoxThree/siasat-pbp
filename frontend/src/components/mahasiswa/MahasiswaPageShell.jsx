@@ -12,9 +12,7 @@ function formatPeriodeLabel(periode) {
   return `${semester} ${periode.tahun_ajaran}`;
 }
 
-/**
- * Kerangka bersama halaman mahasiswa: banner identitas di atas, area konten, dan footer UKSW.
- */
+/** [Mahasiswa] Kerangka halaman: banner, konten, footer. */
 function MahasiswaPageShell({ summary, children }) {
   const periodeLabel = formatPeriodeLabel(summary?.periode_aktif);
   const semesterLine = [

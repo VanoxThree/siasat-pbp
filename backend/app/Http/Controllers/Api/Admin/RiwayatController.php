@@ -11,6 +11,7 @@ class RiwayatController extends Controller
 {
     private const BATAS = 200;
 
+    /** [Admin] Daftar riwayat perubahan terbaru. */
     public function index(): JsonResponse
     {
         $data = DB::table('riwayat_admin')

@@ -1,9 +1,7 @@
 import { createElement } from "react";
 import { ICONS } from "./icons";
 
-/**
- * Ikon garis 24x24. Nama ikon yang tersedia ada di ./icons.js.
- */
+/** [Bersama] Ikon garis; daftar nama di icons.js. */
 function Icon({ name }) {
   const nodes = ICONS[name] ?? ICONS.file;
 

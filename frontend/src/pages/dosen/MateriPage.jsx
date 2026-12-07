@@ -81,9 +81,7 @@ function FormTautan({ idKelas, pertemuan, onResult }) {
   );
 }
 
-/**
- * Link dan berkas satu kelas. Pasang dengan key={idKelas}.
- */
+/** [Dosen] Link dan berkas kelas; pasang dengan key={idKelas}. */
 function MateriKelas({ idKelas }) {
   const [data, setData] = useState(null);
   const [loadError, setLoadError] = useState("");
@@ -221,6 +219,7 @@ function MateriKelas({ idKelas }) {
   );
 }
 
+/** [Dosen] Halaman Materi Kelas. */
 function MateriPage() {
   const { kelas, isLoading, error, idKelas, setIdKelas } = useKelasDosen();
 

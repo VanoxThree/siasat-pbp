@@ -2,6 +2,7 @@ import { Navigate } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
 import { getRoleHomePath } from "../../routes/roleHomePath";
 
+/** [Bersama] Jaga rute berdasarkan sesi dan role. */
 function ProtectedRoute({ allowedRoles, children }) {
   const { akun, isLoading } = useAuth();
 

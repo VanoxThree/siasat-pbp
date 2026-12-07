@@ -14,9 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class HasilStudiController extends Controller
 {
-    /**
-     * Return student banner info, academic periods, and study results for the selected period.
-     */
+    /** [Mahasiswa] Hasil studi per periode. */
     public function index(Request $request): JsonResponse
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -56,9 +54,7 @@ class HasilStudiController extends Controller
         ]);
     }
 
-    /**
-     * Export study results for the selected period as Kartu Hasil Studi PDF.
-     */
+    /** [Mahasiswa] Unduh KHS PDF. */
     public function pdf(Request $request): Response
     {
         $mahasiswa = MahasiswaProfil::findByAkun((int) $request->user()->id_akun);
@@ -146,7 +142,7 @@ class HasilStudiController extends Controller
             ->map(fn ($id): int => (int) $id)
             ->all();
 
-        // Default to the latest period that already has grades for this student.
+        // [Mahasiswa] Default periode terakhir yang sudah bernilai.
         $latestGraded = $periodes->first(
             fn (object $periode): bool => in_array((int) $periode->id_periode, $gradedPeriodeIds, true)
         );
@@ -233,4 +229,3 @@ class HasilStudiController extends Controller
         ];
     }
 }
-

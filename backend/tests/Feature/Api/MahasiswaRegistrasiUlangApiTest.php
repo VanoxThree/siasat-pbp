@@ -99,4 +99,3 @@ test('blocks confirmation when student is inactive or outside schedule window', 
         ->postJson('/api/mahasiswa/registrasi-ulang')
         ->assertUnprocessable();
 });
-

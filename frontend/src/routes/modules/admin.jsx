@@ -11,14 +11,10 @@ import RiwayatPage from "../../pages/admin/RiwayatPage";
 import TagihanPage from "../../pages/admin/TagihanPage";
 import "../../pages/admin/Admin.css";
 
-/**
- * Daftar fitur untuk role ADMIN. Satu entri = satu menu sidebar + satu rute /admin/<path>.
- * `group` menentukan judul kelompok menu di sidebar. Saat fitur selesai, ganti `element`
- * dengan halaman aslinya.
- */
+/** [Admin] Daftar menu dan rute. */
 const GROUP = "Manajemen";
 
-// Pembungkus agar Admin.css hanya berlaku di halaman Admin.
+// [Admin] Batasi Admin.css ke halaman ini.
 const rapi = (halaman) => <div className="adm">{halaman}</div>;
 
 const adminModules = [

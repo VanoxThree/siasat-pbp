@@ -12,17 +12,13 @@ class MahasiswaRequest extends FormRequest
 {
     public const STATUS = ['AKTIF', 'CUTI', 'NONAKTIF', 'LULUS', 'DO'];
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Normalise the NIM and email so uniqueness does not depend on letter case.
-     */
+    /** [Admin] Seragamkan huruf NIM dan email. */
     protected function prepareForValidation(): void
     {
         $normalised = [];
@@ -39,7 +35,7 @@ class MahasiswaRequest extends FormRequest
     }
 
     /**
-     * The NIM is only accepted when creating. It also becomes the username of the account.
+     * [Admin] NIM hanya saat tambah dan menjadi username.
      *
      * @return array<string, list<mixed>>
      */
@@ -80,7 +76,7 @@ class MahasiswaRequest extends FormRequest
     }
 
     /**
-     * The NIM is used as the username, so it must not collide with an existing username.
+     * [Admin] NIM tidak boleh bentrok dengan username.
      *
      * @return list<callable>
      */
@@ -104,9 +100,7 @@ class MahasiswaRequest extends FormRequest
         ];
     }
 
-    /**
-     * Enrolments of the active period belong to courses of the current study programme.
-     */
+    /** [Admin] Cek KRS aktif sebelum pindah prodi. */
     private function checkPindahProdi(Validator $validator, string $nim): void
     {
         $prodiSekarang = DB::table('mahasiswa')->where('nim', $nim)->value('id_prodi');
@@ -129,7 +123,7 @@ class MahasiswaRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -154,7 +148,7 @@ class MahasiswaRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian attribute names for the request.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */

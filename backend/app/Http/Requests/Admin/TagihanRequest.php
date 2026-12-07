@@ -12,24 +12,18 @@ class TagihanRequest extends FormRequest
 {
     public const JENIS = ['REGISTRASI', 'PELUNASAN'];
 
-    /**
-     * Student statuses that may still be billed.
-     */
+    /** [Admin] Status mahasiswa yang masih bisa ditagih. */
     public const STATUS_DAPAT_DITAGIH = ['AKTIF', 'CUTI'];
 
     public const PESAN_GANDA = 'Mahasiswa ini sudah punya tagihan jenis tersebut pada periode ini. Batalkan tagihan lama jika ingin menerbitkan ulang.';
 
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Trim text so the same component name is not entered twice with different spacing.
-     */
+    /** [Admin] Rapikan teks agar komponen tidak ganda. */
     protected function prepareForValidation(): void
     {
         $normalised = [];
@@ -54,7 +48,7 @@ class TagihanRequest extends FormRequest
     }
 
     /**
-     * Student, period, and type are fixed once the invoice exists, so they only apply on create.
+     * [Admin] Mahasiswa, periode, dan jenis hanya saat tambah.
      *
      * @return array<string, list<mixed>>
      */
@@ -79,7 +73,7 @@ class TagihanRequest extends FormRequest
     }
 
     /**
-     * Get the Indonesian validation messages for the request.
+     * [Admin] Pesan validasi.
      *
      * @return array<string, string>
      */
@@ -105,7 +99,7 @@ class TagihanRequest extends FormRequest
     }
 
     /**
-     * Get the attribute names shown in validation messages.
+     * [Admin] Nama isian.
      *
      * @return array<string, string>
      */
@@ -123,7 +117,7 @@ class TagihanRequest extends FormRequest
     }
 
     /**
-     * Rules that need the database: billable student, one live invoice per student, period, and type.
+     * [Admin] Cek mahasiswa bisa ditagih dan tagihan belum ada.
      *
      * @return list<callable>
      */
@@ -178,9 +172,7 @@ class TagihanRequest extends FormRequest
         }
     }
 
-    /**
-     * Whether the student already has an invoice of this type and period that is not cancelled.
-     */
+    /** [Admin] Cek tagihan aktif yang sama. */
     public static function tagihanHidupAda(string $nim, int|string $idPeriode, string $jenis): bool
     {
         return DB::table('tagihan')

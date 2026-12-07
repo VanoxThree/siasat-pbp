@@ -12,9 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class DosenController extends Controller
 {
-    /**
-     * List every lecturer with the account and usage counts.
-     */
+    /** [Admin] Daftar dosen beserta akun dan pemakaian. */
     public function index(): JsonResponse
     {
         $dosen = $this->dosenQuery()
@@ -26,9 +24,7 @@ class DosenController extends Controller
         return response()->json(['data' => $dosen]);
     }
 
-    /**
-     * Create a lecturer together with a DOSEN account that uses the initial password (BR-09).
-     */
+    /** [Admin] Tambah dosen sekaligus akunnya (BR-09). */
     public function store(DosenRequest $request): JsonResponse
     {
         $data = $request->validated();
@@ -50,9 +46,7 @@ class DosenController extends Controller
         ], Response::HTTP_CREATED);
     }
 
-    /**
-     * Update a lecturer and the email of the linked account. Code and username stay the same.
-     */
+    /** [Admin] Ubah data dosen dan email akun; kode tetap. */
     public function update(DosenRequest $request, string $kodeDosen): JsonResponse
     {
         $kodeDosen = strtoupper($kodeDosen);
@@ -79,9 +73,7 @@ class DosenController extends Controller
         ]);
     }
 
-    /**
-     * Delete a lecturer (and the account created with it) that no other data refers to.
-     */
+    /** [Admin] Hapus dosen yang belum dipakai data lain. */
     public function destroy(string $kodeDosen): JsonResponse
     {
         $kodeDosen = strtoupper($kodeDosen);

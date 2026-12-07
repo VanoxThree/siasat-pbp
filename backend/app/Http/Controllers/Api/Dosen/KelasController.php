@@ -11,10 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class KelasController extends Controller
 {
-    /**
-     * Daftar kelas yang diampu dosen (via dosen_kelas).
-     * Tanpa parameter: periode akademik aktif. Dengan ?id_periode=ID: periode tersebut.
-     */
+    /** [Dosen] Daftar kelas yang diampu, default periode aktif. */
     public function index(Request $request): JsonResponse
     {
         $dosen = DosenProfil::findByAkun((int) $request->user()->id_akun);
@@ -79,9 +76,7 @@ class KelasController extends Controller
         ]);
     }
 
-    /**
-     * Detail satu kelas: info, jadwal, dan mahasiswa yang KRS-nya disetujui.
-     */
+    /** [Dosen] Detail kelas: jadwal dan mahasiswa. */
     public function show(Request $request, int $idKelas): JsonResponse
     {
         $dosen = DosenProfil::findByAkun((int) $request->user()->id_akun);

@@ -1,16 +1,13 @@
 import { apiRequest } from "./client";
 
-/**
- * Status presensi yang diterima backend (PresensiController::STATUS).
- * Kalau enum di tabel presensi berbeda, ubah daftar ini dan PresensiController.
- */
+/** [Dosen] Samakan dengan PresensiController::STATUS. */
 export const PRESENSI_STATUS = ["HADIR", "IZIN", "SAKIT", "ALPA"];
 
 export function fetchDosenHomeRequest() {
   return apiRequest("/dosen/home");
 }
 
-/* Kelas Saya */
+/* [Dosen] Kelas Saya. */
 export function fetchKelasRequest() {
   return apiRequest("/dosen/kelas");
 }
@@ -19,7 +16,7 @@ export function fetchKelasDetailRequest(idKelas) {
   return apiRequest(`/dosen/kelas/${idKelas}`);
 }
 
-/* Input Nilai */
+/* [Dosen] Input Nilai. */
 export function fetchNilaiRequest(idKelas) {
   return apiRequest(`/dosen/nilai/${idKelas}`);
 }
@@ -31,7 +28,7 @@ export function saveNilaiRequest(idKelas, nilai) {
   });
 }
 
-/* Presensi */
+/* [Dosen] Presensi. */
 export function fetchPertemuanRequest(idKelas) {
   return apiRequest(`/dosen/presensi/${idKelas}`);
 }
@@ -68,7 +65,7 @@ export function tutupPresensiRequest(idKelas, idPertemuan) {
   );
 }
 
-/* Persetujuan KRS */
+/* [Dosen] Persetujuan KRS. */
 export function fetchKrsMenungguRequest() {
   return apiRequest("/dosen/krs");
 }

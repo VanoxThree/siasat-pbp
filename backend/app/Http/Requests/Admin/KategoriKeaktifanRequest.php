@@ -9,9 +9,7 @@ use Illuminate\Validation\Validator;
 
 class KategoriKeaktifanRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+    /** [Admin] Izin akses. */
     public function authorize(): bool
     {
         return true;
@@ -56,7 +54,7 @@ class KategoriKeaktifanRequest extends FormRequest
     }
 
     /**
-     * The name must be unique regardless of letter case.
+     * [Admin] Nama unik tanpa beda huruf.
      *
      * @return list<callable>
      */

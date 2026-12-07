@@ -1,9 +1,7 @@
 import ChangePasswordPage from "../../pages/account/ChangePasswordPage";
 import GuidePage from "../../pages/account/GuidePage";
 
-/**
- * Menu yang dipakai semua role. Dipasang otomatis oleh routes/modules/index.js.
- */
+/** [Bersama] Menu untuk semua role. */
 export const guideModule = {
   path: "panduan",
   label: "Panduan",

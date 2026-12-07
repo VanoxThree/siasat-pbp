@@ -13,6 +13,7 @@ function formatDecimal(value) {
   return Number(value ?? 0).toFixed(2);
 }
 
+/** [Mahasiswa] Halaman Hasil Studi. */
 function HasilStudiPage() {
   const [data, setData] = useState(null);
   const [selectedPeriodeId, setSelectedPeriodeId] = useState(null);

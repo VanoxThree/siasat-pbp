@@ -51,10 +51,7 @@ function ProfileStats({ role, profil }) {
   return null;
 }
 
-/**
- * Dashboard awal tiap role. Untuk sementara hanya menampilkan data akun dari respons login,
- * ringkasan fitur (KRS, tagihan, dan lainnya) menyusul setelah endpoint-nya ada.
- */
+/** [Bersama] Dashboard awal tiap role. */
 function DashboardPage() {
   const { akun } = useAuth();
   const displayName =
