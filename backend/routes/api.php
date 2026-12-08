@@ -112,16 +112,6 @@ Route::middleware(['auth:sanctum', 'role:MAHASISWA', TolakNilaiBoolean::class])
         Route::get('/rekap-pembayaran/pdf', [MahasiswaRekapPembayaranController::class, 'pdf'])->name('rekap-pembayaran.pdf');
     });
 
-// [Dosen] Cek sesi.
-Route::middleware(['auth:sanctum', 'role:DOSEN'])
-    ->prefix('dosen')
-    ->name('api.dosen.')
-    ->group(function (): void {
-        Route::get('/session-check', fn (Request $request): JsonResponse => response()->json([
-            'role' => $request->user()?->role,
-        ]))->name('session-check');
-    });
-
 // [Admin] Rute portal.
 Route::middleware(['auth:sanctum', 'role:ADMIN', TolakNilaiBoolean::class, TolakKarakterKontrol::class, CatatRiwayatAdmin::class])
     ->prefix('admin')
@@ -312,6 +302,16 @@ Route::middleware(['auth:sanctum', 'role:ADMIN', TolakNilaiBoolean::class, Tolak
                 Route::delete('/{idKelas}', 'destroy')->where('idKelas', '[0-9]{1,18}')->name('destroy');
             });
 
+    });
+
+// [Dosen] Cek sesi.
+Route::middleware(['auth:sanctum', 'role:DOSEN'])
+    ->prefix('dosen')
+    ->name('api.dosen.')
+    ->group(function (): void {
+        Route::get('/session-check', fn (Request $request): JsonResponse => response()->json([
+            'role' => $request->user()?->role,
+        ]))->name('session-check');
     });
 
 // [Dosen] Rute portal.
